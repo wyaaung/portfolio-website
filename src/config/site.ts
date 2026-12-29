@@ -1,6 +1,6 @@
-/** `url` is a placeholder until the domain is bought. */
+/** `url` is the Cloudflare Pages address until there is a custom domain. */
 export const SITE = {
-	url: 'https://example.com',
+	url: 'https://wyaaung.pages.dev',
 	locale: 'en-GB',
 	ogLocale: 'en_GB',
 } as const;

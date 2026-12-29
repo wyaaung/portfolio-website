@@ -42,7 +42,7 @@ Then open [http://localhost:4321](http://localhost:4321).
 | `npm run lint:fix` | Fixes what it can |
 | `npm run typecheck` | Checks types |
 
-Staged files are linted and formatted on each commit. Pull requests, and pushes to `main`, run the lint, type check, tests and build.
+Staged files are linted and formatted on each commit. Pull requests run the lint, type check, tests and build. Merging into `main` runs them again and, if they pass, deploys the site to Cloudflare Pages.
 
 ## Making changes
 

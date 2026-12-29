@@ -1,6 +1,6 @@
 /**
  * Site-level values. `url` is a placeholder until the domain is bought; everything reads it from
- * here. Facts about the Author are in data/profile.json. scripts/dist.mjs and scripts/deploy.mjs load
+ * here. Facts about the Author are in data/profile.ts. scripts/dist.mjs and scripts/deploy.mjs load
  * it in plain Node, which can load any module that imports nothing from `astro:*`, no `.astro` file
  * and no JSON without an import attribute, and whose imports do the same.
  */

@@ -1,7 +1,7 @@
 import { z } from 'astro/zod';
 
 /**
- * Words the site shows, as front matter or profile.json gives them: trimmed, and never
+ * Words the site shows, as front matter or data/profile.ts gives them: trimmed, and never
  * blank. Every schema takes its words through this, so a field left empty fails the build.
  */
 export const text = z.string().trim().min(1);

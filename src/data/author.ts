@@ -3,8 +3,8 @@
  * builds a string about the Author (a meta description, a Card, structured data) reads them from
  * here; prose written by hand stays as written. Contact links carry the one rel="me" rule: a link
  * to one of the Author's own profiles has it wherever it appears, and those same profiles are the
- * Person's sameAs in structured data. The facts themselves are in profile.json, read through
- * profile.ts. Site-level values (url, locale) are in config/site.ts.
+ * Person's sameAs in structured data. The facts themselves are in profile.ts. Site-level
+ * values (url, locale) are in config/site.ts.
  */
 import { profile } from './profile.ts';
 

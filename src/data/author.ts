@@ -11,8 +11,6 @@ import { profile } from './profile.ts';
 interface ContactLink {
 	/** Its short name: "GitHub". */
 	label: string;
-	/** Spelled out: the address, or the profile's URL without its scheme and "www.". */
-	text: string;
 	/** Spread onto the <a>, so no page chooses rel: rel="me" on the Author's own profiles only. */
 	attrs: { href: string; rel?: 'me' };
 }
@@ -22,13 +20,12 @@ const { email, github, linkedin } = profile.contact;
 /** One of the Author's own profiles on another site. */
 const ownProfile = (label: string, href: string): ContactLink => ({
 	label,
-	text: href.replace(/^https?:\/\/(?:www\.)?/, ''),
 	attrs: { href, rel: 'me' },
 });
 
 /** Ways to reach the Author, by name. */
 export const contact = {
-	email: { label: 'Email', text: email, attrs: { href: `mailto:${email}` } },
+	email: { label: 'Email', attrs: { href: `mailto:${email}` } },
 	github: ownProfile('GitHub', github),
 	linkedin: ownProfile('LinkedIn', linkedin),
 } as const satisfies Record<string, ContactLink>;

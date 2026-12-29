@@ -27,7 +27,6 @@ export const glossary: Readonly<Record<string, string>> = {
 	Cookie: 'A small note that a site asks the browser to keep.',
 	CPU: 'Central processing unit: the part of a computer that does the work.',
 	CSV: 'Comma-separated values: a table saved as plain text.',
-	CV: 'Curriculum vitae: a list of a person’s jobs, study and skills.',
 	'Data proxy': 'The one program that other programs must go through to reach stored data.',
 	'Default-deny': 'A rule that blocks everything that has not been allowed.',
 	Deploy: 'To put a new version of a program to work.',

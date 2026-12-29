@@ -14,10 +14,4 @@ describe('contact links', () => {
 			expect(sameAs.includes(attrs.href), attrs.href).toBe(attrs.rel === 'me');
 		}
 	});
-
-	it('spells a profile out without its scheme or "www.", and email as the address', () => {
-		expect(contact.github.text).toBe('github.com/wyaaung');
-		expect(contact.linkedin.text).toBe('linkedin.com/in/wyaaung16');
-		expect(contact.email.attrs.href).toBe(`mailto:${contact.email.text}`);
-	});
 });

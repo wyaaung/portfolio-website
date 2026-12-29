@@ -16,8 +16,7 @@
     "By night, I build things of my own, from tiny tools to full-blown startups. Away from software, products and platforms, I am at the table tennis table."
   ],
   "plainly": {
-    "about": "This page says who Wai Yan Aung is: a software engineer at THG who keeps its online shops up and safe. It lists the jobs so far, the tools, the degree and the certificates. Home projects and table tennis fill the time after work.",
-    "cv": "A software engineer at THG. The work is on the systems behind its online shops. The job began in 2023, after a first-class degree in computer science. There are also fourteen certificates."
+    "about": "This page says who Wai Yan Aung is: a software engineer at THG who keeps its online shops up and safe. It lists the jobs so far, the tools, the degree and the certificates. Home projects and table tennis fill the time after work."
   },
   "pages": {
     "about": {
@@ -27,17 +26,7 @@
         "education": "Education",
         "toolbox": "Tech stack",
         "credentials": "Certifications"
-      }
-    },
-    "cv": {
-      "description": "CV of Wai Yan Aung, Software Engineer at THG: platform engineering, edge infrastructure, identity and cloud.",
-      "headings": {
-        "experience": "Experience",
-        "education": "Education",
-        "toolbox": "Toolbox",
-        "credentials": "Certifications"
       },
-      "savePdf": "To save a PDF, print this page from your browser.",
       "verified": "Verified on [CertDirectory](https://certdirectory.io/profile/wyaaung)."
     }
   },

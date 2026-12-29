@@ -18,12 +18,12 @@
 		"jobTitle": {
 			"type": "string",
 			"minLength": 1,
-			"description": "In title case. On the CV, and beside the name on Cards."
+			"description": "In title case. On About, and beside the name on Cards."
 		},
 		"focus": {
 			"type": "string",
 			"minLength": 1,
-			"description": "Beside the job title at the top of the CV, in title case."
+			"description": "Beside the job title at the top of About, in title case."
 		},
 		"tagline": {
 			"minItems": 1,
@@ -44,7 +44,7 @@
 				"period": {
 					"type": "string",
 					"minLength": 1,
-					"description": "The whole time there, as the CV shows it."
+					"description": "The whole time there, as About shows it."
 				},
 				"url": {
 					"type": "string",
@@ -58,7 +58,7 @@
 				"url"
 			],
 			"additionalProperties": false,
-			"description": "Over the roles on the CV, and in each page’s description."
+			"description": "Over the roles on About, and in each page’s description."
 		},
 		"intro": {
 			"minItems": 1,
@@ -75,18 +75,13 @@
 				"about": {
 					"type": "string",
 					"minLength": 1
-				},
-				"cv": {
-					"type": "string",
-					"minLength": 1
 				}
 			},
 			"required": [
-				"about",
-				"cv"
+				"about"
 			],
 			"additionalProperties": false,
-			"description": "About and the CV in plain words, shown on the glossary page (WCAG 3.1.5). A test holds each to nine years of school."
+			"description": "About in plain words, shown on the glossary page (WCAG 3.1.5). A test holds it to nine years of school."
 		},
 		"pages": {
 			"type": "object",
@@ -127,55 +122,6 @@
 								"credentials"
 							],
 							"additionalProperties": false
-						}
-					},
-					"required": [
-						"description",
-						"headings"
-					],
-					"additionalProperties": false
-				},
-				"cv": {
-					"type": "object",
-					"properties": {
-						"description": {
-							"type": "string",
-							"minLength": 1,
-							"maxLength": 160,
-							"description": "For search engines and link previews."
-						},
-						"headings": {
-							"type": "object",
-							"properties": {
-								"experience": {
-									"type": "string",
-									"minLength": 1
-								},
-								"education": {
-									"type": "string",
-									"minLength": 1
-								},
-								"toolbox": {
-									"type": "string",
-									"minLength": 1
-								},
-								"credentials": {
-									"type": "string",
-									"minLength": 1
-								}
-							},
-							"required": [
-								"experience",
-								"education",
-								"toolbox",
-								"credentials"
-							],
-							"additionalProperties": false
-						},
-						"savePdf": {
-							"type": "string",
-							"minLength": 1,
-							"description": "Under the contact links, on screen only."
 						},
 						"verified": {
 							"type": "string",
@@ -186,18 +132,16 @@
 					"required": [
 						"description",
 						"headings",
-						"savePdf",
 						"verified"
 					],
 					"additionalProperties": false
 				}
 			},
 			"required": [
-				"about",
-				"cv"
+				"about"
 			],
 			"additionalProperties": false,
-			"description": "The words of About and the CV that are not the Author’s record."
+			"description": "The words of About that are not the Author’s record."
 		},
 		"roles": {
 			"minItems": 1,
@@ -226,7 +170,7 @@
 							"type": "string",
 							"minLength": 1
 						},
-						"description": "Shown on the CV only: what the Author did."
+						"description": "What the Author did, a line each, under the summary."
 					}
 				},
 				"required": [
@@ -237,7 +181,7 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "The first section of About and the CV, newest first."
+			"description": "The first section of About, newest first."
 		},
 		"education": {
 			"type": "object",
@@ -268,7 +212,7 @@
 				"url"
 			],
 			"additionalProperties": false,
-			"description": "On About and the CV."
+			"description": "On About."
 		},
 		"toolbox": {
 			"minItems": 1,
@@ -291,7 +235,7 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "The tools, by area, on About and the CV."
+			"description": "The tools, by area, on About."
 		},
 		"credentials": {
 			"minItems": 1,
@@ -318,7 +262,7 @@
 				],
 				"additionalProperties": false
 			},
-			"description": "The certifications, by issuer, on About and the CV."
+			"description": "The certifications, by issuer, on About."
 		},
 		"contact": {
 			"type": "object",
@@ -343,7 +287,7 @@
 				"linkedin"
 			],
 			"additionalProperties": false,
-			"description": "The contact links on About, the CV and every other page."
+			"description": "The contact links on About and every other page."
 		},
 		"knowsAbout": {
 			"minItems": 1,

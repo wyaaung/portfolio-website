@@ -31,7 +31,6 @@ describe('sitePages', () => {
 			'/blogs',
 			'/tags',
 			'/about',
-			'/cv',
 			'/glossary',
 			'/404',
 			'/blogs/second',
@@ -117,8 +116,8 @@ describe('headOf', () => {
 
 	it('names the site in the title, and the job title on the home page', async () => {
 		expect((await render(PAGES.home)).title).toBe('Wai Yan Aung · Software Engineer');
-		expect((await render(PAGES.cv)).title).toBe('CV · Wai Yan Aung');
-		expect((await render(PAGES.cv)).ogTitle).toBe('CV');
+		expect((await render(PAGES.about)).title).toBe('About · Wai Yan Aung');
+		expect((await render(PAGES.about)).ogTitle).toBe('About');
 	});
 
 	it('resolves the portrait only for pages whose structured data shows the Person', async () => {
@@ -136,8 +135,8 @@ describe('headOf', () => {
 	});
 
 	it('holds a page to its own path, but serves the 404 page anywhere', async () => {
-		await expect(render(PAGES.about, '/cv')).rejects.toThrow(
-			'/cv was given the metadata of /about',
+		await expect(render(PAGES.about, '/blogs')).rejects.toThrow(
+			'/blogs was given the metadata of /about',
 		);
 		await expect(render(PAGES.about, '/about.html')).resolves.toBeDefined();
 		const lost = await render(PAGES.notFound, '/no/such/page');

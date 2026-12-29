@@ -3,8 +3,9 @@
  * work, in the third person, with no contribution claims. voiceBreaks finds what breaks the rule in
  * any text it covers: scripts/check-voice.mjs runs it over the built pages. factBreaks is stricter,
  * for the parts of the Author's record that About carries as plain facts (roles, education,
- * certifications), which take no verb such as "built". The CV is the personal record and is never
- * checked. No `astro:*` import, so it runs in plain Node.
+ * certifications), which take no verb such as "built". What the Author did in
+ * each role, which About lists under it, is the personal record: it does take one, and factBreaks
+ * never reads it. No `astro:*` import, so it runs in plain Node.
  */
 import { author } from '../data/author.ts';
 
@@ -75,7 +76,7 @@ const CLAIM = new RegExp(
 	'g',
 );
 
-/** Any claim verb, with or without a subject: "Built …" heads a line of the CV. */
+/** Any claim verb, with or without a subject: "Built …" heads a point of a role. */
 const ANY_CLAIM_VERB = new RegExp(`(?<!\\w)${verbs(anyCase)}(?!\\w)`, 'g');
 
 /** A claim made as help, whatever the verb: "helps to build", "helped run". */
@@ -97,8 +98,8 @@ export function voiceBreaks(text: string): string[] {
 }
 
 /**
- * What in `text` breaks the voice of a fact from the Author's record shown outside the CV, such as
- * a role on About: anything voiceBreaks finds, and any verb that claims the work, even with no
+ * What in `text` breaks the voice of a fact from the Author's record on About, such as
+ * a role's summary: anything voiceBreaks finds, and any verb that claims the work, even with no
  * subject.
  */
 export function factBreaks(text: string): string[] {

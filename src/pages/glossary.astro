@@ -5,10 +5,7 @@ import Base from '../layouts/Base.astro';
 import { PAGES } from '../lib/page-meta.ts';
 
 /** The pages with a version in plain words here. A Blog's is under its title in every list. */
-const pages = [
-	{ page: PAGES.about, words: plainly.about },
-	{ page: PAGES.cv, words: plainly.cv },
-];
+const pages = [{ page: PAGES.about, words: plainly.about }];
 ---
 
 <Base page={PAGES.glossary}>

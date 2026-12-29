@@ -61,7 +61,7 @@ describe('factBreaks', () => {
 		]);
 	});
 
-	it('finds a claim verb with no subject, as a line of the CV has', () => {
+	it('finds a claim verb with no subject, as a point of a role has', () => {
 		expect(factBreaks('Designed and built the site-configuration API.')).toEqual([
 			'Designed',
 			'built',
@@ -80,14 +80,15 @@ describe('the site’s text', () => {
 	const breaksIn = (texts: [where: string, text: string][], check = voiceBreaks) =>
 		texts.flatMap(([where, text]) => check(text).map((phrase) => `${where}: ${phrase}`));
 
-	it('each page’s Card, but the CV’s', () => {
-		const texts = Object.entries(PAGES)
-			.filter(([name]) => name !== 'cv')
-			.map(([name, { card }]): [string, string] => [name, `${card.title}: ${card.byline}`]);
+	it('each page’s Card', () => {
+		const texts = Object.entries(PAGES).map(([name, { card }]): [string, string] => [
+			name,
+			`${card.title}: ${card.byline}`,
+		]);
 		expect(breaksIn(texts)).toEqual([]);
 	});
 
-	it('About and the CV in plain words', () => {
+	it('About in plain words', () => {
 		expect(breaksIn(Object.entries(plainly), factBreaks)).toEqual([]);
 	});
 

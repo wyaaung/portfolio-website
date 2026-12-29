@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { trail } = Astro.props;
-const links = [PAGES.blogs, PAGES.tags, PAGES.about, PAGES.cv];
+const links = [PAGES.blogs, PAGES.tags, PAGES.about];
 
 const own = trail.at(-1)?.path;
 // The home page is a name and its links already, so there the header is the theme toggle alone.
@@ -67,20 +67,16 @@ const current = (path: string) => (path !== nearest ? undefined : path === own ?
 }
 
 /*
-	 * "CV" is short, and the toggle's target starts where its own ends. So it takes all the room before
-	 * it, and leaves the toggle's icon about as far from it as the links are from each other.
+	 * The toggle's target starts where the last link's ends. So that link has no room after it, which
+	 * leaves the toggle's icon about as far from it as the links are from each other.
 	 */
 .links {
 	--shortest: 1.7em;
 	margin-right: 0;
 }
 
-li:nth-last-child(2) .target {
-	padding-right: 0;
-}
-
 li:last-child .target {
-	padding: 0 0 0 calc(2 * var(--around));
+	padding-right: 0;
 }
 
 nav a {

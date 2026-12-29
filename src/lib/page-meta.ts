@@ -116,13 +116,6 @@ export const PAGES = {
 		parent: home,
 		subject: { kind: 'profile' },
 	}),
-	cv: declare({
-		path: '/cv',
-		title: 'CV',
-		description: pages.cv.description,
-		card: { title: `CV of ${author.name}`, byline: JOB },
-		parent: home,
-	}),
 	glossary: declare({
 		path: GLOSSARY_PATH,
 		title: 'Glossary',

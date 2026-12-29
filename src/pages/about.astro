@@ -10,7 +10,7 @@ import Base from '../layouts/Base.astro';
 import { PAGES } from '../lib/page-meta.ts';
 import { linkParts } from '../lib/text.ts';
 
-const { headings } = pages.about;
+const { headings, verified } = pages.about;
 ---
 
 {/* The page gives the contact links itself, under the introduction. */}
@@ -31,8 +31,9 @@ const { headings } = pages.about;
 				loading="eager"
 			/>
 			<div class="text">
-				{/* The home page's and the CV's headings name the Author too. */}
+				{/* The home page's heading names the Author too. */}
 				<h1><span class="visually-hidden">About </span>{author.name}</h1>
+				<p class="focus muted">{author.jobTitle} · {author.focus}</p>
 				{intro.map((paragraph) => (
 					<p>
 						{linkParts(paragraph).map(({ text, href }) =>
@@ -42,7 +43,6 @@ const { headings } = pages.about;
 				))}
 				<ul class="links small">
 					<ContactLinks />
-					<li><a class="target" href={PAGES.cv.path}>{PAGES.cv.title}</a></li>
 				</ul>
 			</div>
 		</header>
@@ -50,13 +50,22 @@ const { headings } = pages.about;
 		{/* What has a date is a row, its date in the margin; the rest stands in columns. */}
 		<section aria-labelledby="experience">
 			<div class="columns"><h2 id="experience" class="text">{headings.experience}</h2></div>
+			<div class="columns">
+				<p class="small">{author.employer.period}</p>
+				<h3 class="text">{author.jobTitle}, {author.employer.name}</h3>
+			</div>
 			<ul class="plain-list rows">
-				{roles.map(({ period, area, summary }) => (
+				{roles.map(({ period, area, summary, points }) => (
 					<li class='columns'>
 						<p class='small'>{period}</p>
 						<div class='text'>
-							<h3>{area}</h3>
+							<h4>{area}</h4>
 							<p>{summary}</p>
+							<ul class='points record'>
+								{points.map((point) => (
+									<li>{point}</li>
+								))}
+							</ul>
 						</div>
 					</li>
 				))}
@@ -81,7 +90,12 @@ const { headings } = pages.about;
 
 		<section class="columns" aria-labelledby="certifications">
 			<h2 id="certifications" class="text">{headings.credentials}</h2>
-			<div class="text record"><Credentials /></div>
+			<div class="text record">
+				<p class="verified">
+					{linkParts(verified).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}
+				</p>
+				<Credentials />
+			</div>
 		</section>
 	</div>
 </Base>
@@ -104,6 +118,11 @@ const { headings } = pages.about;
 /* The room a Blog's paragraphs have (WCAG 1.4.8). */
 .page-head p + p {
 	margin-top: 1.45em;
+}
+
+/* It goes with the name above it. */
+.page-head .focus {
+	margin-top: var(--space-1);
 }
 
 .page-head .links {
@@ -140,8 +159,27 @@ section p:not(.small),
 	color: var(--ink-2);
 }
 
-.rows > li + li {
+.rows > li {
 	margin-top: var(--space-4);
+}
+
+.points {
+	max-width: var(--measure);
+	margin: var(--space-2) 0 0;
+	padding-left: 1.2em;
+	list-style: disc;
+}
+
+.points li + li {
+	margin-top: var(--space-2);
+}
+
+.points li::marker {
+	color: var(--ink-3);
+}
+
+.verified {
+	margin-bottom: var(--space-3);
 }
 
 /* A date starts level with the words beside it. */
@@ -149,8 +187,23 @@ section p:not(.small),
 	padding-top: 0.15em;
 }
 
-h3 {
-	font-size: calc(var(--step-0) * 1.12);
+h3,
+h4 {
 	margin-bottom: 0.15em;
+}
+
+h3 {
+	font-size: calc(var(--step-0) * 1.2);
+}
+
+h4 {
+	font-size: calc(var(--step-0) * 1.08);
+}
+
+/* On paper a role runs over the page, or Experience would leave most of the first one empty. */
+@media print {
+	.rows > li {
+		break-inside: auto;
+	}
 }
 </style>

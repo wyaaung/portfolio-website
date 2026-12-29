@@ -17,14 +17,14 @@ const { blog } = Astro.props;
 const blogs = await getBlogs();
 const { older, newer } = blogs.adjacent(blog);
 const { Content, headings } = await render(blog);
-const { title, published, updated, minutes } = blog.data;
+const { title, published, updated } = blog.data;
 ---
 
 <Base page={blogPage(blog)} bold>
 	<article class="page columns">
 		<header class="page-head text">
 			<p class="small">
-				<BlogDate date={published} /> · {minutes ?? readingMinutes(blog.body)} min
+				<BlogDate date={published} /> · {readingMinutes(blog.body)} min
 				{updated && (
 					<>
 						{' '}

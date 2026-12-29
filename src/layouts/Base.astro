@@ -4,7 +4,7 @@ import portrait from '../assets/portrait.webp';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import InlineScript from '../components/InlineScript.astro';
-import { FONTS, fontVariable, RSS_PATH, SITE, SITEMAP_PATH } from '../config/site.ts';
+import { FONTS, fontVariable, SITE, SITEMAP_PATH } from '../config/site.ts';
 import { author } from '../data/author.ts';
 import { CARD_SIZE, headOf, type PageMeta } from '../lib/page-meta.ts';
 import { paletteCss } from '../lib/palette.ts';
@@ -35,7 +35,7 @@ const speculationRules = JSON.stringify({
 			where: {
 				and: [
 					{ href_matches: '/*' },
-					{ not: { href_matches: [RSS_PATH, '/og/*', '/*.png'] } },
+					{ not: { href_matches: ['/og/*', '/*.png'] } },
 					// A link to the page it is on.
 					{ not: { selector_matches: '[aria-current="page"]' } },
 				],
@@ -60,7 +60,6 @@ const speculationRules = JSON.stringify({
 		<meta name="color-scheme" content="light dark">
 		{themeColorMetas.map((meta) => <meta {...meta} />)}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-		<link rel="alternate" type="application/rss+xml" title={author.name} href={RSS_PATH}>
 		<link rel="sitemap" href={SITEMAP_PATH}>
 
 		<meta property="og:type" content={head.type}>

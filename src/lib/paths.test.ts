@@ -39,7 +39,7 @@ describe('pathOf', () => {
 
 	it('strips only a whole index.html, and keeps the name of a file that is not a page', () => {
 		expect(pathOf('/blogs/search-index.html')).toBe('/blogs/search-index');
-		expect(pathOf('/rss.xml')).toBe('/rss.xml');
+		expect(pathOf('/robots.txt')).toBe('/robots.txt');
 		expect(pathOf('/og/blogs/first.png')).toBe('/og/blogs/first.png');
 	});
 });

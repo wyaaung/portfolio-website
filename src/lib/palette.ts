@@ -1,6 +1,6 @@
 /**
  * The colour palette: cream paper, near-black ink and one ink-blue accent, which marks what is
- * picked or can be pressed, and what a Diagram, a quotation or code singles out. Each colour has a
+ * picked or can be pressed, and what a quotation or code singles out. Each colour has a
  * light and a dark value. This module is the only place a colour value is written. Its interface is `palette`, keyed by the custom
  * property names; adapters fill that seam: `paletteCss` below, the theme-color metas (theme.ts),
  * the favicon (favicon.ts) and the Cards. Every text colour is at least 7 : 1 on every surface, as WCAG

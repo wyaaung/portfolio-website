@@ -12,9 +12,6 @@ export const SITE = {
 
 export const absoluteUrl = (path: string): string => new URL(path, SITE.url).toString();
 
-/** The Blogs' RSS feed, served by src/pages/rss.xml.ts. */
-export const RSS_PATH = '/rss.xml';
-
 /** The glossary, which every page's footer links. */
 export const GLOSSARY_PATH = '/glossary';
 

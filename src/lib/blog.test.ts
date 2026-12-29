@@ -133,14 +133,6 @@ describe('blogSchema', () => {
 		expect(accepts({ ...frontMatter, updated: new Date('2026-12-04') })).toBe(false);
 		expect(accepts({ ...frontMatter, updated: new Date('2026-12-05') })).toBe(true);
 	});
-
-	it("checks a Blog's main Diagram", () => {
-		const withDiagram = (diagram: unknown) => ({ ...frontMatter, diagram });
-		const layers = [{ label: 'Top' }, { label: 'Bottom' }];
-		expect(accepts(withDiagram({ kind: 'stack', layers }))).toBe(true);
-		expect(accepts(withDiagram({ kind: 'stack', layers: [] }))).toBe(false);
-		expect(accepts(withDiagram(null))).toBe(false);
-	});
 });
 
 describe('readingMinutes', () => {

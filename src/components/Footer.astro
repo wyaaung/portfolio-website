@@ -1,9 +1,9 @@
 ---
 /**
- * The glossary and the feed, on every page, after the ways to reach the Author. A page that already
+ * The glossary, on every page, after the ways to reach the Author. A page that already
  * gives those itself, such as About, leaves them out here, so nothing is said twice.
  */
-import { GLOSSARY_PATH, RSS_PATH } from '../config/site.ts';
+import { GLOSSARY_PATH } from '../config/site.ts';
 import ContactLinks from './ContactLinks.astro';
 
 interface Props {
@@ -36,7 +36,6 @@ const { contact, plain, path } = Astro.props;
 				>Glossary</a
 			>
 		</li>
-		<li><a class="target" href={RSS_PATH}>RSS</a></li>
 	</ul>
 </footer>
 

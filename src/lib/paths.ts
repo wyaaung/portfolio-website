@@ -39,21 +39,12 @@ export function blogId(file: string): string {
 	return id;
 }
 
-/**
- * The Blog that holds the Stack, the site's one page with a script of its own, by its id. The gate
- * scripts give it its own JavaScript budget and try its Layers.
- */
-export const STACK_ID = 'the-e-commerce-stack';
-
 /** A Blog's page. Hold only Blogs from readBlogs, and this always leads to a page that is built. */
 export const blogPath = (blog: { readonly id: string }): string => `${BLOGS_PATH}/${blog.id}`;
 
-/** The page of the Stack's Blog. */
-export const STACK_PATH = blogPath({ id: STACK_ID });
-
 /**
  * The site path a URL pathname names: '/blogs', '/blogs/', '/blogs.html' and '/blogs/index.html'
- * are all '/blogs', and '/index.html' is '/'. Any other file keeps its name, so '/rss.xml' is
+ * are all '/blogs', and '/index.html' is '/'. Any other file keeps its name, so '/robots.txt' is
  * itself. The one place a pathname is normalised.
  */
 export const pathOf = (pathname: string): string =>

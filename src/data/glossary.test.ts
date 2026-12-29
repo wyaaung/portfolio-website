@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readBlogsIn } from '../../scripts/blogs.mjs';
-import { readingOrder } from '../lib/layer-tree.ts';
 import { prose } from '../lib/markdown.ts';
 import { glossary } from './glossary.ts';
 import { credentials, intro, pages, plainly, roles, tagline, toolbox } from './profile.ts';
-import { stack } from './stack.ts';
 
 /** Each word the glossary explains, and the short forms its entries spell out or name in passing. */
 const words = Object.keys(glossary);
@@ -29,10 +27,6 @@ function shortForms(text: string): string[] {
 /** Every text of the site whose words come from its Blogs or its data, by where it is. */
 const texts: [where: string, text: string][] = [
 	...readBlogsIn().all.map(({ file, source }): [string, string] => [file, prose(source)]),
-	...readingOrder(stack).map(({ layer }): [string, string] => [
-		`Layer ${layer.id}`,
-		[layer.label, layer.sub, ...(layer.details ?? []), ...(layer.tech ?? [])].join('\n'),
-	]),
 	['tagline', tagline.join('\n')],
 	['intro', intro.join('\n')],
 	['pages', JSON.stringify(pages)],

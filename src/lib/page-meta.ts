@@ -90,7 +90,6 @@ const home = declare({
 const blogs = declare({
 	path: BLOGS_PATH,
 	title: 'Blogs',
-	// The one description of the Blogs: the Blogs page's meta tags and the RSS channel both use it.
 	description:
 		'Architecture write-ups on edge platforms, sandboxing untrusted code, identity and Kubernetes: how each system works, its trade-offs and its limits.',
 	card: { title: 'Blogs on platform engineering, edge and identity', byline: author.name },

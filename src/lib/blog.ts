@@ -1,7 +1,6 @@
 import { z } from 'astro/zod';
 import { SITE } from '../config/site.ts';
 import { TAG_SLUGS, TAGS, type Tag } from '../config/tags.ts';
-import { mainDiagramSchema } from './diagram.ts';
 import { withoutCodeBlocks } from './markdown.ts';
 import { TAGS_PATH } from './paths.ts';
 import { text } from './text.ts';
@@ -18,7 +17,7 @@ import { text } from './text.ts';
 // made a real day of `2026-02-31`, so scripts/blogs.mjs refuses that, from what was typed.
 const date = z.date({ error: 'Write the date as YYYY-MM-DD, unquoted.' });
 
-/** A Blog's front matter. A Blog may keep its main Diagram in it. */
+/** A Blog's front matter. */
 export const blogSchema = z
 	.object({
 		/** Its Card, which sets it in at most five lines, has room for this many. */
@@ -51,13 +50,6 @@ export const blogSchema = z
 				error: 'A Blog is served at /blogs/<file name>: rename the file, and leave `slug` out.',
 			})
 			.optional(),
-		/**
-		 * Minutes to read it, only for a Blog whose words come from data, as the Stack's do: its body
-		 * doesn't show them to be counted. stack.test.ts holds the Stack's to its words.
-		 */
-		minutes: z.number().int().positive().optional(),
-		/** The Blog's main Diagram, kept once: the body draws it from `frontmatter.diagram`. */
-		diagram: mainDiagramSchema.optional(),
 	})
 	.refine((blog) => blog.updated === undefined || blog.updated >= blog.published, {
 		error: '`updated` is before `published`.',
@@ -68,9 +60,9 @@ export const blogSchema = z
 export type BlogData = z.output<typeof blogSchema>;
 
 /**
- * A Blog entry: the fields of its front matter that this module, the page metadata (page-meta.ts)
- * and the feed (rss.xml.ts) read, as blogSchema returns them. An entry of the `blogs` collection
- * has them, as does one from scripts/blogs.mjs; tests build one with blogEntry (test-support.ts).
+ * A Blog entry: the fields of its front matter that this module and the page metadata
+ * (page-meta.ts) read, as blogSchema returns them. An entry of the `blogs` collection has them, as
+ * does one from scripts/blogs.mjs; tests build one with blogEntry (test-support.ts).
  */
 export interface BlogEntry {
 	id: string;
@@ -141,7 +133,7 @@ export function readingMinutes(body: string | undefined): number {
 }
 
 // In UTC, whatever the build machine's zone: front-matter dates are UTC midnight, and `datetime`
-// attributes, RSS and JSON-LD all write UTC.
+// attributes and JSON-LD both write UTC.
 const dateFormat = new Intl.DateTimeFormat(SITE.locale, {
 	day: 'numeric',
 	month: 'long',

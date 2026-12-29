@@ -1,0 +1,15 @@
+---
+/** The security policy refuses any inline script that doesn't go through here. */
+import { cspHash } from '../lib/csp.ts';
+
+interface Props {
+	code: string;
+	type?: string;
+}
+
+const { code, type } = Astro.props;
+// Undefined in dev, which has no policy.
+Astro.csp?.insertScriptHash(cspHash(code));
+---
+
+<script is:inline type={type} set:html={code} />

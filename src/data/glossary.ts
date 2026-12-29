@@ -1,0 +1,23 @@
+/** The Blogs' technical words in plain words, in alphabetical order. */
+export const glossary: Readonly<Record<string, string>> = {
+	AKS: 'Azure Kubernetes Service: Kubernetes, run by Microsoft.',
+	API: 'Application programming interface: a set way for one program to ask another for something.',
+	Cache: 'A saved copy, kept close so that it can be used again.',
+	Cluster: 'A group of computers that work as one.',
+	'Control plane': 'The part of a system that gives orders to the other parts.',
+	CPU: 'Central processing unit: the part of a computer that does the work.',
+	Deploy: 'To put a new version of a program to work.',
+	DTO: 'Data transfer object: a set shape for data that two parts of a program share.',
+	Endpoint: 'An address where a program answers.',
+	GKE: 'Google Kubernetes Engine: Kubernetes, run by Google.',
+	Helm: 'A tool that sets up programs on Kubernetes.',
+	HTTP: 'Hypertext Transfer Protocol: the rules that browsers and sites use to talk.',
+	IP: 'Internet Protocol. An IP address is a number that says where a computer is on a network. IPv4 is the older kind and IPv6 the newer.',
+	JSON: 'JavaScript Object Notation: a simple way to write data as text.',
+	Kubernetes: 'A system that starts, stops and watches programs on many computers.',
+	Node: 'One computer in a cluster.',
+	Pod: 'The smallest thing that Kubernetes runs: one copy of a program.',
+	Probe: 'A test that runs again and again to show that something still works.',
+	Replica: 'A second copy of a program or a database.',
+	YAML: 'A simple way to write settings as text.',
+};

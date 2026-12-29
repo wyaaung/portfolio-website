@@ -1,0 +1,45 @@
+---
+import { glossary } from '../data/glossary.ts';
+import { plainly } from '../data/profile.ts';
+import Base from '../layouts/Base.astro';
+import { PAGES } from '../lib/page-meta.ts';
+
+const pages = [{ page: PAGES.about, words: plainly.about }];
+
+const sections = [
+	{ id: 'words', title: 'Words', entries: Object.entries(glossary) },
+	{
+		id: 'plainly',
+		title: 'Pages in plain words',
+		entries: pages.map(({ page, words }) => [page.title, words] as const),
+	},
+];
+---
+
+<Base page={PAGES.glossary}>
+	<div class="lg:grid-cols-page grid grid-cols-1 pb-10 lg:gap-x-12">
+		<div class="lg:col-start-2">
+			<h1 class="text-3xl">{PAGES.glossary.title}</h1>
+			<p class="text-ink-2 mt-4">What the technical words and short forms in the blogs mean.</p>
+		</div>
+	</div>
+	<div class="space-y-16">
+		{sections.map(({ id, title, entries }) => (
+			<section aria-labelledby={id}>
+				<div class='lg:grid-cols-page grid grid-cols-1 lg:gap-x-12'>
+					<h2 id={id} class='mb-4 text-xl lg:col-start-2'>
+						{title}
+					</h2>
+				</div>
+				<dl class='space-y-4'>
+					{entries.map(([term, meaning]) => (
+						<div class='lg:grid-cols-page grid break-inside-avoid grid-cols-1 lg:gap-x-12'>
+							<dt>{term}</dt>
+							<dd class='text-ink-2 max-w-xl'>{meaning}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
+		))}
+	</div>
+</Base>

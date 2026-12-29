@@ -1,0 +1,84 @@
+/* Only .astro files hold classes. */
+@import "tailwindcss" source(none);
+@source "../**/*.astro";
+@plugin "@tailwindcss/typography";
+
+/* Base.astro inlines these variables, each with a light and a dark value, so nothing needs `dark:`. */
+@theme inline {
+	--color-*: initial;
+	--color-paper: var(--paper);
+	--color-paper-2: var(--paper-2);
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-ink-3: var(--ink-3);
+	--color-rule: var(--rule);
+	--color-rule-strong: var(--rule-strong);
+	--color-accent: var(--accent);
+	--color-accent-soft: var(--accent-soft);
+
+	--font-sans: var(--font-mukta);
+	--font-serif: var(--font-source-serif-4);
+}
+
+@theme {
+	--font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+	--text-*: initial;
+	--text-sm: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+	--text-base: clamp(1.06rem, 1.02rem + 0.2vw, 1.19rem);
+	--text-lg: clamp(1.27rem, 1.2rem + 0.35vw, 1.48rem);
+	--text-xl: clamp(1.52rem, 1.4rem + 0.6vw, 1.86rem);
+	--text-2xl: clamp(1.83rem, 1.62rem + 1vw, 2.4rem);
+	--text-3xl: clamp(2.2rem, 1.85rem + 1.7vw, 3.1rem);
+
+	--breakpoint-lg: 60rem;
+	--grid-template-columns-page: 11rem minmax(0, 1fr);
+}
+
+@layer base {
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply break-after-avoid font-serif leading-tight tracking-[-0.005em] text-balance;
+	}
+
+	a {
+		@apply underline decoration-rule-strong decoration-1 underline-offset-[0.2em] duration-120 hover:decoration-accent motion-safe:transition-[text-decoration-color];
+	}
+
+	p,
+	li {
+		@apply text-pretty;
+	}
+
+	:focus-visible {
+		@apply rounded-xs outline-2 outline-offset-3 outline-accent;
+	}
+}
+
+@utility prose-ink {
+	--tw-prose-body: var(--ink);
+	--tw-prose-headings: var(--ink);
+	--tw-prose-links: currentColor;
+	--tw-prose-bold: currentColor;
+	--tw-prose-code: currentColor;
+	--tw-prose-kbd: currentColor;
+	--tw-prose-kbd-shadows: var(--rule-strong);
+	--tw-prose-counters: var(--ink-3);
+	--tw-prose-bullets: var(--ink-3);
+	--tw-prose-captions: var(--ink-3);
+	--tw-prose-quotes: var(--ink-2);
+	--tw-prose-quote-borders: var(--accent);
+	--tw-prose-hr: var(--rule);
+	--tw-prose-th-borders: var(--rule);
+	--tw-prose-td-borders: var(--rule);
+	--tw-prose-pre-code: var(--ink);
+	--tw-prose-pre-bg: var(--paper-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}

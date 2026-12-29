@@ -1,0 +1,91 @@
+---
+import { render } from 'astro:content';
+import BlogDate from '../components/BlogDate.astro';
+import Tags from '../components/Tags.astro';
+import Toc from '../components/Toc.astro';
+import { readingMinutes } from '../lib/blog.ts';
+import { type Blog, getBlogs } from '../lib/content.ts';
+import { blogPage } from '../lib/page-meta.ts';
+import { blogPath } from '../lib/paths.ts';
+import Base from './Base.astro';
+
+interface Props {
+	blog: Blog;
+}
+
+const { blog } = Astro.props;
+const blogs = await getBlogs();
+const { older, newer } = blogs.adjacent(blog);
+const { Content, headings } = await render(blog);
+const { title, published, updated } = blog.data;
+
+const neighbours = [
+	{ label: 'Previous', blog: older },
+	{ label: 'Next', blog: newer },
+].flatMap(({ label, blog }) =>
+	blog ? [{ label, href: blogPath(blog), title: blog.data.title }] : [],
+);
+
+/** Markdown can't carry classes, so its blocks are styled from here. */
+const prose = [
+	'prose prose-ink max-w-none text-base leading-[1.6]',
+	'*:mt-[1.45em] *:mb-0 *:first:mt-[0.45em]',
+	'prose-h2:mt-[2.4em] prose-h2:mb-0 prose-h2:text-xl prose-h2:leading-tight prose-h2:font-normal',
+	'prose-h3:mt-[1.8em] prose-h3:mb-0 prose-h3:text-lg prose-h3:leading-tight prose-h3:font-normal',
+	'prose-h4:leading-tight prose-h4:font-normal',
+	'prose-a:font-normal prose-a:decoration-rule-strong prose-a:decoration-1 prose-a:hover:decoration-accent',
+	'prose-ol:pl-[1.2em] prose-ul:pl-[1.2em]',
+	'prose-li:my-0 prose-li:break-inside-avoid prose-li:pl-0 [&_li+li]:mt-[0.4em]',
+	'[&_:is(li,blockquote)>*]:my-0 [&_:is(li,blockquote)>p+p]:mt-[1.45em]',
+	'prose-blockquote:border-l-2 prose-blockquote:pl-4 prose-blockquote:font-normal prose-blockquote:[quotes:none]',
+	'prose-code:text-[0.86em] prose-code:[font-weight:inherit] prose-code:before:content-none prose-code:after:content-none',
+	'[&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-paper-2 [&_:not(pre)>code]:px-[0.3em] [&_:not(pre)>code]:py-[0.1em]',
+	'prose-pre:rounded-sm prose-pre:border prose-pre:border-rule prose-pre:px-6 prose-pre:py-4 prose-pre:text-[0.86em] prose-pre:leading-[1.55] prose-pre:[tab-size:2]',
+	'print:prose-pre:overflow-visible print:prose-pre:whitespace-pre-wrap',
+	'prose-figure:break-inside-avoid prose-figcaption:mt-2 prose-figcaption:text-sm prose-figcaption:leading-[1.6] prose-img:my-0',
+	'prose-hr:mb-10',
+	'prose-table:text-sm prose-table:leading-[1.6] prose-tr:break-inside-avoid prose-th:p-2 prose-th:align-top prose-td:p-2 prose-td:align-top',
+	// In a narrow table, long words may break.
+	'has-[>table]:@container @max-[17rem]:prose-th:wrap-anywhere @max-[17rem]:prose-td:wrap-anywhere',
+	'[&_sup]:static [&_sup]:align-super [&_sup]:text-[0.8333em]',
+	'[&_.footnotes]:mt-16 [&_.footnotes]:text-sm [&_.footnotes]:text-ink-2 [&_.footnotes_li+li]:mt-[1em] [&_.footnotes>ol]:my-[1em]',
+];
+---
+
+<Base page={blogPage(blog)} bold>
+	<article class="lg:grid-cols-page grid grid-cols-1 lg:gap-x-12">
+		<header class="pb-6 lg:col-start-2">
+			<p class="text-ink-3 text-sm">
+				<BlogDate date={published} /> · {readingMinutes(blog.body)} min
+				{updated && (
+					<>
+						{' '}
+						· Updated <BlogDate date={updated} />
+					</>
+				)}
+			</p>
+			<h1 class="mt-4 text-2xl">{title}</h1>
+			<nav class="mt-1" aria-label="Tags">
+				<Tags tags={blogs.tagsOf(blog)} />
+			</nav>
+		</header>
+		<Toc headings={headings} />
+		<div class:list={['min-w-0 lg:col-start-2', prose]}>
+			<Content />
+		</div>
+		<footer class="mt-16 lg:col-start-2 print:hidden">
+			{neighbours.length > 0 && (
+				<nav class='grid gap-4' aria-label='More blogs'>
+					{neighbours.map(({ label, href, title }) => (
+						<a class='group grid min-h-11 items-center no-underline' href={href}>
+							<span class='text-ink-3 text-sm'>{label}</span>
+							<span class='decoration-accent font-serif text-lg leading-[1.3] decoration-1 underline-offset-[0.2em] group-hover:underline'>
+								{title}
+							</span>
+						</a>
+					))}
+				</nav>
+			)}
+		</footer>
+	</article>
+</Base>

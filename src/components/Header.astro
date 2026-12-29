@@ -1,0 +1,48 @@
+---
+import { author } from '../data/author.ts';
+import { type Crumb, PAGES } from '../lib/page-meta.ts';
+import Links from './Links.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+	trail: readonly Crumb[];
+}
+
+const { trail } = Astro.props;
+const pages = [PAGES.blogs, PAGES.tags, PAGES.about];
+
+const own = trail.at(-1)?.path;
+const isHome = own === PAGES.home.path;
+const nearest = trail.findLast((crumb) => pages.some(({ path }) => path === crumb.path))?.path;
+// "page" on the link's own page, "true" on a page under it.
+const current = (path: string): 'page' | 'true' | undefined =>
+	path !== nearest ? undefined : path === own ? 'page' : 'true';
+const links = pages.map(({ path, title }) => ({
+	label: title,
+	href: path,
+	'aria-current': current(path),
+}));
+---
+
+{/* lib/theme.ts styles .site-header. */}
+<header
+	class="site-header flex flex-wrap items-center gap-x-6 py-4 [view-transition-name:site-header] print:hidden"
+>
+	{!isHome && (
+		<a class='inline-flex min-h-11 items-center no-underline' href={PAGES.home.path}>
+			{author.name}
+		</a>
+	)}
+	<div class="ml-auto flex items-center">
+		{!isHome && (
+			<nav aria-label='Main'>
+				<Links
+					links={links}
+					quiet
+					class='text-ink-2 mr-0 text-sm [--shortest:1.7em] [&>:last-child>a]:pr-0'
+				/>
+			</nav>
+		)}
+		<ThemeToggle />
+	</div>
+</header>

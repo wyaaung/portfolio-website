@@ -1,0 +1,35 @@
+---
+/** Each link is a 44px target. --shortest is the width of the shortest word. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'ul'> {
+	links: readonly (HTMLAttributes<'a'> & { label: string | undefined })[];
+	/** No underline until hover, but for the current page. */
+	quiet?: boolean;
+}
+
+const { links, quiet = false, class: className, ...attrs } = Astro.props;
+---
+
+<ul
+	class:list={[
+		'-mx-(--around) flex flex-wrap [--around:calc((--spacing(11)-var(--shortest,1.5em))/2)]',
+		className,
+	]}
+	{...attrs}
+>
+	{links.map(({ label, ...link }) => (
+		<li>
+			<a
+				class:list={[
+					'inline-flex min-h-11 min-w-11 items-center px-(--around)',
+					'aria-[current]:text-ink aria-[current]:decoration-accent',
+					quiet && 'no-underline hover:text-ink hover:underline aria-[current]:underline',
+				]}
+				{...link}
+			>
+				{label}
+			</a>
+		</li>
+	))}
+</ul>

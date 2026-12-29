@@ -1,0 +1,46 @@
+---
+/** The list scrolls, so 5px of padding keeps its focus rings from being cut off. */
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const FOOTNOTES = 'footnote-label';
+
+const items = Astro.props.headings.filter(
+	(heading) => heading.depth === 2 && heading.slug !== FOOTNOTES,
+);
+
+/** Lets a long identifier, such as terminationGracePeriodSeconds, wrap. */
+const BREAKS = /(?<=\w{15}[a-z])(?=[A-Z])/;
+---
+
+{items.length > 2 &&
+	(() => {
+		const list = (
+			<ol class='lg:[scroll-target-group:auto]'>
+				{items.map(({ slug, text }) => (
+					<li>
+						<a
+							class='lg:[&:target-current]:text-ink inline-flex min-h-11 min-w-11 items-center py-[0.8rem] leading-[1.35] wrap-anywhere no-underline hover:underline max-lg:pl-[1.1rem]'
+							href={`#${slug}`}
+						>
+							<span>{text.split(BREAKS).map((part, i) => [i > 0 && <wbr />, part])}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		);
+		return (
+			<div class='text-ink-3 text-sm lg:sticky lg:top-[calc(--spacing(6)-5px)] lg:-m-[5px] lg:max-h-[calc(100svh-2*(--spacing(6)-5px))] lg:scroll-p-[5px] lg:self-start lg:overflow-y-auto lg:p-[5px] print:hidden'>
+				<nav class='max-lg:hidden' aria-label='Contents'>
+					{list}
+				</nav>
+				<details class='mb-6 lg:hidden'>
+					<summary class='min-h-11 w-fit cursor-pointer py-[0.6rem]'>Contents</summary>
+					{list}
+				</details>
+			</div>
+		);
+	})()}

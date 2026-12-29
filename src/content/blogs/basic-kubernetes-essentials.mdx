@@ -1,86 +1,117 @@
 ---
-title: 'Basic Kubernetes Essentials: What You Need to Know'
-date: '2024-03-17'
-tags: ['Kubernetes', 'DevOps', 'Containerization']
-draft: false
-summary: 'This covers essential Kubernetes concepts.'
+title: 'Kubernetes essentials: pods, nodes, services, probes and autoscaling'
+description: 'The core parts of Kubernetes and how they fit together: pods, nodes, requests and limits, Services, health probes, replicas and the HorizontalPodAutoscaler.'
+summary: Kubernetes keeps programs running on a group of computers. This blog shows its main parts, how it shares out the work, and what it does when a program stops.
+published: 2024-03-17
+tags: [kubernetes]
 ---
 
-<TableOfContentInline />
-
-Kubernetes is an orchestration tool that acts like a conductor of an orchestra. You provide it with a configuration (like a sheet of music), and it ensures your applications run in harmony according to the specifications. This article will cover the fundamental concepts and commands I use daily to navigate and manage Kubernetes clusters.
-
-# Key Kubernetes Concepts
+Kubernetes is an orchestrator, and it works much like the conductor of an orchestra. It's given a configuration, the sheet of music, and it keeps every application playing its part. This blog covers the concepts that come up most in running applications on a cluster.
 
 ## Pods
 
-A Pod is a running instance of an application. Each Pod shows the status of the application run, with the most common statuses being:
+A pod is the smallest unit Kubernetes runs: one or more containers that share a network address and are scheduled together. Most pods hold a single application container, so a pod is usually one running copy of an application.
 
-- **Completed**: The application ran and completed successfully.
-- **Running**: The application is currently running.
-- **Error**: The application encountered an error and exited with a non-zero code.
-- **OOMKilled**: The application was killed because it exceeded the memory limit.
-- **Evicted**: The application was killed because it exceeded the memory available in the cluster at that time.
+`kubectl get pods` shows a status for each pod. The common ones are:
+
+- **Running**: at least one container is running.
+- **Completed**: every container ran and exited successfully.
+- **Error**: a container exited with a non-zero code.
+- **OOMKilled**: a container was killed for running out of memory, usually by going over its own memory limit.
+- **Evicted**: the node ran short of a resource, such as memory or disk, and the kubelet removed the pod to reclaim it.[^1]
 
 ## Nodes
 
-Nodes are virtual machines (VMs) that run applications. Multiple applications can run on the same node. If a node fails, Kubernetes will try to move the applications to a healthy node, providing a self-healing capability.
+Nodes are the machines, virtual or physical, that pods run on. One node runs pods from many applications. If a node fails, the controllers that own its pods create replacements on healthy nodes, which is what makes a cluster self-healing.
 
-## Master Nodes
+The control plane decides what runs where. Its nodes, once called master nodes, run the API server, the scheduler and the controllers. They're usually tainted so that ordinary applications aren't scheduled on them, and a managed service such as GKE or AKS hides them altogether.
 
-These nodes orchestrate the worker nodes but do not run applications themselves.
+## Requests and limits
 
-## Resource Allocation
+Each container can declare how much CPU and memory it needs, and how much it may use:
 
-In Kubernetes, resource limits for CPU and RAM are always defined for applications. Kubernetes will throttle CPU usage if the limit is exceeded and will fail the application if it exceeds the RAM limit. Kubernetes tries to restart batch process applications several times before stopping attempts. For example, if a Pod is deleted, Kubernetes immediately spins up a new Pod.
+- **Requests** are what the scheduler sets aside. A pod only goes to a node with enough unreserved CPU and memory for its requests.
+- **Limits** are the ceiling. A container at its CPU limit is throttled, so it slows down. A container that goes over its memory limit is liable to be killed, and shows as `OOMKilled`.[^2]
 
-## Idempotency
+Neither is required by default. A container without them can starve its neighbours, so production workloads normally set at least requests and a memory limit.
 
-Idempotency means that making multiple identical requests should have the same effect as making a single request. This property is crucial for applications running in Kubernetes because they may be restarted or killed, and they need to produce consistent results regardless of restarts.
+## Application types
+
+### Real-time applications
+
+These run constantly, often as several pods that share the traffic. A Deployment keeps the chosen number of pods running: if one is deleted, a new one takes its place straight away. A Service in front spreads requests across them.
+
+### Batch applications
+
+These start, process their data and stop. A Job runs one to completion, usually in a single pod, and a CronJob starts Jobs on a schedule. When a Job's pod fails, Kubernetes retries it with a growing delay, and gives up after `backoffLimit` retries, 6 by default.
+
+### Idempotency
+
+An operation is idempotent if doing it many times has the same effect as doing it once. It matters for both types, because Kubernetes can stop and restart a pod at any point. A batch application that fails halfway is run again from the start, and the second run mustn't duplicate what the first one wrote.
+
+## Services
+
+Pods come and go, and each new one gets a new IP address. A Service gives a set of pods one stable address and routes traffic to those that are ready. Two common types are:
+
+- **ClusterIP**: the default. The Service has an internal address, reachable only from inside the cluster.
+- **NodePort**: the Service also opens a port on every node, so traffic from outside the cluster can reach it.
+
+In production, an application with several pods stays available when one fails, because the Service sends traffic to the others.
+
+## Probes
+
+The kubelet checks each container at a regular interval. For an HTTP probe, a status from 200 to 399 is a success and anything else is a failure.[^3]
+
+### Liveness probe
+
+A liveness probe asks whether the application still works, through an endpoint such as `/health/live`. After several failures in a row, three by default, the kubelet kills the container and restarts it. It suits real-time applications and long-running batch ones.
+
+The endpoint should test only the application itself. If it also tests the database, an outage there restarts every pod and fixes nothing.
+
+### Readiness probe
+
+A readiness probe asks whether the application can serve traffic now. It might fail while a cache warms up or a database connection is down. Until it passes again, Services send the pod no traffic, but the container isn't restarted. It's mainly for real-time applications, as batch ones serve no traffic.
+
+## Replicas and autoscaling
+
+The `replicas` field of a Deployment sets how many copies of an application run. With `replicas: 2`, Kubernetes keeps two pods running.
+
+A HorizontalPodAutoscaler changes that number with the load, most often by CPU use:
+
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: app
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: app
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+```
+
+- **`minReplicas`** and **`maxReplicas`** are the fewest and the most pods it may run.
+- **`averageUtilization`** is the target it steers towards: average CPU use across the pods, as a percentage of what they request.[^4] Above the target it adds pods, and below it removes them. Without a CPU request there's nothing to measure against, so this kind of target doesn't work.
+
+The older `autoscaling/v1` API calls the target `targetCPUUtilizationPercentage`. `kubectl get hpa <name> -o yaml` shows the current settings.
 
 ## Helm
 
-Helm is a package manager for Kubernetes. Instead of writing large .yaml files, Helm allows us to create templates and fill in the gaps, simplifying the deployment process. For instance, the values.yaml files in the config folder are part of a larger config file passed to Kubernetes.
+Helm is a package manager for Kubernetes. A chart holds templates of the YAML an application needs, and a `values.yaml` file fills in the gaps. One chart can then serve every environment, with a small values file for each instead of a full copy of the configuration.
 
-# Application Types
+[^1]: Kubernetes documentation, [Node-pressure eviction](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/).
 
-## Real-Time Applications
+[^2]: Kubernetes documentation, [Resource management for pods and containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
 
-These run constantly and may have multiple Pods to handle traffic. A service sits over multiple Pods and acts as a load balancer.
+[^3]: Kubernetes documentation, [Configure liveness, readiness and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
 
-## Batch Processing Applications
-
-These run, stop, and then run again as needed. Typically, only one Pod is used to process the data once.
-
-# Services
-
-Services route traffic to the appropriate Pods. Key types include:
-
-- **Cluster IP**: Exposes the service on an internal IP, making it reachable only within the cluster.
-- **Node Port**: Allows the service to accept traffic from outside the cluster.
-
-In production, having multiple Pods per application ensures that if one Pod fails, traffic can be redirected to a healthy Pod, maintaining application availability.
-
-# Probes
-
-## Liveness Probe
-
-An application exposes an endpoint, such as `/health/live`, that Kubernetes calls at regular intervals (e.g., every 30 seconds). If the endpoint returns a non-zero status, the application is killed and restarted. This probe is used in both real-time and batch applications.
-
-## Readiness Probe
-
-This probe detects if an application is temporarily unable to serve traffic, such as during a database connection failure. The probe prevents traffic from being sent to the Pod until the issue is resolved. Readiness probes are used only in real-time applications.
-
-## Replicas
-
-The **replicas** field defines how many copies of an application should run. For example, setting **replicas** to 2 means there will be two Pods running the application.
-
-# Horizontal Pod Autoscaler (HPA)
-
-The HPA adjusts the number of Pods based on CPU usage. With the `kubectl get hpa <hpa name> -o yaml` command, you can find:
-
-- **minReplicas**: The minimum number of Pods that will run at any time.
-- **maxReplicas**: The maximum number of Pods that can run during high CPU usage.
-- **targetCPUUtilizationPercentage**: The CPU threshold percentage at which an additional Pod will be created, as long as it doesn’t exceed the **maxReplicas** value.
-
-Understanding these basic Kubernetes concepts is essential.
+[^4]: Kubernetes documentation, [Horizontal pod autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/).

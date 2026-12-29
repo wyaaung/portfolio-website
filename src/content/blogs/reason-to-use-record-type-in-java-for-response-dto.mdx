@@ -1,27 +1,21 @@
 ---
-title: 'Why Use the Record Type in Java for the Response DTO?'
-date: '2023-10-18'
-tags: ['Spring', 'Java']
-draft: false
-summary: 'Why Use the Record Type in Java for the Response DTO?'
+title: 'Why use a Java record for a response DTO'
+description: 'What Java records are, what the compiler writes for them, why they suit response DTOs, and where their immutability stops.'
+summary: A program often sends data to another in a fixed shape. This blog shows a short way to write that shape in Java, why it is safer, and what it does not protect.
+published: 2023-10-18
+tags: [java]
 ---
 
-<TableOfContentInline />
+A response DTO has one job: to carry data out of an API. In older Java, even that took a class full of boilerplate. Records remove it. They arrived as a preview feature in Java 14 and became a permanent part of the language in Java 16.[^1]
 
-Java continually evolves to provide developers with a better programming experience. The introduction of 'Record' as a preview feature in Java 14 exemplifies this effort.
+## What a record is
 
-This post will explore the concept of Java's 'Record' and the reasons for its usage.
+A record is a kind of class that only carries data. A data-only class used to need a constructor, getters, `equals()`, `hashCode()` and `toString()`, all written by hand or generated. A record names its components once, and the compiler writes the rest.
 
-# What is a Record?
-
-In Java, a 'Record' is a new type that allows for the concise definition of immutable objects that only contain data.
-
-In traditional Java, defining a data-only class required a lot of boilerplate code, including constructors, getters, equals(), hashCode(), toString(), and various other methods.
-
-Records alleviate this inconvenience by enabling data representation with a more concise syntax.
+This one is a response DTO, with `@Schema` annotations for the API's documentation:
 
 ```java
-public record ItemResponseDto (
+public record ItemResponseDto(
     @Schema(description = "Item ID", example = "1")
     Long itemId,
 
@@ -41,20 +35,36 @@ public record ItemResponseDto (
 }
 ```
 
-# Characteristics of Records
+The second constructor maps the domain objects to the DTO, so the mapping sits beside the shape it fills. Any extra constructor like this has to call another of the record's constructors, so every instance goes through the main one.
 
-1. **Immutability**: All fields in a Record are immutable. Once created, their values cannot be changed.
-2. **Automatic Provision of Standard Methods**: Methods such as equals(), hashCode(), and toString() are automatically provided.
-3. **Restricted Inheritance**: Records cannot extend other classes, nor can they be extended.
+## What the compiler provides
 
-# Why Use Records?
+- **Final fields.** Each component becomes a private final field, set once in the constructor. There are no setters.
+- **Accessors.** Each is named after its component: `itemId()`, not `getItemId()`.
+- **Standard methods.** `equals()`, `hashCode()` and `toString()` use every component, so two records with equal values are equal.
+- **Restricted inheritance.** A record can't extend another class, and no class can extend a record. It can still implement interfaces.
 
-1. **Conciseness**: Reduces boilerplate code when defining data-only classes like DTOs.
-2. **Clear Intent**: Using Records clearly indicates that the class is meant for data only.
-3. **Guaranteed Immutability**: Ensures data immutability, minimizing bugs and enhancing code stability.
+## Why it suits a response DTO
 
-# Conclusion
+- **Less code.** The components are the whole definition, so a new field is one line, not a field, a getter and an edit to three methods.
+- **Clear intent.** The word `record` says that the type holds data and nothing else.
+- **No changes after creation.** No later code can set a field to something else between the service that fills the DTO and the response that sends it.
+- **Works with JSON libraries.** Jackson has supported records since version 2.12, and uses the component names as the JSON property names.
 
-Java Records simplify the definition of data-only classes while ensuring code stability and clarity.
+## Limits
 
-When defining objects that represent data and require reduced boilerplate code, consider using 'Record'.
+A record's immutability is shallow. Its fields can't be reassigned, but an object in a field can still change. A list passed to the constructor is the usual case: whoever holds the original can still add to it. A compact constructor closes that gap with a copy:
+
+```java
+public record OrderResponseDto(Long orderId, List<String> itemNames) {
+  public OrderResponseDto {
+    itemNames = List.copyOf(itemNames);
+  }
+}
+```
+
+`List.copyOf` returns a list that can't be modified, and rejects null elements.
+
+Records don't suit every data class, either. A Hibernate entity needs a constructor with no arguments and fields that can change, so entities stay ordinary classes, and the record is what the API returns.
+
+[^1]: OpenJDK, [Records](https://openjdk.org/jeps/395), the proposal that made them permanent.

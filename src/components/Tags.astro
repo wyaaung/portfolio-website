@@ -1,0 +1,19 @@
+---
+import type { TagPage } from '../lib/content.ts';
+import Links from './Links.astro';
+
+interface Props {
+	tags: readonly TagPage[];
+	active?: TagPage | undefined;
+}
+
+const { tags, active } = Astro.props;
+
+const links = tags.map(({ tag, label, path }) => ({
+	label,
+	href: path,
+	'aria-current': tag === active?.tag ? ('page' as const) : undefined,
+}));
+---
+
+<Links links={links} class="text-ink-3 text-sm" aria-label="Tags" />

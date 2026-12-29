@@ -1,49 +1,94 @@
 ---
-import { Image } from 'astro:assets';
-import { getEntry, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.webp';
+import Links from '../components/Links.astro';
+import { author, contactLinks } from '../data/author.ts';
+import { credentials, intro, pages, toolbox } from '../data/profile.ts';
+import Base from '../layouts/Base.astro';
+import { PAGES } from '../lib/page-meta.ts';
+import { linkParts } from '../lib/text.ts';
 
-import Link from '@/components/MDX/Link.astro';
-import Pre from '@/components/MDX/Pre.astro';
-import { siteMetaData } from '@/data/siteMetaData';
-import MainLayout from '@/layouts/MainLayout.astro';
-
-const author = await getEntry('author', 'about');
-
-if (!author) {
-	throw new Error('src/content/author/about.mdx is missing');
-}
-
-const { name, avatar, occupation, company } = author.data;
-const { Content } = await render(author);
+const { headings, verified } = pages.about;
+const links = contactLinks.map(({ label, attrs }) => ({ label, ...attrs }));
 ---
 
-<MainLayout
-	title="About"
-	description={`Learn more about ${siteMetaData.author}, ${siteMetaData.description}. Get to know my background, skills, and experience in software engineering.`}
->
-	<div class="pt-8">
-		<div
-			class="mb-8 flex flex-col-reverse items-center justify-between sm:flex-row sm:items-center"
+<Base page={PAGES.about} contact={false} plain>
+	<header class="lg:grid-cols-page grid grid-cols-1 gap-y-6 lg:gap-x-12">
+		{/* width and height keep the fallback at 352px, not the full original. */}
+		<Picture
+			src={portrait}
+			alt={`Portrait of ${author.name}`}
+			widths={[176, 264, 352]}
+			width={352}
+			height={339}
+			sizes="11rem"
+			formats={['avif', 'webp']}
+			fallbackFormat="jpg"
+			class="size-44 object-cover object-[50%_35%] saturate-85"
+			loading="eager"
+		/>
+		<div class="lg:col-start-2">
+			<h1 class="text-3xl"><span class="sr-only">About </span>{author.name}</h1>
+			<p class="text-ink-2 mt-1 max-w-xl">{author.jobTitle} · {author.focus}</p>
+			{intro.map((paragraph) => (
+				<p class='mt-[1.45em] max-w-xl'>
+					{linkParts(paragraph).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}
+				</p>
+			))}
+			<Links links={links} class="text-ink-3 mt-2 text-sm" />
+		</div>
+	</header>
+
+	<section
+		class="border-rule lg:grid-cols-page mt-10 grid grid-cols-1 border-t pt-6 lg:gap-x-12"
+		aria-labelledby="tech-stack"
+	>
+		<h2 id="tech-stack" class="mb-4 text-xl lg:col-start-2">{headings.toolbox}</h2>
+		<dl
+			class="text-ink-2 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-6 text-[0.93em] leading-normal lg:col-start-2"
 		>
-			<div class="mt-2 text-center sm:mt-0 sm:text-left">
-				<h1 class="text-xl font-bold md:text-3xl lg:text-4xl">{name}</h1>
-				<h2 class="text-sm font-normal md:text-base">
-					{occupation} at <span class="font-semibold">{company}</span>
-				</h2>
+			{toolbox.map(({ area, items }) => (
+				<div class='break-inside-avoid'>
+					<dt class='text-ink-3 text-sm'>{area}</dt>
+					<dd>{items}</dd>
+				</div>
+			))}
+		</dl>
+	</section>
+
+	<section
+		class="border-rule lg:grid-cols-page mt-10 grid grid-cols-1 border-t pt-6 lg:gap-x-12"
+		aria-labelledby="education"
+	>
+		<h2 id="education" class="mb-4 text-xl lg:col-start-2">{headings.education}</h2>
+		<p class="text-ink-3 pt-[0.15em] text-sm lg:col-start-1">{author.education.year}</p>
+		<div>
+			<h3 class="mb-[0.15em] text-[1.2em]">{author.education.school}</h3>
+			<p class="text-ink-2 text-[0.93em] leading-normal">{author.education.degree}.</p>
+		</div>
+	</section>
+
+	<section
+		class="border-rule lg:grid-cols-page mt-10 grid grid-cols-1 border-t pt-6 lg:gap-x-12"
+		aria-labelledby="certifications"
+	>
+		<h2 id="certifications" class="mb-4 text-xl lg:col-start-2">{headings.credentials}</h2>
+		<div class="text-ink-2 text-[0.93em] leading-normal lg:col-start-2">
+			<p class="mb-4">
+				{linkParts(verified).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}
+			</p>
+			<div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-6">
+				{credentials.map(({ group, items }) => (
+					<div>
+						<h3 class='text-ink-3 mb-1 font-sans text-sm tracking-normal'>{group}</h3>
+						<ul class='space-y-2'>
+							{items.map((item) => (
+								<li class='break-inside-avoid'>{item}</li>
+							))}
+						</ul>
+					</div>
+				))}
 			</div>
-			<Image
-				src={avatar}
-				alt={name}
-				width={130}
-				densities={[1, 2, 3]}
-				loading="eager"
-				class="rounded-full"
-			/>
 		</div>
-		<div
-			class="prose dark:prose-dark max-w-none pb-8 text-justify text-sm leading-6 md:text-lg md:leading-8 xl:col-span-2"
-		>
-			<Content components={{ a: Link, pre: Pre }} />
-		</div>
-	</div>
-</MainLayout>
+	</section>
+</Base>

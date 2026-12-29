@@ -1,23 +1,16 @@
 ---
-import Container from '@/components/Container.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import Base from '../layouts/Base.astro';
+import { PAGES } from '../lib/page-meta.ts';
 ---
 
-<BaseLayout title="Page not found" noindex>
-	<Container>
-		<div class="space-x-2 pt-6 pb-8 md:space-y-5">
-			<h1
-				class="text-6xl leading-9 font-extrabold tracking-tight text-gray-900 md:border-r-2 md:px-6 md:text-8xl md:leading-14 dark:text-gray-100"
-			>
-				404
-			</h1>
-		</div>
-		<div class="max-w-md">
-			<p class="mb-4 text-xl leading-normal font-bold md:text-2xl md:leading-8">
-				Sorry we could not find this page.
+<Base page={PAGES.notFound}>
+	<div class="lg:grid-cols-page grid grid-cols-1 pb-10 lg:gap-x-12">
+		<div class="lg:col-start-2">
+			<h1 class="text-3xl">{PAGES.notFound.title}</h1>
+			<p class="text-ink-2 mt-4">
+				Nothing lives at this address. Try the <a href={PAGES.blogs.path}>blogs</a> or the{' '}
+				<a href={PAGES.home.path}>home page</a>.
 			</p>
-			<p class="mb-8">But dont worry, you can find plenty of other things on our homepage.</p>
-			<a href="/">Back to homepage</a>
 		</div>
-	</Container>
-</BaseLayout>
+	</div>
+</Base>

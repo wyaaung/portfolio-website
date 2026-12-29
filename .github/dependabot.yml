@@ -9,3 +9,11 @@ updates:
       timezone: 'Europe/London'
     versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 30
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    target-branch: 'main'
+    schedule:
+      interval: 'weekly'
+      time: '09:00'
+      timezone: 'Europe/London'

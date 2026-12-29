@@ -1,6 +1,47 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@config "../../tailwind.config.ts";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+	--spacing-9\/16: 56.25%;
+	--spacing-content-sm: calc(100vh - 4.5rem);
+	--spacing-content: calc(100vh - 4rem);
+
+	--leading-11: 2.75rem;
+	--leading-12: 3rem;
+	--leading-13: 3.25rem;
+	--leading-14: 3.5rem;
+
+	--tracking-tightest: -0.075em;
+
+	--text-8_5xl: 7rem;
+
+	--font-sans:
+		Mukta, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol,
+		Noto Color Emoji;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentcolor);
+	}
+}
 
 html::-webkit-scrollbar {
 	display: none;
@@ -26,5 +67,5 @@ html::-webkit-scrollbar {
 }
 
 .underline-magical {
-	@apply bg-gradient-to-r from-cyan-500 to-cyan-500 bg-no-repeat no-underline [background-position:0_100%] [background-size:100%_0.2em] focus:[background-size:100%_100%] hover:text-white hover:[background-size:100%_100%] motion-safe:transition-all motion-safe:duration-300 dark:from-cyan-500 dark:to-cyan-500;
+	@apply bg-linear-to-r from-cyan-500 to-cyan-500 bg-no-repeat no-underline bg-position-[0_100%] bg-size-[100%_0.2em] focus:bg-size-[100%_100%] hover:text-white hover:bg-size-[100%_100%] motion-safe:transition-all motion-safe:duration-300 dark:from-cyan-500 dark:to-cyan-500;
 }

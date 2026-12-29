@@ -1,8 +1,8 @@
 <div align="center">
-  <h1 align="center">Personal Portfolio Website</h1>
+	<h1 align="center">Personal Portfolio Website</h1>
 </div>
 
-This repository holds my personal portfolio blogging site built with Next.js, Tailwind CSS, and native MDX processing. This is easily configurable and customisable. 
+This repository holds my personal portfolio blogging site built with Astro, Tailwind CSS, and native MDX processing. This is easily configurable and customisable.
 
 ## Preview
 
@@ -10,16 +10,14 @@ This repository holds my personal portfolio blogging site built with Next.js, Ta
 
 ## Tech Stack
 
-- **Framework**: [Next.js 16](https://nextjs.org/)
+- **Framework**: [Astro 7](https://astro.build/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **UI Framework**: [React 19](https://react.dev/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Content Management**: Native [MDX](https://mdxjs.com/) processing with [@next/mdx](https://nextjs.org/docs/app/building-your-application/configuring/mdx)
+- **Content Management**: [MDX](https://mdxjs.com/)
 - **Animation**: [Framer Motion](https://www.framer.com/motion/)
 - **Smooth Scrolling**: [Lenis](https://lenis.darkroom.engineering/)
-- **Command Palette**: [kbar](https://kbar.vercel.app/)
-- **Analytics**: [Vercel Web Analytics](https://vercel.com/docs/analytics) & [Speed Insights](https://vercel.com/docs/speed-insights)
-- **Deployment**: [Vercel](https://vercel.com)
+- **Deployment**: [Cloudflare Pages](https://pages.cloudflare.com/)
 
 ### Tooling
 
@@ -37,8 +35,7 @@ Biome provides ultra-fast linting and formatting with zero configuration, replac
 
 Here's what you need to be able to run this portfolio website:
 
-- [Node.js](https://nodejs.org/en/download/) version 20.11 or higher
-
+- [Node.js](https://nodejs.org/en/download/) version 22.23.4 or higher
 
 ### 1. Clone the repository
 
@@ -61,4 +58,4 @@ npm run dev
 
 ### 4. Open the app in your browser
 
-Visit [http://localhost:3000](http://localhost:3000) in your browser.
+Visit [http://localhost:4321](http://localhost:4321) in your browser.

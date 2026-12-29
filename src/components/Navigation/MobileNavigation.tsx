@@ -21,7 +21,7 @@ const MobileNavigation = () => {
 		<div className='sm:hidden'>
 			<button
 				type='button'
-				className='mr-1 ml-1 h-10 w-10 rounded p-1'
+				className='mr-1 ml-1 h-10 w-10 rounded-sm p-1'
 				aria-label='Toggle Menu'
 				onClick={() => setNavigationShown((previous) => !previous)}
 			>
@@ -41,7 +41,7 @@ const MobileNavigation = () => {
 						<button
 							type='button'
 							aria-label='Toggle modal'
-							className='h-8 w-8 rounded'
+							className='h-8 w-8 rounded-sm'
 							onClick={() => setNavigationShown((previous) => !previous)}
 						>
 							<X className='text-gray-900 dark:text-gray-100' size={24} />
@@ -52,7 +52,7 @@ const MobileNavigation = () => {
 							<Link
 								href='/'
 								onClick={() => setNavigationShown((previous) => !previous)}
-								className={`horizontal-underline font-bold text-gray-900 tracking-widest backdrop:text-2xl dark:text-gray-100 ${
+								className={`horizontal-underline font-bold tracking-widest text-gray-900 backdrop:text-2xl dark:text-gray-100 ${
 									pathName === '/' ? 'horizontal-underline-active' : ''
 								}`}
 							>
@@ -66,7 +66,7 @@ const MobileNavigation = () => {
 									<Link
 										href={href}
 										onClick={() => setNavigationShown((previous) => !previous)}
-										className={`horizontal-underline font-bold text-gray-900 tracking-widest backdrop:text-2xl dark:text-gray-100 ${
+										className={`horizontal-underline font-bold tracking-widest text-gray-900 backdrop:text-2xl dark:text-gray-100 ${
 											active ? 'horizontal-underline-active' : ''
 										}`}
 									>

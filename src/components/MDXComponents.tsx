@@ -30,6 +30,7 @@ const MDXLayoutRenderer = ({ content, toc }: MDXLayout) => {
 	// Enhanced components with access to TOC data
 	const enhancedComponents: MDXComponents = {
 		...components,
+		// biome-ignore lint/correctness/noComponentHookFactories: Needs the TOC from this render
 		TableOfContentInline: (props: TableOfContentInlineProps) => (
 			<TableOfContentInline tableOfContentItems={content.toc || toc} {...props} />
 		),

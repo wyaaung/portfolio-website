@@ -15,8 +15,8 @@ const AuthorLayout = ({ children, content }: Props) => {
 		<div className='pt-8'>
 			<div className='mb-8 flex flex-col-reverse items-center justify-between sm:flex-row sm:items-center'>
 				<div className='mt-2 text-center sm:mt-0 sm:text-left'>
-					<h1 className='font-bold text-xl md:text-3xl lg:text-4xl'>William (Wai Yan) Aung</h1>
-					<h2 className='font-normal text-sm md:text-base'>
+					<h1 className='text-xl font-bold md:text-3xl lg:text-4xl'>William (Wai Yan) Aung</h1>
+					<h2 className='text-sm font-normal md:text-base'>
 						{occupation} at <span className='font-semibold'>{company}</span>
 					</h2>
 				</div>

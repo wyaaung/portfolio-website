@@ -14,7 +14,7 @@ const RecentBlogs = ({ blogs }: RecentBlogsProps) => {
 	return (
 		<div className='mt-6'>
 			<div className='divide-gray-200 dark:divide-gray-700'>
-				<h3 className='font-extrabold text-2xl text-gray-900 leading-9 tracking-tight sm:text-3xl sm:leading-10 md:text-4xl md:leading-14 dark:text-gray-100'>
+				<h3 className='text-2xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-3xl sm:leading-10 md:text-4xl md:leading-14 dark:text-gray-100'>
 					Recent Blogs
 				</h3>
 				<ul>
@@ -31,7 +31,7 @@ const RecentBlogs = ({ blogs }: RecentBlogsProps) => {
 				</ul>
 			</div>
 			{blogs.length > MAX_RECENT_BLOG && (
-				<div className='flex justify-end font-medium text-base leading-6'>
+				<div className='flex justify-end text-base leading-6 font-medium'>
 					<Link href='/blogs' aria-label='Read all blogs'>
 						<span className='underline-magical cursor-pointer font-bold'>
 							Read All Blogs &rarr;

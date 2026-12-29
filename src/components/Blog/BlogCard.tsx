@@ -22,9 +22,9 @@ const BlogCard = ({ title, summary, tags, slug, showTags = true, index }: Props)
 			animate={{ scale: 1, opacity: 1 }}
 			transition={{ duration: 0.6, delay: index / 10 }}
 		>
-			<article className='cursor-pointer gap-3 space-y-2 bg-opacity-20 py-5 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0'>
+			<article className='cursor-pointer gap-3 space-y-2 py-5 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0'>
 				<div className='space-y-3 xl:col-span-4'>
-					<span className='font-bold text-2xl leading-8 tracking-tight'>
+					<span className='text-2xl leading-8 font-bold tracking-tight'>
 						<Link href={`/blogs/${slug}`} aria-label={`Read "${title}"`}>
 							<span className='text-gray-900 hover:text-cyan-500 dark:text-gray-100 dark:hover:text-cyan-500'>
 								{title}

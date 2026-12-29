@@ -65,7 +65,7 @@ const TableOfContentInline = ({
 					<li key={nestedTableofContentItem.url}>
 						<a
 							href={nestedTableofContentItem.url}
-							className='not-prose border-cyan-400 border-b no-underline dark:border-cyan-500'
+							className='not-prose border-b border-cyan-400 no-underline dark:border-cyan-500'
 						>
 							{nestedTableofContentItem.value}
 						</a>
@@ -82,7 +82,7 @@ const TableOfContentInline = ({
 		<>
 			{asDisclosure ? (
 				<details open={!collapse}>
-					<summary className='ml-6 pt-2 pb-2 font-bold text-xl'>Table of Contents</summary>
+					<summary className='ml-6 pt-2 pb-2 text-xl font-bold'>Table of Contents</summary>
 					<div className='ml-6'>{createList(nestedTableOfContentItems)}</div>
 				</details>
 			) : (

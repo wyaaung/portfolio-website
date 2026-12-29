@@ -9,10 +9,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-public/sitemap.xml
+# astro
+/dist/
+/.astro/
 
 # production
 /build
@@ -31,17 +30,18 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
+.env.production
 .env*.local
 
-# vercel
-.vercel
+# cloudflare
+.wrangler
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # Contentlayer
 .contentlayer
 
-# search
-/public/search.json
+# gstack
+.gstack/

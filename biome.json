@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -26,9 +26,9 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "a11y": {
-        "recommended": true,
+        "preset": "recommended",
         "noAccessKey": "error",
         "noAriaUnsupportedElements": "error",
         "noStaticElementInteractions": "warn",
@@ -39,20 +39,20 @@
         "useValidAnchor": "error"
       },
       "complexity": {
-        "recommended": true,
+        "preset": "recommended",
         "noUselessFragments": "error",
         "noUselessTernary": "error",
         "useOptionalChain": "error"
       },
       "correctness": {
-        "recommended": true,
+        "preset": "recommended",
         "noUnusedImports": "error",
         "noUnusedVariables": "error",
         "useExhaustiveDependencies": "warn",
         "useHookAtTopLevel": "error"
       },
       "style": {
-        "recommended": true,
+        "preset": "recommended",
         "noNegationElse": "off",
         "noNonNullAssertion": "warn",
         "useConsistentArrayType": "error",
@@ -62,19 +62,13 @@
         "useNumberNamespace": "error"
       },
       "suspicious": {
-        "recommended": true,
+        "preset": "recommended",
         "noExplicitAny": "warn",
         "noArrayIndexKey": "warn",
         "noConfusingVoidType": "error"
       },
       "nursery": {
-        "useSortedClasses": {
-          "level": "error",
-          "options": {
-            "attributes": ["className"],
-            "functions": ["clsx", "cva", "tw"]
-          }
-        }
+        "useTailwindSortedClasses": { "level": "error", "fix": "safe" }
       }
     }
   },
@@ -102,6 +96,10 @@
       }
     }
   },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": { "enabled": true }
+  },
   "css": {
     "parser": {
       "cssModules": false,
@@ -110,5 +108,11 @@
     "linter": {
       "enabled": true
     }
+  },
+  "tailwind": {
+    "stylesheet": "./src/css/tailwind.css",
+    "attributes": ["class", "className"],
+    "mergeFunctions": ["clsx", "tw"],
+    "variantFunctions": ["cva"]
   }
 }

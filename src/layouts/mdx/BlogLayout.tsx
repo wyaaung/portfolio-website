@@ -21,7 +21,7 @@ const BlogLayout = ({ content, children, next, prev }: Props) => {
 				<PageTitle>{frontmatter.title}</PageTitle>
 				<dl>
 					<dt className='sr-only'>Published on</dt>
-					<dd className='flex flex-col justify-center font-medium text-base text-white leading-6 sm:flex-row sm:space-x-2'>
+					<dd className='flex flex-col justify-center text-base leading-6 font-medium text-white sm:flex-row sm:space-x-2'>
 						<div className='flex items-center justify-center space-x-2'>
 							{formatDate(frontmatter.date)}
 						</div>

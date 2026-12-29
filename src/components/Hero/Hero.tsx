@@ -27,10 +27,10 @@ const Hero = () => {
 				<div className='mx-auto w-screen max-w-3xl px-4 sm:px-9 xl:max-w-5xl xl:px-0'>
 					<div className='-mt-36'>
 						<div ref={ref} className='flex cursor-default flex-col space-y-2'>
-							<h1 className='font-semibold text-4xl sm:text-6xl md:text-7xl xl:text-8xl'>
+							<h1 className='text-4xl font-semibold sm:text-6xl md:text-7xl xl:text-8xl'>
 								William (Wai Yan) Aung
 							</h1>
-							<h2 className='font-medium text-2xl opacity-80 sm:text-5xl md:text-5xl xl:text-6xl'>
+							<h2 className='text-2xl font-medium opacity-80 sm:text-5xl md:text-5xl xl:text-6xl'>
 								Software Engineer
 							</h2>
 							<Link
@@ -44,7 +44,7 @@ const Hero = () => {
 							animate={{
 								transform: `translateY(${progress * 10}vh)`,
 							}}
-							className='-translate-x-1/2 absolute bottom-4 left-1/2 transform md:bottom-8'
+							className='absolute bottom-4 left-1/2 -translate-x-1/2 transform md:bottom-8'
 						>
 							<button
 								type='button'
@@ -63,7 +63,7 @@ const Hero = () => {
 				</div>
 			</div>
 			<canvas
-				className='pointer-events-none absolute inset-0 w-full bg-skin-base'
+				className='bg-skin-base pointer-events-none absolute inset-0 w-full'
 				id='canvas'
 			></canvas>
 		</div>

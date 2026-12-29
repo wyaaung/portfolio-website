@@ -3,11 +3,9 @@ import '@/css/tailwind.css';
 
 import type { Metadata } from 'next/types';
 
-import Analytics from '@/components/Analytics';
 import Footer from '@/components/Footer';
 import { Header } from '@/components/Navigation/Header';
 import { siteMetaData } from '@/data/siteMetaData';
-import { KBarSearchProvider } from '@/lib/search/kbar';
 import LenisProvider from '@/providers/LenisProvider';
 import ThemeProvider from '@/providers/ThemeProvider';
 
@@ -78,16 +76,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 			<link rel='alternate' type='application/rss+xml' href={`${basePath}/feed.xml`} />
 			<body className='bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white'>
 				<ThemeProvider attribute='class' defaultTheme='dark' enableSystem>
-					<KBarSearchProvider
-						kbarConfig={{ searchDocumentsPath: `${process.env.BASE_PATH || ''}/search.json` }}
-					>
-						<Header />
-						<LenisProvider>
-							<main>{children}</main>
-						</LenisProvider>
-						<Footer />
-					</KBarSearchProvider>
-					<Analytics />
+					<Header />
+					<LenisProvider>
+						<main>{children}</main>
+					</LenisProvider>
+					<Footer />
 				</ThemeProvider>
 			</body>
 		</html>

@@ -34,15 +34,15 @@ const BlogListLayout = ({
 	return (
 		<>
 			<div className='space-y-2 rounded-lg pt-8 pb-3 md:space-y-5'>
-				<h1 className='font-extrabold text-3xl text-gray-900 leading-9 tracking-tight sm:text-4xl sm:leading-10 md:text-5xl md:leading-14 dark:text-gray-100'>
+				<h1 className='text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14 dark:text-gray-100'>
 					{title}
 				</h1>
 			</div>
 			<div className='flex sm:space-x-24'>
-				<div className='hidden h-full max-h-screen min-w-[250px] max-w-[250px] flex-wrap overflow-auto rounded bg-gray-50 pt-5 shadow-md sm:flex dark:bg-gray-900/70 dark:shadow-gray-800/40'>
+				<div className='hidden h-full max-h-screen max-w-[250px] min-w-[250px] flex-wrap overflow-auto rounded-sm bg-gray-50 pt-5 shadow-md sm:flex dark:bg-gray-900/70 dark:shadow-gray-800/40'>
 					<div className='px-6 py-4'>
 						{pathname.startsWith('/blogs') ? (
-							<h3 className='font-bold text-cyan-500 text-xl uppercase'>All Blogs</h3>
+							<h3 className='text-xl font-bold text-cyan-500 uppercase'>All Blogs</h3>
 						) : (
 							<Link
 								href='/blogs'

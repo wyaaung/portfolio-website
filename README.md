@@ -15,7 +15,7 @@ My personal portfolio and blog. It's a static site built with Astro, Tailwind CS
 - **Content**: [MDX](https://mdxjs.com/)
 - **Linting and formatting**: [Biome](https://biomejs.dev/)
 - **Tests**: [Vitest](https://vitest.dev/)
-- **Hosting**: [Cloudflare Pages](https://pages.cloudflare.com/)
+- **Hosting**: [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/)
 
 ## Getting started
 
@@ -42,7 +42,7 @@ Then open [http://localhost:4321](http://localhost:4321).
 | `npm run lint:fix` | Fixes what it can |
 | `npm run typecheck` | Checks types |
 
-Staged files are linted and formatted on each commit. Pull requests run the lint, type check, tests and build. Merging into `main` runs them again and, if they pass, deploys the site to Cloudflare Pages.
+Staged files are linted and formatted on each commit. Pull requests run the lint, type check, tests and build. Merging into `main` runs them again and, if they pass, deploys the site to the `portfolio` Worker on Cloudflare, set up in `wrangler.jsonc`.
 
 ## Making changes
 

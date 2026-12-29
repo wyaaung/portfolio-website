@@ -17,6 +17,7 @@
     "format": "biome format --write src/",
     "format:check": "biome format src/",
     "check": "biome check src/",
+    "typecheck": "astro check",
     "test": "vitest run",
     "prepare": "husky"
   },
@@ -34,6 +35,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "2.6.12",
     "@tailwindcss/typography": "^0.5.19",
     "husky": "^9.1.7",

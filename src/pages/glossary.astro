@@ -4,7 +4,6 @@ import { plainly } from '../data/profile.ts';
 import Base from '../layouts/Base.astro';
 import { PAGES } from '../lib/page-meta.ts';
 
-/** The pages with a version in plain words here. A Blog's is under its title in every list. */
 const pages = [{ page: PAGES.about, words: plainly.about }];
 
 const sections = [
@@ -21,7 +20,7 @@ const sections = [
 	<div class="lg:grid-cols-page grid grid-cols-1 pb-10 lg:gap-x-12">
 		<div class="lg:col-start-2">
 			<h1 class="text-3xl">{PAGES.glossary.title}</h1>
-			<p class="text-ink-2 mt-4">What the technical words and short forms on this site mean.</p>
+			<p class="text-ink-2 mt-4">What the technical words and short forms in the blogs mean.</p>
 		</div>
 	</div>
 	<div class="space-y-16">

@@ -5,7 +5,6 @@ import Links from './Links.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
-	/** The current page's breadcrumb trail, from its PageMeta. */
 	trail: readonly Crumb[];
 }
 
@@ -13,12 +12,9 @@ const { trail } = Astro.props;
 const pages = [PAGES.blogs, PAGES.tags, PAGES.about];
 
 const own = trail.at(-1)?.path;
-// The home page is a name and its links already, so there the header is the theme toggle alone.
 const isHome = own === PAGES.home.path;
-// The nearest link above the page, or its own: Tags on a Tag's page, though Tags sit under Blogs.
 const nearest = trail.findLast((crumb) => pages.some(({ path }) => path === crumb.path))?.path;
-// "page" on the link's own page. On a page under it (Blogs on a Blog, Tags on a Tag) the link is the
-// current section, not the page, so it is "true".
+// "page" on the link's own page, "true" on a page under it.
 const current = (path: string): 'page' | 'true' | undefined =>
 	path !== nearest ? undefined : path === own ? 'page' : 'true';
 const links = pages.map(({ path, title }) => ({
@@ -28,7 +24,7 @@ const links = pages.map(({ path, title }) => ({
 }));
 ---
 
-{/* lib/theme.ts names .site-header. */}
+{/* lib/theme.ts styles .site-header. */}
 <header
 	class="site-header flex flex-wrap items-center gap-x-6 py-4 [view-transition-name:site-header] print:hidden"
 >
@@ -37,14 +33,9 @@ const links = pages.map(({ path, title }) => ({
 			{author.name}
 		</a>
 	)}
-	{/* The nav and the theme toggle wrap as one item, so the toggle never takes a line alone. */}
 	<div class="ml-auto flex items-center">
 		{!isHome && (
 			<nav aria-label='Main'>
-				{/*
-				 * The toggle's target starts where the last link's ends. So that link has no room after it,
-				 * which leaves the toggle's icon about as far from it as the links are from each other.
-				 */}
 				<Links
 					links={links}
 					quiet

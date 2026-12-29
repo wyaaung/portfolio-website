@@ -1,16 +1,9 @@
-/*
- * Tailwind, and the few things it can't say in a class. A page's styles are the classes in its
- * markup, so only .astro files are searched for them.
- */
+/* Only .astro files hold classes. */
 @import "tailwindcss" source(none);
 @source "../**/*.astro";
 @plugin "@tailwindcss/typography";
 
-/*
- * The colours are lib/palette.ts's custom properties, which Base.astro inlines in every page's head,
- * each with a light and a dark value: so `text-ink` is right in both, and no class needs `dark:`. The
- * typefaces' are set by <Font>, there too.
- */
+/* Base.astro inlines these variables, each with a light and a dark value, so nothing needs `dark:`. */
 @theme inline {
 	--color-*: initial;
 	--color-paper: var(--paper);
@@ -28,10 +21,8 @@
 }
 
 @theme {
-	/* For code only. */
 	--font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 
-	/* Sizes that grow a little with the screen. A line's height is set apart from them. */
 	--text-*: initial;
 	--text-sm: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
 	--text-base: clamp(1.06rem, 1.02rem + 0.2vw, 1.19rem);
@@ -40,12 +31,10 @@
 	--text-2xl: clamp(1.83rem, 1.62rem + 1vw, 2.4rem);
 	--text-3xl: clamp(2.2rem, 1.85rem + 1.7vw, 3.1rem);
 
-	/* Where the page has room for its margin, which holds dates, labels and a Blog's contents. */
 	--breakpoint-lg: 60rem;
 	--grid-template-columns-page: 11rem minmax(0, 1fr);
 }
 
-/* What every heading, paragraph, link and focused element has, wherever it is. */
 @layer base {
 	h1,
 	h2,
@@ -68,7 +57,6 @@
 	}
 }
 
-/* The palette, for the typography plugin's `prose`. */
 @utility prose-ink {
 	--tw-prose-body: var(--ink);
 	--tw-prose-headings: var(--ink);
@@ -89,7 +77,6 @@
 	--tw-prose-pre-bg: var(--paper-2);
 }
 
-/* Pages cross-fade. No class can ask for it. */
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition {
 		navigation: auto;

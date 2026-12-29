@@ -1,4 +1,3 @@
-/** A two-tone code theme in the palette's CSS variables, so code blocks follow the light/dark tokens. */
 export const inkTheme = {
 	name: 'ink',
 	type: 'light' as const,

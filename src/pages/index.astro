@@ -8,7 +8,6 @@ import { PAGES } from '../lib/page-meta.ts';
 const links = [PAGES.blogs, PAGES.about].map(({ path, title }) => ({ label: title, href: path }));
 ---
 
-{/* A calling card: a name, a line and two links, in the middle of the screen. */}
 <Base page={PAGES.home} centred>
 	<div class="grid h-full content-center justify-items-center text-center">
 		<h1 class="text-3xl">{author.name}</h1>
@@ -16,7 +15,6 @@ const links = [PAGES.blogs, PAGES.about].map(({ path, title }) => ({ label: titl
 			{tagline.map((line) => <span class='block'>{line} </span>)}
 		</p>
 		<nav aria-label="Main">
-			{/* The words stand further apart than in the header or the footer. */}
 			<Links links={links} class="justify-center [--shortest:1.1em]" />
 		</nav>
 	</div>

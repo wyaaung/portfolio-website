@@ -1,11 +1,9 @@
 ---
 import { Picture } from 'astro:assets';
 import portrait from '../assets/portrait.webp';
-import Credentials from '../components/Credentials.astro';
 import Links from '../components/Links.astro';
-import Toolbox from '../components/Toolbox.astro';
 import { author, contactLinks } from '../data/author.ts';
-import { intro, pages } from '../data/profile.ts';
+import { credentials, intro, pages, toolbox } from '../data/profile.ts';
 import Base from '../layouts/Base.astro';
 import { PAGES } from '../lib/page-meta.ts';
 import { linkParts } from '../lib/text.ts';
@@ -14,10 +12,9 @@ const { headings, verified } = pages.about;
 const links = contactLinks.map(({ label, attrs }) => ({ label, ...attrs }));
 ---
 
-{/* The page gives the contact links itself, under the introduction. */}
 <Base page={PAGES.about} contact={false} plain>
 	<header class="lg:grid-cols-page grid grid-cols-1 gap-y-6 lg:gap-x-12">
-		{/* width and height make the fallback src the 352w JPEG, not the 1673 px original. */}
+		{/* width and height keep the fallback at 352px, not the full original. */}
 		<Picture
 			src={portrait}
 			alt={`Portrait of ${author.name}`}
@@ -31,7 +28,6 @@ const links = contactLinks.map(({ label, attrs }) => ({ label, ...attrs }));
 			loading="eager"
 		/>
 		<div class="lg:col-start-2">
-			{/* The home page's heading names the Author too. */}
 			<h1 class="text-3xl"><span class="sr-only">About </span>{author.name}</h1>
 			<p class="text-ink-2 mt-1 max-w-xl">{author.jobTitle} · {author.focus}</p>
 			{intro.map((paragraph) => (
@@ -48,7 +44,16 @@ const links = contactLinks.map(({ label, attrs }) => ({ label, ...attrs }));
 		aria-labelledby="tech-stack"
 	>
 		<h2 id="tech-stack" class="mb-4 text-xl lg:col-start-2">{headings.toolbox}</h2>
-		<div class="text-ink-2 text-[0.93em] leading-normal lg:col-start-2"><Toolbox /></div>
+		<dl
+			class="text-ink-2 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-6 text-[0.93em] leading-normal lg:col-start-2"
+		>
+			{toolbox.map(({ area, items }) => (
+				<div class='break-inside-avoid'>
+					<dt class='text-ink-3 text-sm'>{area}</dt>
+					<dd>{items}</dd>
+				</div>
+			))}
+		</dl>
 	</section>
 
 	<section
@@ -56,7 +61,6 @@ const links = contactLinks.map(({ label, attrs }) => ({ label, ...attrs }));
 		aria-labelledby="education"
 	>
 		<h2 id="education" class="mb-4 text-xl lg:col-start-2">{headings.education}</h2>
-		{/* The date starts level with the words beside it. */}
 		<p class="text-ink-3 pt-[0.15em] text-sm lg:col-start-1">{author.education.year}</p>
 		<div>
 			<h3 class="mb-[0.15em] text-[1.2em]">{author.education.school}</h3>
@@ -73,7 +77,18 @@ const links = contactLinks.map(({ label, attrs }) => ({ label, ...attrs }));
 			<p class="mb-4">
 				{linkParts(verified).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}
 			</p>
-			<Credentials />
+			<div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-6">
+				{credentials.map(({ group, items }) => (
+					<div>
+						<h3 class='text-ink-3 mb-1 font-sans text-sm tracking-normal'>{group}</h3>
+						<ul class='space-y-2'>
+							{items.map((item) => (
+								<li class='break-inside-avoid'>{item}</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
 		</div>
 	</section>
 </Base>

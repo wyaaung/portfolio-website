@@ -1,9 +1,4 @@
-/**
- * The Author's record, for About and the home page: edit it here to change what they say. Dates
- * come from repository history. lib/profile-schema.ts says what each field is for, and a mistake
- * fails the build with the path to the bad entry. author.ts takes who the Author is and the contact
- * details from here.
- */
+/** Edit this to change About and the home page. */
 import { type Profile, parseProfile } from '../lib/profile-schema.ts';
 
 export const profile = parseProfile({

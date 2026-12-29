@@ -1,20 +1,12 @@
 ---
-/**
- * The glossary, on every page, after the ways to reach the Author. A page that already
- * gives those itself, such as About, leaves them out here, so nothing is said twice.
- */
 import { GLOSSARY_PATH } from '../config/site.ts';
 import { contactLinks } from '../data/author.ts';
 import Links from './Links.astro';
 
 interface Props {
-	/** Whether to give the contact links. */
 	contact: boolean;
-	/** Whether the glossary page has this page in plain words, to link there. */
 	plain: boolean;
-	/** Whether it is centred, as the page's words are. */
 	centred: boolean;
-	/** The current page's path, to mark the link to it (WCAG 2.4.8). */
 	path: string;
 }
 

@@ -1,9 +1,4 @@
-/**
- * The Blogs, read from their files in plain Node, for the tests: the same folder, file pattern, ids
- * and schema as Astro's `blogs` collection (src/content.config.ts), so they see the Blogs the build
- * sees and refuse what it refuses. An impossible date is refused here only: YAML makes a real day of
- * `2026-02-31`, so the build can't tell.
- */
+/** Reads the Blogs as the build does, for tests, and refuses impossible dates, which the build can't spot. */
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'astro/zod';
@@ -13,7 +8,6 @@ import { BLOG_PATTERN, BLOGS_DIR, blogId } from '../src/lib/paths.ts';
 
 const FRONT_MATTER = /^\uFEFF?\s*---\r?\n([\s\S]*?\r?\n)?---[^\S\n]*(?:\r?\n|$)/;
 
-/** As Astro reads front matter: an unquoted date is a Date. */
 const YAML_OPTIONS = /** @type {const} */ ({
 	customTags: ['timestamp'],
 	merge: true,
@@ -21,10 +15,8 @@ const YAML_OPTIONS = /** @type {const} */ ({
 });
 
 /**
- * One Blog. `source` is its text after the front matter, and `body` the same under the name Astro
- * gives it.
  * @param {string} dir
- * @param {string} name its path under `dir`
+ * @param {string} name
  */
 function readBlog(dir, name) {
 	const id = blogId(name);
@@ -51,6 +43,5 @@ function readBlog(dir, name) {
 	return { id, file, source, body: source, data: result.data };
 }
 
-/** Every Blog in `dir`, in the order and with the Tags that readBlogs gives them. */
 export const readBlogsIn = (dir = BLOGS_DIR) =>
 	readBlogs(globSync(BLOG_PATTERN, { cwd: dir }).map((name) => readBlog(dir, name)));

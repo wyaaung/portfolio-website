@@ -8,11 +8,6 @@ import { CARD_SIZE, type Card, cards } from '../../lib/page-meta.ts';
 import { palette } from '../../lib/palette.ts';
 import { pngOf } from '../../lib/png.ts';
 
-/**
- * Cards, rendered at build time. Which Cards exist, and their text, come from
- * page-meta.ts; the colours come from the palette.
- */
-
 export const getStaticPaths = (async () =>
 	cards(await getBlogs()).map(({ route, card }) => ({
 		params: { route },
@@ -31,10 +26,9 @@ const fonts = Promise.all(
 );
 
 const { width, height } = CARD_SIZE;
-// Satori sizes boxes as content-box: the content plus this padding fills the Card exactly.
+// Satori adds padding outside the box.
 const PADDING = { x: 100, y: 72 };
 
-// A Card is an image, so it can't follow the reader's theme: it always uses the light scheme.
 const PAPER = palette.paper.light;
 const INK = palette.ink.light;
 const INK_3 = palette['ink-3'].light;
@@ -71,7 +65,6 @@ export const GET: APIRoute = async ({ props }) => {
 						fontSize: titleSize,
 						lineHeight: 1.18,
 						letterSpacing: -0.5,
-						// Keeps a last word from standing alone.
 						textWrap: 'balance',
 					},
 					title,
@@ -87,7 +80,7 @@ export const GET: APIRoute = async ({ props }) => {
 			width,
 			height,
 			fonts: await fonts,
-			// Satori asks for a font for each character ours lack, and draws an empty box without one.
+			// Without this, Satori draws an empty box for a missing character.
 			loadAdditionalAsset: async (_code, segment) => {
 				throw new Error(`The Card "${title}" needs "${segment}", which its font doesn't have.`);
 			},

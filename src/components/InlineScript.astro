@@ -1,11 +1,6 @@
 ---
-/**
- * An inline <script> the Content-Security-Policy allows: it adds the hash of `code`, exactly as
- * rendered, to this page's policy. Any other inline script is refused. A `type` such as
- * "speculationrules" is hashed the same way; a data block such as JSON-LD never runs, so it needs
- * no hash and no component.
- */
-import { scriptHash } from '../lib/csp.ts';
+/** The security policy refuses any inline script that doesn't go through here. */
+import { cspHash } from '../lib/csp.ts';
 
 interface Props {
 	code: string;
@@ -13,8 +8,8 @@ interface Props {
 }
 
 const { code, type } = Astro.props;
-// Undefined under `astro dev`, which applies no policy.
-Astro.csp?.insertScriptHash(scriptHash(code));
+// Undefined in dev, which has no policy.
+Astro.csp?.insertScriptHash(cspHash(code));
 ---
 
 <script is:inline type={type} set:html={code} />

@@ -34,7 +34,6 @@ describe('themeColorMetas', () => {
 	});
 });
 
-/** Matches `meta[attr][attr*="value"]` against a meta's attributes: all the scripts ask of the DOM. */
 const matches = (attributes: Record<string, string>, selector: string) => {
 	const [tag, ...parts] = selector.split('[');
 	return (
@@ -54,7 +53,6 @@ const fire = (listeners: Listeners, type: string, event: object = {}) => {
 	for (const listener of listeners.get(type) ?? []) listener(event);
 };
 
-/** Just enough of a page, built from the module's own metas, to run the generated scripts in. */
 function page({
 	stored = null as string | null,
 	system = 'light' as Scheme,
@@ -86,7 +84,6 @@ function page({
 		getBoundingClientRect: () => ({ left: 0, top: 0, width: 44, height: 44 }),
 	};
 	const reveals: string[][] = [];
-	/** Settles each view transition's `finished`, in the order they started. */
 	const finish: (() => void)[] = [];
 	const documentListeners: Listeners = new Map();
 	const windowListeners: Listeners = new Map();
@@ -130,11 +127,8 @@ function page({
 		reveals,
 		finish,
 		click: () => fire(buttonListeners, 'click'),
-		/** An event on window, as the browser fires it. */
 		onWindow: (type: string, event?: object) => fire(windowListeners, type, event),
-		/** An event on document, as the browser fires it. */
 		onDocument: (type: string, event?: object) => fire(documentListeners, type, event),
-		/** The theme the page shows: [<html> data-theme, the metas, the toggle's title and name]. */
 		shows: () => [
 			root.dataset.theme ?? 'system',
 			metas.map((m) => m.content),
@@ -174,7 +168,6 @@ describe('prePaintScript', () => {
 });
 
 describe('toggleScript', () => {
-	/** Three clicks from System: [theme, stored, metas, name, reveals so far] after each. */
 	const cycle = (options: Parameters<typeof page>[0]) => {
 		const p = page(options);
 		p.run(toggleScript);
@@ -225,7 +218,6 @@ describe('toggleScript', () => {
 		p.click();
 		const during = [...p.classes];
 		p.click();
-		// The browser skips the first transition as the second starts, which settles it.
 		const [first, second] = p.finish;
 		first?.();
 		await setImmediate();
@@ -242,7 +234,6 @@ describe('toggleScript', () => {
 		expect(p.shows()).toEqual(['dark', [dark, dark], 'Theme: Dark|Theme: Dark']);
 	});
 
-	/** Another page or tab changes the stored theme, then the browser fires the event. */
 	it.each<[string, (p: ReturnType<typeof page>) => void]>([
 		['restored from the back/forward cache', (p) => p.onWindow('pageshow', { persisted: true })],
 		['a prerendered page is activated', (p) => p.onDocument('prerenderingchange')],

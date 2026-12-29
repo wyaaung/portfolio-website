@@ -1,13 +1,5 @@
-/**
- * What tests share: fixture Blog entries, for tests of the modules that take them, and the reading
- * level of a text. Only tests import this module.
- */
 import type { BlogEntry } from './blog.ts';
 
-/**
- * A fixture Blog entry, the test adapter in place of Astro's `blogs` collection: a Blog
- * titled `Title of <id>`, tagged kubernetes, published on 1 June 2026, with `data` over those.
- */
 export const blogEntry = (id: string, data: Partial<BlogEntry['data']> = {}): BlogEntry => ({
 	id,
 	data: {
@@ -20,7 +12,6 @@ export const blogEntry = (id: string, data: Partial<BlogEntry['data']> = {}): Bl
 	},
 });
 
-/** Syllables in a word, near enough: its groups of vowels, less a silent last e. */
 const syllables = (word: string) =>
 	Math.max(
 		1,
@@ -32,7 +23,7 @@ const syllables = (word: string) =>
 		).length,
 	);
 
-/** The years of school `text` asks for, by Flesch and Kincaid's formula. */
+/** Years of school the text asks for (Flesch–Kincaid). */
 export const grade = (text: string) => {
 	const sentences = text.split(/[.!?]+(?:\s|$)/).filter(Boolean).length;
 	const words = text.match(/[A-Za-z’'-]+/g) ?? [];

@@ -1,30 +1,18 @@
 ---
-/**
- * A Blog's contents: its sections, in the margin beside the text, where the one being read is in ink.
- * On a screen with no margin they fold to one word above the text. Both are in the page, and CSS
- * shows one, so neither needs a script.
- *
- * In the margin the list scrolls, and what scrolls cuts off what runs past its sides. So it keeps 5px
- * around it for a link's focus ring (global.css), and the names stay where they were. Where the
- * browser can tell, the section being read is in ink; elsewhere all stay grey.
- */
+/** The list scrolls, so 5px of padding keeps its focus rings from being cut off. */
 import type { MarkdownHeading } from 'astro';
 
 interface Props {
 	headings: MarkdownHeading[];
 }
 
-/** The id the markdown pipeline gives the "Footnotes" heading, which is for screen readers only. */
 const FOOTNOTES = 'footnote-label';
 
 const items = Astro.props.headings.filter(
 	(heading) => heading.depth === 2 && heading.slug !== FOOTNOTES,
 );
 
-/**
- * Where a name too long for the margin may break, such as terminationGracePeriodSeconds: before a
- * capital, once 16 letters of it are written.
- */
+/** Lets a long identifier, such as terminationGracePeriodSeconds, wrap. */
 const BREAKS = /(?<=\w{15}[a-z])(?=[A-Z])/;
 ---
 

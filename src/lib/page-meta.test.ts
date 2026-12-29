@@ -11,7 +11,6 @@ const blogs = readBlogs([
 ]);
 const pages = sitePages(blogs);
 
-// How Base renders a page: at its own path, with a stand-in for the portrait's URL.
 const render = (page: PageMeta, pathname = page.path) =>
 	headOf(page, { pathname, portrait: async () => '/portrait.jpg' });
 
@@ -78,7 +77,6 @@ describe('cards', () => {
 			expect(imagePaths).toContain(new URL((await render(page)).image).pathname);
 		}
 		expect((await render(pageAt('/blogs/first'))).image).toBe(absoluteUrl('/og/blogs/first.png'));
-		// The 404 page shares the home Card rather than having one of its own.
 		expect((await render(PAGES.notFound)).image).toBe(absoluteUrl('/og/home.png'));
 	});
 
@@ -108,7 +106,6 @@ describe('headOf', () => {
 
 			const list = nodes(head.jsonLd).find((node) => node['@type'] === 'BreadcrumbList');
 			const items = (list?.itemListElement ?? []) as { item: string }[];
-			// A BreadcrumbList appears exactly when there is a trail to show.
 			expect(items.length).toBe(page.trail.length > 1 ? page.trail.length : 0);
 			if (items.length > 0) expect(items.at(-1)?.item).toBe(head.canonical);
 		}
@@ -259,7 +256,6 @@ describe('headOf: JSON-LD', () => {
 	});
 
 	it('names every node a page points at on that page, as readers of the markup take one page at a time', async () => {
-		/** Every object in a JSON-LD value that has an `@id`. */
 		const identified = (value: unknown): Record<string, unknown>[] => {
 			if (typeof value !== 'object' || value === null) return [];
 			const inside = Object.values(value).flatMap(identified);

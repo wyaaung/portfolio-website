@@ -6,30 +6,30 @@ import Header from '../components/Header.astro';
 import InlineScript from '../components/InlineScript.astro';
 import { FONTS, fontVariable, SITE, SITEMAP_PATH } from '../config/site.ts';
 import { author } from '../data/author.ts';
+import { cspHash } from '../lib/csp.ts';
 import { CARD_SIZE, headOf, type PageMeta } from '../lib/page-meta.ts';
 import { paletteCss } from '../lib/palette.ts';
 import { prePaintScript, themeColorMetas, themeCss } from '../lib/theme.ts';
 import '../styles/global.css';
 
 interface Props {
-	/** What this page publishes about itself: one of PAGES, or blogPage(blog) or tagPage(tag). */
 	page: PageMeta;
-	/** Whether its text has bold words, whose font is then preloaded: arriving late, it would shift them. */
+	/** Preloads the bold font, which would shift the text if it came late. */
 	bold?: boolean;
-	/** Whether the footer gives the contact links: not where the page does so itself. */
 	contact?: boolean;
-	/** Whether the glossary page has this page in plain words (WCAG 3.1.5): the footer links there. */
+	/** Links to this page's plain-words version on the glossary page. */
 	plain?: boolean;
-	/** Whether its words are in the middle of the screen, as on a calling card, not at the top. */
 	centred?: boolean;
 }
 
 const { page, bold = false, contact = true, plain = false, centred = false } = Astro.props;
 const head = await headOf(page, {
 	pathname: Astro.url.pathname,
-	// The Person's image in structured data.
 	portrait: async () => (await getImage({ src: portrait, width: 800, format: 'jpg' })).src,
 });
+
+const colours = paletteCss + themeCss;
+Astro.csp?.insertStyleHash(cspHash(colours));
 
 const speculationRules = JSON.stringify({
 	prerender: [
@@ -38,7 +38,6 @@ const speculationRules = JSON.stringify({
 				and: [
 					{ href_matches: '/*' },
 					{ not: { href_matches: ['/og/*', '/*.png'] } },
-					// A link to the page it is on.
 					{ not: { selector_matches: '[aria-current="page"]' } },
 				],
 			},
@@ -56,7 +55,6 @@ const speculationRules = JSON.stringify({
 		<title>{head.title}</title>
 		<meta name="description" content={head.description}>
 		<link rel="canonical" href={head.canonical}>
-		{/* Without the second, a search engine may show the page's Card small, or not at all. */}
 		<meta name="robots" content={head.noindex ? 'noindex' : 'max-image-preview:large'}>
 		<meta name="author" content={author.name}>
 		<meta name="color-scheme" content="light dark">
@@ -65,7 +63,6 @@ const speculationRules = JSON.stringify({
 		<link rel="sitemap" href={SITEMAP_PATH}>
 
 		<meta property="og:type" content={head.type}>
-		{/* The site is named after its Author. */}
 		<meta property="og:site_name" content={author.name}>
 		<meta property="og:locale" content={SITE.ogLocale}>
 		<meta property="og:title" content={head.ogTitle}>
@@ -90,17 +87,11 @@ const speculationRules = JSON.stringify({
 		/>
 		<Font cssVariable={fontVariable(FONTS.heading)} preload />
 
-		{/* Colours and theme rules, generated from lib/palette.ts and lib/theme.ts. */}
-		<style is:inline set:html={paletteCss + themeCss} />
+		<style is:inline set:html={colours} />
 		<InlineScript code={prePaintScript} />
 		<InlineScript type="speculationrules" code={speculationRules} />
 		{head.jsonLd && <script is:inline type='application/ld+json' set:html={head.jsonLd} />}
 	</head>
-	{/*
-	 * A long word, identifier or address breaks rather than widen the page on a narrow screen or in
-	 * larger text. wrap-break-word, not wrap-anywhere, so a table's columns keep their sizes and a token
-	 * in a cell stays whole; what must shrink below its longest word says so itself.
-	 */}
 	<body
 		class="bg-paper text-ink selection:bg-accent-soft px-6 text-base leading-[1.6] wrap-break-word antialiased"
 	>

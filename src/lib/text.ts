@@ -1,12 +1,8 @@
 import { z } from 'astro/zod';
 
-/**
- * Words the site shows, as front matter or data/profile.ts gives them: trimmed, and never
- * blank. Every schema takes its words through this, so a field left empty fails the build.
- */
 export const text = z.string().trim().min(1);
 
-/** `source` cut at its links, each written `[words](address)`, for a page to draw as <a>. */
+/** Splits out links written as [words](address). */
 export function linkParts(source: string): { text: string; href?: string }[] {
 	return source
 		.split(/(\[[^\]]+\]\([^)\s]+\))/)

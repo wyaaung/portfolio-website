@@ -1,19 +1,7 @@
-/**
- * Markdown helpers for the Blog module and the glossary's test. No imports, so it runs anywhere.
- */
-
-/**
- * A line that opens a fenced code block: three or more ` or ~. One in a list item is indented as far
- * as the item's text, and MDX lets any be, so its indent isn't counted. After ` no other ` may follow
- * on the line, or it is inline code.
- */
+/** Opens a fenced code block. Backticks closed on the same line are inline code. */
 const FENCE = /^\s*(`{3,}(?!.*`)|~{3,})/;
 
-/**
- * `markdown` with every line of its fenced code blocks, fences included, emptied, so the lines
- * after a block stay where they were. As in CommonMark, a block closes at a line holding only its
- * fence's character, at least as many times, and a block never closed runs to the end.
- */
+/** Empties the lines of every fenced code block. */
 export function withoutCodeBlocks(markdown: string): string {
 	let fence: string | undefined;
 	return markdown
@@ -32,7 +20,7 @@ export function withoutCodeBlocks(markdown: string): string {
 		.join('\n');
 }
 
-/** A Blog's source without its code, comments, imports and link targets: near enough its words. */
+/** Near enough the words of a Blog. */
 export const prose = (source: string): string =>
 	withoutCodeBlocks(source)
 		.replace(/`[^`\n]*`/g, ' ')

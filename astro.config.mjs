@@ -1,5 +1,6 @@
 // @ts-check
 
+import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -7,10 +8,10 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 import { FONTS, fontFile, fontVariable, SITE } from './src/config/site.ts';
+import { finishCsp } from './src/lib/csp.ts';
 import { inkTheme } from './src/lib/shiki-ink-theme.ts';
 
 /**
- * A typeface's weight, from its Fontsource package in node_modules.
  * @param {string} slug
  * @param {number} weight
  */
@@ -20,6 +21,19 @@ const variant = (slug, weight) => ({
 	src: /** @type {[string]} */ ([fontFile(slug, weight)]),
 });
 
+/** @type {import('astro').AstroIntegration} */
+const csp = {
+	name: 'finish-csp',
+	hooks: {
+		'astro:build:done': ({ dir }) => {
+			for (const path of globSync('**/*.html', { cwd: dir })) {
+				const file = new URL(path, dir);
+				writeFileSync(file, finishCsp(readFileSync(file, 'utf8')));
+			}
+		},
+	},
+};
+
 export default defineConfig({
 	site: SITE.url,
 
@@ -28,7 +42,6 @@ export default defineConfig({
 		format: 'file',
 	},
 
-	// Each page's <Font> (src/layouts/Base.astro) looks its typeface up here.
 	fonts: [
 		{
 			provider: fontProviders.local(),
@@ -48,6 +61,19 @@ export default defineConfig({
 		},
 	],
 
+	security: {
+		csp: {
+			directives: [
+				"default-src 'self'",
+				"base-uri 'none'",
+				"form-action 'none'",
+				"object-src 'none'",
+			],
+			// Code blocks colour their words with style attributes.
+			styleDirective: { resources: [{ resource: "'unsafe-inline'", kind: 'attribute' }] },
+		},
+	},
+
 	prefetch: {
 		prefetchAll: true,
 	},
@@ -61,5 +87,5 @@ export default defineConfig({
 		plugins: [tailwindcss()],
 	},
 
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap(), csp],
 });

@@ -1,14 +1,10 @@
 ---
-/**
- * A row of links that stand alone, not in a sentence, so each is a target of 44px or more both ways
- * (WCAG 2.5.5). The room between the words is part of the targets, so all are as far apart: it brings
- * any word of --shortest or more to 44px, and only a shorter one, which must come last, takes more.
- */
+/** Each link is a 44px target. --shortest is the width of the shortest word. */
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'ul'> {
 	links: readonly (HTMLAttributes<'a'> & { label: string | undefined })[];
-	/** Whether they have no underline until hover, but for the current one. */
+	/** No underline until hover, but for the current page. */
 	quiet?: boolean;
 }
 

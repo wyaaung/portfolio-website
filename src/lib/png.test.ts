@@ -11,7 +11,7 @@ describe('pngOf', () => {
 	});
 
 	it('draws it at that size, rather than enlarging a small picture of it', async () => {
-		// Black on the left and white on the right of an edge that falls between two pixels.
+		// Black on the left, white on the right, meeting between two pixels.
 		const svg =
 			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><path fill="#fff" d="M0 0h4v4H0z"/><path d="M0 0h2v4H0z"/></svg>';
 		const { data } = await sharp(await pngOf(svg, 400))

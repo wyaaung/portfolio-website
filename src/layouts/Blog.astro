@@ -26,13 +26,9 @@ const neighbours = [
 	blog ? [{ label, href: blogPath(blog), title: blog.data.title }] : [],
 );
 
-/**
- * The look of what Markdown writes, which can't have classes of its own. The typography plugin's
- * `prose` gives each kind of block its form, and these fit it to the rest of the site.
- */
+/** Markdown can't carry classes, so its blocks are styled from here. */
 const prose = [
 	'prose prose-ink max-w-none text-base leading-[1.6]',
-	// Each block has the room above it. The first starts level with the contents beside it.
 	'*:mt-[1.45em] *:mb-0 *:first:mt-[0.45em]',
 	'prose-h2:mt-[2.4em] prose-h2:mb-0 prose-h2:text-xl prose-h2:leading-tight prose-h2:font-normal',
 	'prose-h3:mt-[1.8em] prose-h3:mb-0 prose-h3:text-lg prose-h3:leading-tight prose-h3:font-normal',
@@ -40,19 +36,16 @@ const prose = [
 	'prose-a:font-normal prose-a:decoration-rule-strong prose-a:decoration-1 prose-a:hover:decoration-accent',
 	'prose-ol:pl-[1.2em] prose-ul:pl-[1.2em]',
 	'prose-li:my-0 prose-li:break-inside-avoid prose-li:pl-0 [&_li+li]:mt-[0.4em]',
-	// Paragraphs, and lists, inside a list item, a quotation or a footnote.
 	'[&_:is(li,blockquote)>*]:my-0 [&_:is(li,blockquote)>p+p]:mt-[1.45em]',
 	'prose-blockquote:border-l-2 prose-blockquote:pl-4 prose-blockquote:font-normal prose-blockquote:[quotes:none]',
 	'prose-code:text-[0.86em] prose-code:[font-weight:inherit] prose-code:before:content-none prose-code:after:content-none',
 	'[&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-paper-2 [&_:not(pre)>code]:px-[0.3em] [&_:not(pre)>code]:py-[0.1em]',
 	'prose-pre:rounded-sm prose-pre:border prose-pre:border-rule prose-pre:px-6 prose-pre:py-4 prose-pre:text-[0.86em] prose-pre:leading-[1.55] prose-pre:[tab-size:2]',
-	// Paper can't scroll, so there a long line of code wraps.
 	'print:prose-pre:overflow-visible print:prose-pre:whitespace-pre-wrap',
 	'prose-figure:break-inside-avoid prose-figcaption:mt-2 prose-figcaption:text-sm prose-figcaption:leading-[1.6] prose-img:my-0',
 	'prose-hr:mb-10',
 	'prose-table:text-sm prose-table:leading-[1.6] prose-tr:break-inside-avoid prose-th:p-2 prose-th:align-top prose-td:p-2 prose-td:align-top',
-	// Larger text leaves a table no room for whole tokens on a narrow screen, or beside the contents, so
-	// there they break. It asks the container, whose rem follows the size of the page's text.
+	// In a narrow table, long words may break.
 	'has-[>table]:@container @max-[17rem]:prose-th:wrap-anywhere @max-[17rem]:prose-td:wrap-anywhere',
 	'[&_sup]:static [&_sup]:align-super [&_sup]:text-[0.8333em]',
 	'[&_.footnotes]:mt-16 [&_.footnotes]:text-sm [&_.footnotes]:text-ink-2 [&_.footnotes_li+li]:mt-[1em] [&_.footnotes>ol]:my-[1em]',
@@ -72,7 +65,6 @@ const prose = [
 				)}
 			</p>
 			<h1 class="mt-4 text-2xl">{title}</h1>
-			{/* Each Tag's 44px target already holds space above its words. */}
 			<nav class="mt-1" aria-label="Tags">
 				<Tags tags={blogs.tagsOf(blog)} />
 			</nav>

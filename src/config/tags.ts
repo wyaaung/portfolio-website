@@ -1,4 +1,3 @@
-/** The fixed set of Tags; the content schema rejects any other. */
 export const TAGS = {
 	kubernetes: {
 		label: 'Kubernetes',

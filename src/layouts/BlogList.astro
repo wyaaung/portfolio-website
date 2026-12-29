@@ -1,8 +1,4 @@
 ---
-/**
- * The listing of every Blog for /blogs, or of one Tag's Blogs for its page: titles, each with its
- * Summary and its Tags, under the month they came out. A screen reader hears each Blog's whole date.
- */
 import BlogDate from '../components/BlogDate.astro';
 import Tags from '../components/Tags.astro';
 import { byMonth } from '../lib/blog.ts';
@@ -12,7 +8,6 @@ import { blogPath } from '../lib/paths.ts';
 import Base from './Base.astro';
 
 interface Props {
-	/** The Tag whose page this is; every Blog when absent. */
 	tag?: TagPage | undefined;
 }
 
@@ -28,12 +23,10 @@ const { all, tagsOf } = await getBlogs();
 	<div class="space-y-6">
 		{byMonth(active?.blogs ?? all).map(({ month, blogs }) => (
 			<section class='lg:grid-cols-page grid grid-cols-1 lg:gap-x-12'>
-				{/* Level with the first title beside it. */}
 				<h2 class='text-ink-3 pt-3 font-sans text-sm leading-[1.6] tracking-normal'>{month}</h2>
 				<ul class='space-y-4 lg:col-start-2'>
 					{blogs.map((blog) => (
 						<li class='break-inside-avoid'>
-							{/* As wide as the text below it, not balanced into short lines. */}
 							<h3 class='text-lg leading-[1.3] text-pretty'>
 								<a
 									class='inline-flex min-h-11 items-center pt-2 pb-1 no-underline hover:underline'

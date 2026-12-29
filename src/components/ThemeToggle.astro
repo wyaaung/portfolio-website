@@ -1,17 +1,8 @@
 ---
-/**
- * The theme toggle's markup and look. Its behaviour (the cycle, storage, the theme-color metas,
- * the reveal), its name and which icon shows come from lib/theme.ts, through the
- * data-theme-toggle, data-theme-label and data-icon hooks. Icons: Lucide (ISC; moon is from
- * Feather, MIT). Their notices ship in public/third-party-notices.txt, as both licences require.
- *
- * Its target is 44px, and the negative margins keep the header's height and alignment. Without its
- * script it does nothing and isn't shown, and the page follows the system's theme.
- */
+/** Behaviour: lib/theme.ts. Icons: Lucide (ISC); the moon is from Feather (MIT). */
 import { toggleName, toggleScript } from '../lib/theme.ts';
 import InlineScript from './InlineScript.astro';
 
-// The script names the current theme at once.
 const name = toggleName('system');
 
 const icon = {

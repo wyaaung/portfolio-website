@@ -17,7 +17,6 @@ describe('readBlogs', () => {
 	it('orders Blogs newest first, and Blogs published the same day by title', () => {
 		const blogs = readBlogs([
 			blogEntry('oldest', { published: new Date('2026-01-01') }),
-			// The tie: ids and input order put `a` first, but the title puts `b` first.
 			blogEntry('a', { title: 'Zulu', published: new Date('2026-03-01') }),
 			blogEntry('newest', { published: new Date('2026-05-01') }),
 			blogEntry('b', { title: 'Alpha', published: new Date('2026-03-01') }),
@@ -34,7 +33,6 @@ describe('readBlogs', () => {
 		expect(blogs.adjacent(newest)).toEqual({ older: middle, newer: null });
 		expect(blogs.adjacent(middle)).toEqual({ older: oldest, newer: newest });
 		expect(blogs.adjacent(oldest)).toEqual({ older: null, newer: middle });
-		// A Blog that isn't among them.
 		expect(blogs.adjacent(blogEntry('other'))).toEqual({ older: null, newer: null });
 	});
 
@@ -46,7 +44,6 @@ describe('readBlogs', () => {
 		const newer = blogEntry('newer', { tags: ['kubernetes'], published: new Date('2026-02-01') });
 		const blogs = readBlogs([older, newer]);
 
-		// In TAGS order, each with its Blogs newest first.
 		expect(blogs.tags.map((page) => [page.tag, ids(page.blogs)])).toEqual([
 			['kubernetes', ['newer', 'older']],
 			['java', ['older']],
@@ -56,7 +53,6 @@ describe('readBlogs', () => {
 			description: TAGS.kubernetes.description,
 		});
 
-		// A Blog's own Tags, in its order, and only those with a page.
 		expect(blogs.tagsOf(older).map((page) => page.path)).toEqual([
 			'/tags/java',
 			'/tags/kubernetes',
@@ -67,7 +63,6 @@ describe('readBlogs', () => {
 });
 
 describe('blogSchema', () => {
-	// As Astro hands it over: YAML reads an unquoted `published: 2026-12-05` as a Date.
 	const frontMatter = {
 		title: 'A Blog',
 		description: 'What it is about.',
@@ -103,7 +98,6 @@ describe('blogSchema', () => {
 	});
 
 	it('takes only a date for `published` and `updated`, not what `new Date()` would make of a typo', () => {
-		// Empty, a boolean, dashes forgotten, day and month in either order, quoted.
 		for (const typo of [null, true, 20261205, '05/12/2026', '2026-12-05']) {
 			expect(accepts({ ...frontMatter, published: typo })).toBe(false);
 			expect(accepts({ ...frontMatter, updated: typo })).toBe(false);
@@ -170,13 +164,11 @@ describe('readingMinutes', () => {
 	it('leaves out every fenced code block: ~~~ fences, nested fences, and a fence never closed', () => {
 		const code = words(1000);
 		expect(readingMinutes(`${words(460)}\n\n~~~\n${code}\n~~~\n`)).toBe(2);
-		// Only a fence of the same character, at least as long, closes one.
 		expect(readingMinutes(`${words(460)}\n\n~~~~md\n\`\`\`\n~~~\n${code}\n~~~~\n`)).toBe(2);
 		expect(readingMinutes(`${words(460)}\n\n\`\`\`ts\n${code}`)).toBe(2);
 	});
 
 	it('takes no inline code for a fence, and finds one indented under a list item', () => {
-		// Inline code in three backticks may open a line. A fence's info string has no backtick.
 		expect(readingMinutes(`\`\`\`npm ci\`\`\` installs.\n\n${words(460)}`)).toBe(2);
 		const item = `10. Then:\n\n    \`\`\`ts\n    ${words(1000)}\n    \`\`\`\n`;
 		expect(readingMinutes(`${words(460)}\n\n${item}`)).toBe(2);
@@ -190,10 +182,8 @@ describe('date formats', () => {
 	});
 
 	it('writes the UTC date, as `datetime` does, in any time zone', () => {
-		// Front-matter dates are UTC midnight: a zone west of UTC would show the day before.
 		const midnight = new Date('2026-01-01');
 		expect(formatDate(midnight)).toBe('1 January 2026');
-		// Late in the UTC day: British Summer Time, or any zone east of UTC, would show the day after.
 		const lateEvening = new Date('2026-06-30T23:30:00Z');
 		expect(formatDate(lateEvening)).toBe('30 June 2026');
 	});
@@ -216,13 +206,11 @@ describe('byMonth', () => {
 });
 
 describe('the Blogs’ front matter', () => {
-	// Markdown curls the quotes in a Blog's body, and nothing does in its front matter.
 	it.each(readBlogsIn().all)('$id: curly apostrophes and quotes', ({ data }) => {
 		const { title, description, summary } = data;
 		expect([title, description, summary].join('\n')).not.toMatch(/['"]/);
 	});
 
-	// WCAG 3.1.5: text that asks for more than nine years of school has a version that doesn't.
 	it.each(readBlogsIn().all)(
 		'$id: a summary for at most nine years of school',
 		({ data: { summary } }) => {

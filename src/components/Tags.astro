@@ -1,11 +1,9 @@
 ---
-/** A Blog's Tags as one line of links, each to its page. */
 import type { TagPage } from '../lib/content.ts';
 import Links from './Links.astro';
 
 interface Props {
 	tags: readonly TagPage[];
-	/** The Tag whose page this is. */
 	active?: TagPage | undefined;
 }
 

@@ -6,60 +6,41 @@ import { PAGES } from '../lib/page-meta.ts';
 
 /** The pages with a version in plain words here. A Blog's is under its title in every list. */
 const pages = [{ page: PAGES.about, words: plainly.about }];
+
+const sections = [
+	{ id: 'words', title: 'Words', entries: Object.entries(glossary) },
+	{
+		id: 'plainly',
+		title: 'Pages in plain words',
+		entries: pages.map(({ page, words }) => [page.title, words] as const),
+	},
+];
 ---
 
 <Base page={PAGES.glossary}>
-	<div class="page">
-		<div class="columns">
-			<div class="page-head text">
-				<h1>{PAGES.glossary.title}</h1>
-				<p class="muted">What the technical words and short forms on this site mean.</p>
-			</div>
+	<div class="lg:grid-cols-page grid grid-cols-1 pb-10 lg:gap-x-12">
+		<div class="lg:col-start-2">
+			<h1 class="text-3xl">{PAGES.glossary.title}</h1>
+			<p class="text-ink-2 mt-4">What the technical words and short forms on this site mean.</p>
 		</div>
-		<div class="columns"><h2 id="words" class="text">Words</h2></div>
-		<dl>
-			{Object.entries(glossary).map(([word, meaning]) => (
-				<div class='columns'>
-					<dt>{word}</dt>
-					<dd class='muted'>{meaning}</dd>
+	</div>
+	<div class="space-y-16">
+		{sections.map(({ id, title, entries }) => (
+			<section aria-labelledby={id}>
+				<div class='lg:grid-cols-page grid grid-cols-1 lg:gap-x-12'>
+					<h2 id={id} class='mb-4 text-xl lg:col-start-2'>
+						{title}
+					</h2>
 				</div>
-			))}
-		</dl>
-		<div class="columns"><h2 id="plainly" class="text">Pages in plain words</h2></div>
-		<dl>
-			{pages.map(({ page, words }) => (
-				<div class='columns'>
-					<dt>{page.title}</dt>
-					<dd class='muted'>{words}</dd>
-				</div>
-			))}
-		</dl>
+				<dl class='space-y-4'>
+					{entries.map(([term, meaning]) => (
+						<div class='lg:grid-cols-page grid break-inside-avoid grid-cols-1 lg:gap-x-12'>
+							<dt>{term}</dt>
+							<dd class='text-ink-2 max-w-xl'>{meaning}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
+		))}
 	</div>
 </Base>
-
-<style>
-h2 {
-	margin-bottom: var(--space-3);
-}
-
-dl + div {
-	margin-top: var(--space-6);
-}
-
-dl {
-	margin: 0;
-}
-
-dl > div + div {
-	margin-top: var(--space-3);
-}
-
-dt,
-dd {
-	margin: 0;
-}
-
-dd {
-	max-width: var(--measure);
-}
-</style>

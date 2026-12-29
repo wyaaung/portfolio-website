@@ -4,53 +4,33 @@
  * gives those itself, such as About, leaves them out here, so nothing is said twice.
  */
 import { GLOSSARY_PATH } from '../config/site.ts';
-import ContactLinks from './ContactLinks.astro';
+import { contactLinks } from '../data/author.ts';
+import Links from './Links.astro';
 
 interface Props {
 	/** Whether to give the contact links. */
 	contact: boolean;
 	/** Whether the glossary page has this page in plain words, to link there. */
 	plain: boolean;
+	/** Whether it is centred, as the page's words are. */
+	centred: boolean;
 	/** The current page's path, to mark the link to it (WCAG 2.4.8). */
 	path: string;
 }
 
-const { contact, plain, path } = Astro.props;
+const { contact, plain, centred, path } = Astro.props;
+
+const links = [
+	...(contact ? contactLinks.map(({ label, attrs }) => ({ label, ...attrs })) : []),
+	...(plain ? [{ label: 'In plain words', href: `${GLOSSARY_PATH}#plainly` }] : []),
+	{
+		label: 'Glossary',
+		href: GLOSSARY_PATH,
+		'aria-current': path === GLOSSARY_PATH ? ('page' as const) : undefined,
+	},
+];
 ---
 
-<footer class="site-footer page small">
-	<ul class="links">
-		{contact && <ContactLinks />}
-		{plain && (
-			<li>
-				<a class='target' href={`${GLOSSARY_PATH}#plainly`}>
-					In plain words
-				</a>
-			</li>
-		)}
-		<li>
-			<a
-				class="target"
-				href={GLOSSARY_PATH}
-				aria-current={path === GLOSSARY_PATH ? 'page' : undefined}
-				>Glossary</a
-			>
-		</li>
-	</ul>
+<footer class="text-ink-2 mt-24 pb-6 text-sm print:hidden">
+	<Links links={links} class={centred ? 'justify-center' : undefined} />
 </footer>
-
-<style>
-.site-footer {
-	margin-top: var(--space-7);
-	padding-bottom: var(--space-4);
-}
-
-ul :global(a) {
-	color: var(--ink-2);
-}
-
-ul a[aria-current] {
-	color: var(--ink);
-	text-decoration-color: var(--accent);
-}
-</style>

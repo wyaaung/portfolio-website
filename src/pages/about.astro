@@ -1,150 +1,79 @@
 ---
 import { Picture } from 'astro:assets';
 import portrait from '../assets/portrait.webp';
-import ContactLinks from '../components/ContactLinks.astro';
 import Credentials from '../components/Credentials.astro';
+import Links from '../components/Links.astro';
 import Toolbox from '../components/Toolbox.astro';
-import { author } from '../data/author.ts';
+import { author, contactLinks } from '../data/author.ts';
 import { intro, pages } from '../data/profile.ts';
 import Base from '../layouts/Base.astro';
 import { PAGES } from '../lib/page-meta.ts';
 import { linkParts } from '../lib/text.ts';
 
 const { headings, verified } = pages.about;
+const links = contactLinks.map(({ label, attrs }) => ({ label, ...attrs }));
 ---
 
 {/* The page gives the contact links itself, under the introduction. */}
 <Base page={PAGES.about} contact={false} plain>
-	<div class="page">
-		<header class="page-head columns">
-			{/* width and height make the fallback src the 352w JPEG, not the 1673 px original. */}
-			<Picture
-				src={portrait}
-				alt={`Portrait of ${author.name}`}
-				widths={[176, 264, 352]}
-				width={352}
-				height={339}
-				sizes="11rem"
-				formats={['avif', 'webp']}
-				fallbackFormat="jpg"
-				class="portrait"
-				loading="eager"
-			/>
-			<div class="text">
-				{/* The home page's heading names the Author too. */}
-				<h1><span class="visually-hidden">About </span>{author.name}</h1>
-				<p class="focus muted">{author.jobTitle} · {author.focus}</p>
-				{intro.map((paragraph) => (
-					<p>
-						{linkParts(paragraph).map(({ text, href }) =>
-							href ? <a href={href}>{text}</a> : text,
-						)}
-					</p>
-				))}
-				<ul class="links small">
-					<ContactLinks />
-				</ul>
-			</div>
-		</header>
-
-		<section class="columns" aria-labelledby="tech-stack">
-			<h2 id="tech-stack" class="text">{headings.toolbox}</h2>
-			<div class="text record"><Toolbox /></div>
-		</section>
-
-		<section aria-labelledby="education">
-			<div class="columns"><h2 id="education" class="text">{headings.education}</h2></div>
-			<div class="columns">
-				<p class="small">{author.education.year}</p>
-				<div class="text">
-					<h3>{author.education.school}</h3>
-					<p>{author.education.degree}.</p>
-				</div>
-			</div>
-		</section>
-
-		<section class="columns" aria-labelledby="certifications">
-			<h2 id="certifications" class="text">{headings.credentials}</h2>
-			<div class="text record">
-				<p class="verified">
-					{linkParts(verified).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}
+	<header class="lg:grid-cols-page grid grid-cols-1 gap-y-6 lg:gap-x-12">
+		{/* width and height make the fallback src the 352w JPEG, not the 1673 px original. */}
+		<Picture
+			src={portrait}
+			alt={`Portrait of ${author.name}`}
+			widths={[176, 264, 352]}
+			width={352}
+			height={339}
+			sizes="11rem"
+			formats={['avif', 'webp']}
+			fallbackFormat="jpg"
+			class="size-44 object-cover object-[50%_35%] saturate-85"
+			loading="eager"
+		/>
+		<div class="lg:col-start-2">
+			{/* The home page's heading names the Author too. */}
+			<h1 class="text-3xl"><span class="sr-only">About </span>{author.name}</h1>
+			<p class="text-ink-2 mt-1 max-w-xl">{author.jobTitle} · {author.focus}</p>
+			{intro.map((paragraph) => (
+				<p class='mt-[1.45em] max-w-xl'>
+					{linkParts(paragraph).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}
 				</p>
-				<Credentials />
-			</div>
-		</section>
-	</div>
+			))}
+			<Links links={links} class="text-ink-3 mt-2 text-sm" />
+		</div>
+	</header>
+
+	<section
+		class="border-rule lg:grid-cols-page mt-10 grid grid-cols-1 border-t pt-6 lg:gap-x-12"
+		aria-labelledby="tech-stack"
+	>
+		<h2 id="tech-stack" class="mb-4 text-xl lg:col-start-2">{headings.toolbox}</h2>
+		<div class="text-ink-2 text-[0.93em] leading-normal lg:col-start-2"><Toolbox /></div>
+	</section>
+
+	<section
+		class="border-rule lg:grid-cols-page mt-10 grid grid-cols-1 border-t pt-6 lg:gap-x-12"
+		aria-labelledby="education"
+	>
+		<h2 id="education" class="mb-4 text-xl lg:col-start-2">{headings.education}</h2>
+		{/* The date starts level with the words beside it. */}
+		<p class="text-ink-3 pt-[0.15em] text-sm lg:col-start-1">{author.education.year}</p>
+		<div>
+			<h3 class="mb-[0.15em] text-[1.2em]">{author.education.school}</h3>
+			<p class="text-ink-2 text-[0.93em] leading-normal">{author.education.degree}.</p>
+		</div>
+	</section>
+
+	<section
+		class="border-rule lg:grid-cols-page mt-10 grid grid-cols-1 border-t pt-6 lg:gap-x-12"
+		aria-labelledby="certifications"
+	>
+		<h2 id="certifications" class="mb-4 text-xl lg:col-start-2">{headings.credentials}</h2>
+		<div class="text-ink-2 text-[0.93em] leading-normal lg:col-start-2">
+			<p class="mb-4">
+				{linkParts(verified).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}
+			</p>
+			<Credentials />
+		</div>
+	</section>
 </Base>
-
-<style>
-.page-head {
-	row-gap: var(--space-4);
-	padding-bottom: 0;
-}
-
-.page-head > * + * {
-	margin-top: 0;
-}
-
-.page-head p {
-	max-width: var(--measure);
-	margin-top: var(--space-3);
-}
-
-/* The room a Blog's paragraphs have (WCAG 1.4.8). */
-.page-head p + p {
-	margin-top: 1.45em;
-}
-
-/* It goes with the name above it. */
-.page-head .focus {
-	margin-top: var(--space-1);
-}
-
-.page-head .links {
-	margin-top: var(--space-2);
-}
-
-.page-head :global(.portrait) {
-	width: 11rem;
-	aspect-ratio: 1;
-	margin: 0;
-	object-fit: cover;
-	object-position: 50% 35%;
-	filter: saturate(0.85);
-}
-
-section {
-	margin-top: var(--space-5);
-	padding-top: var(--space-4);
-	border-top: 1px solid var(--rule);
-}
-
-h2 {
-	margin-bottom: var(--space-3);
-}
-
-section p {
-	max-width: var(--measure);
-}
-
-section p:not(.small),
-.record {
-	font-size: calc(var(--step-0) * 0.93);
-	line-height: 1.5;
-	color: var(--ink-2);
-}
-
-.verified {
-	margin-bottom: var(--space-3);
-}
-
-/* A date starts level with the words beside it. */
-.columns > .small {
-	padding-top: 0.15em;
-}
-
-h3 {
-	margin-bottom: 0.15em;
-	font-size: calc(var(--step-0) * 1.2);
-}
-</style>

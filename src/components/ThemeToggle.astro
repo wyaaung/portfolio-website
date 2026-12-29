@@ -4,6 +4,9 @@
  * the reveal), its name and which icon shows come from lib/theme.ts, through the
  * data-theme-toggle, data-theme-label and data-icon hooks. Icons: Lucide (ISC; moon is from
  * Feather, MIT). Their notices ship in public/third-party-notices.txt, as both licences require.
+ *
+ * Its target is 44px, and the negative margins keep the header's height and alignment. Without its
+ * script it does nothing and isn't shown, and the page follows the system's theme.
  */
 import { toggleName, toggleScript } from '../lib/theme.ts';
 import InlineScript from './InlineScript.astro';
@@ -24,7 +27,12 @@ const icon = {
 } as const;
 ---
 
-<button class="theme-toggle" type="button" title={name} data-theme-toggle>
+<button
+	class="text-ink-2 hover:bg-paper-2 hover:text-ink -my-2 -mr-3 inline-grid size-11 cursor-pointer place-items-center self-center rounded-sm noscript:hidden"
+	type="button"
+	title={name}
+	data-theme-toggle
+>
 	<svg {...icon} data-icon="system">
 		<path d="M12 2v2"></path>
 		<path
@@ -50,37 +58,7 @@ const icon = {
 			d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
 		></path>
 	</svg>
-	<span class="visually-hidden" data-theme-label>{name}</span>
+	<span class="sr-only" data-theme-label>{name}</span>
 </button>
 
 <InlineScript code={toggleScript} />
-
-<style>
-.theme-toggle {
-	display: inline-grid;
-	place-items: center;
-	align-self: center;
-	/* 44px target; the negative margins keep the header's height and alignment. */
-	inline-size: 2.75rem;
-	block-size: 2.75rem;
-	margin: -0.5rem -0.75rem -0.5rem 0;
-	padding: 0;
-	border: 0;
-	border-radius: var(--radius);
-	background: transparent;
-	color: var(--ink-2);
-	cursor: pointer;
-}
-
-/* It does nothing without its script, and the page follows the system's theme. */
-@media (scripting: none) {
-	.theme-toggle {
-		display: none;
-	}
-}
-
-.theme-toggle:hover {
-	background: var(--paper-2);
-	color: var(--ink);
-}
-</style>

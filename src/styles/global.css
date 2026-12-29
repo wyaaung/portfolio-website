@@ -1,405 +1,97 @@
-@import "./tokens.css";
-
-@view-transition {
-	navigation: auto;
-}
-
-*,
-*::before,
-*::after {
-	box-sizing: border-box;
-}
-
-html {
-	/* 100%, not none, so mobile browsers can still scale text for readers who ask. */
-	-webkit-text-size-adjust: 100%;
-	text-size-adjust: 100%;
-	scroll-padding-top: var(--space-5);
-}
-
-body {
-	margin: 0;
-	background: var(--paper);
-	color: var(--ink);
-	font-family: var(--font-sans);
-	font-size: var(--step-0);
-	line-height: 1.6;
-	/*
-	 * A long word, identifier or address breaks rather than widen the page on a narrow screen or in
-	 * larger text. break-word, not anywhere, so a table's columns are sized as before and a token in
-	 * a cell stays whole; a flex or grid item that must shrink below its longest word says so itself.
-	 */
-	overflow-wrap: break-word;
-	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
-}
-
-img,
-svg {
-	display: block;
-	max-width: 100%;
-	height: auto;
-}
-
-h1,
-h2,
-h3,
-h4 {
-	font-family: var(--font-serif);
-	font-weight: 400;
-	line-height: 1.25;
-	letter-spacing: -0.005em;
-	text-wrap: balance;
-	margin: 0;
-}
-
-h1 {
-	font-size: var(--step-4);
-}
-
-h2 {
-	font-size: var(--step-2);
-}
-
-h3 {
-	font-size: var(--step-1);
-}
-
-p,
-li {
-	text-wrap: pretty;
-}
-
-/* A paragraph has the space its page gives it, and none from the browser. */
-p {
-	margin: 0;
-}
-
-a {
-	color: inherit;
-	text-decoration-color: var(--rule-strong);
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.2em;
-	transition: text-decoration-color 120ms ease;
-}
-
-a:hover {
-	text-decoration-color: var(--accent);
-}
-
-:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 3px;
-	border-radius: 2px;
-}
-
-::selection {
-	background: var(--accent-soft);
-}
-
-code,
-kbd,
-pre {
-	font-family: var(--font-mono);
-	font-size: 0.86em;
-}
-
-hr {
-	border: 0;
-	border-top: 1px solid var(--rule);
-	margin: var(--space-5) 0;
-}
-
-strong {
-	font-weight: 600;
-}
-
-/* Labels, dates and other small text. */
-.small {
-	font-size: var(--step--1);
-	color: var(--ink-3);
-}
-
-.muted {
-	color: var(--ink-2);
-}
-
-/* .sr-only is the markdown pipeline's name for it, on a Blog's "Footnotes" heading. */
-.visually-hidden,
-.sr-only {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0 0 0 0);
-	white-space: nowrap;
-	border: 0;
-}
-
-.skip-link {
-	position: absolute;
-	left: var(--space-3);
-	top: -10rem;
-	z-index: 10;
-	min-height: var(--target);
-	padding: var(--space-2) var(--space-3);
-	background: var(--ink);
-	color: var(--paper);
-}
-
-.skip-link:focus {
-	top: var(--space-3);
-}
-
-.page {
-	width: min(100% - 2 * var(--space-4), var(--page));
-	margin-inline: auto;
-}
+/*
+ * Tailwind, and the few things it can't say in a class. A page's styles are the classes in its
+ * markup, so only .astro files are searched for them.
+ */
+@import "tailwindcss" source(none);
+@source "../**/*.astro";
+@plugin "@tailwindcss/typography";
 
 /*
- * The page's two columns: a margin for dates, labels and contents, and the text right of it. On a
- * narrow screen the margin's content comes before the text it belongs to.
+ * The colours are lib/palette.ts's custom properties, which Base.astro inlines in every page's head,
+ * each with a light and a dark value: so `text-ink` is right in both, and no class needs `dark:`. The
+ * typefaces' are set by <Font>, there too.
  */
-.columns {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
+@theme inline {
+	--color-*: initial;
+	--color-paper: var(--paper);
+	--color-paper-2: var(--paper-2);
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-ink-3: var(--ink-3);
+	--color-rule: var(--rule);
+	--color-rule-strong: var(--rule-strong);
+	--color-accent: var(--accent);
+	--color-accent-soft: var(--accent-soft);
+
+	--font-sans: var(--font-mukta);
+	--font-serif: var(--font-source-serif-4);
 }
 
-@media (min-width: 60rem) {
-	.columns {
-		grid-template-columns: var(--margin) minmax(0, 1fr);
-		column-gap: var(--gutter);
-	}
+@theme {
+	/* For code only. */
+	--font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 
-	.columns > .text {
-		grid-column: 2;
-	}
+	/* Sizes that grow a little with the screen. A line's height is set apart from them. */
+	--text-*: initial;
+	--text-sm: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+	--text-base: clamp(1.06rem, 1.02rem + 0.2vw, 1.19rem);
+	--text-lg: clamp(1.27rem, 1.2rem + 0.35vw, 1.48rem);
+	--text-xl: clamp(1.52rem, 1.4rem + 0.6vw, 1.86rem);
+	--text-2xl: clamp(1.83rem, 1.62rem + 1vw, 2.4rem);
+	--text-3xl: clamp(2.2rem, 1.85rem + 1.7vw, 3.1rem);
+
+	/* Where the page has room for its margin, which holds dates, labels and a Blog's contents. */
+	--breakpoint-lg: 60rem;
+	--grid-template-columns-page: 11rem minmax(0, 1fr);
 }
 
-/* As many columns as fit, each --column wide or more: three beside the margin, one on a phone. */
-.grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--column, 15rem)), 1fr));
-	gap: var(--space-4);
-}
-
-/* Space above a page's first words. */
-.page-head {
-	padding-block: var(--space-7) var(--space-5);
-}
-
-@media (width < 40rem) {
-	.page-head {
-		padding-top: var(--space-6);
-	}
-}
-
-.page-head > * + * {
-	margin-top: var(--space-3);
-}
-
-.prose > * + * {
-	margin-top: 1.45em;
-}
-
-/* Paragraphs inside a quotation, a list item or a footnote. */
-.prose :is(blockquote, li) > p + p {
-	margin-top: 1.45em;
-}
-
-.prose > :where(h2) {
-	margin-top: 2.4em;
-}
-
-.prose > :where(h3) {
-	margin-top: 1.8em;
-}
-
-.prose :where(ul, ol) {
-	padding-left: 1.2em;
-}
-
-.prose li + li {
-	margin-top: 0.4em;
-}
-
-.prose li::marker {
-	color: var(--ink-3);
-}
-
-.prose blockquote {
-	margin-inline: 0;
-	padding-left: var(--space-3);
-	border-left: 2px solid var(--accent);
-	color: var(--ink-2);
-	font-style: italic;
-}
-
-.prose :not(pre) > code {
-	padding: 0.1em 0.3em;
-	border-radius: var(--radius);
-	background: var(--paper-2);
-}
-
-.prose pre {
-	padding: var(--space-3) var(--space-4);
-	border: 1px solid var(--rule);
-	border-radius: var(--radius);
-	overflow-x: auto;
-	line-height: 1.55;
-	tab-size: 2;
-}
-
-.prose figure {
-	margin-inline: 0;
-}
-
-.prose figcaption {
-	margin-top: var(--space-2);
-	font-size: var(--step--1);
-	color: var(--ink-3);
-}
-
-.prose table {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: var(--step--1);
-}
-
-.prose :where(th, td) {
-	padding: var(--space-2);
-	border-bottom: 1px solid var(--rule);
-	text-align: left;
-	vertical-align: top;
-}
-
-/*
- * Larger text leaves a table no room for whole tokens on a narrow screen, or beside a Blog's
- * contents, so there they break. This asks the container, as rem there follows the size of the page's
- * text, which it does not in a media query. The column is 17rem at 320px and the default size, so
- * there none break.
- */
-.prose:has(> table) {
-	container-type: inline-size;
-}
-
-@container (width < 17rem) {
-	.prose :where(th, td) {
-		overflow-wrap: anywhere;
-	}
-}
-
-/* A footnote's number takes no height of its own, which would push its line away from the one above. */
-.prose sup {
-	line-height: 0;
-}
-
-.prose .footnotes {
-	margin-top: var(--space-6);
-	font-size: var(--step--1);
-	color: var(--ink-2);
-}
-
-.prose .footnotes li + li {
-	margin-top: 1em;
-}
-
-/*
- * Utilities that pages and components share. They come after the element and prose rules so they
- * win a tie; a component's scoped rule still outranks them.
- */
-
-/* A list drawn as a row or a column of items: no markers, no indent. */
-.plain-list {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-/* A link with no underline until hover. Longhands, so the global a:hover still colours it. */
-.quiet-link {
-	text-decoration-line: none;
-}
-
-.quiet-link:hover {
-	text-decoration-line: underline;
-}
-
-/* A link that stands alone, not in a sentence: a target of 44px or more each way. */
-.target {
-	display: inline-flex;
-	align-items: center;
-	min-width: var(--target);
-	min-height: var(--target);
-	max-width: 100%;
-}
-
-/*
- * A row of such links, which wraps. The room between the words is part of the targets, so all are as
- * far apart: it brings any word of --shortest or more to 44px, and only a shorter one, which must
- * come last, takes more.
- */
-.links {
-	--shortest: 1.5em;
-	--around: calc((var(--target) - var(--shortest)) / 2);
-	display: flex;
-	flex-wrap: wrap;
-	margin: 0 calc(-1 * var(--around));
-	padding: 0;
-	list-style: none;
-}
-
-.links .target {
-	padding-inline: var(--around);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	@view-transition {
-		navigation: none;
-	}
-
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		transition-duration: 0.01ms !important;
-		scroll-behavior: auto !important;
-	}
-}
-
-/*
- * On paper: the words, without what only works on a screen. Paper can't scroll, so a long line of
- * code wraps, and a heading goes over the page with what it heads.
- */
-@media print {
-	.site-header,
-	.site-footer,
-	.skip-link,
-	.screen-only {
-		display: none !important;
-	}
-
-	.page-head {
-		padding-top: 0;
-	}
-
+/* What every heading, paragraph, link and focused element has, wherever it is. */
+@layer base {
+	h1,
 	h2,
 	h3,
 	h4 {
-		break-after: avoid;
+		@apply break-after-avoid font-serif leading-tight tracking-[-0.005em] text-balance;
 	}
 
-	figure,
-	li,
-	tr,
-	dl > div {
-		break-inside: avoid;
+	a {
+		@apply underline decoration-rule-strong decoration-1 underline-offset-[0.2em] duration-120 hover:decoration-accent motion-safe:transition-[text-decoration-color];
 	}
 
-	.prose pre {
-		overflow: visible;
-		white-space: pre-wrap;
+	p,
+	li {
+		@apply text-pretty;
+	}
+
+	:focus-visible {
+		@apply rounded-xs outline-2 outline-offset-3 outline-accent;
+	}
+}
+
+/* The palette, for the typography plugin's `prose`. */
+@utility prose-ink {
+	--tw-prose-body: var(--ink);
+	--tw-prose-headings: var(--ink);
+	--tw-prose-links: currentColor;
+	--tw-prose-bold: currentColor;
+	--tw-prose-code: currentColor;
+	--tw-prose-kbd: currentColor;
+	--tw-prose-kbd-shadows: var(--rule-strong);
+	--tw-prose-counters: var(--ink-3);
+	--tw-prose-bullets: var(--ink-3);
+	--tw-prose-captions: var(--ink-3);
+	--tw-prose-quotes: var(--ink-2);
+	--tw-prose-quote-borders: var(--accent);
+	--tw-prose-hr: var(--rule);
+	--tw-prose-th-borders: var(--rule);
+	--tw-prose-td-borders: var(--rule);
+	--tw-prose-pre-code: var(--ink);
+	--tw-prose-pre-bg: var(--paper-2);
+}
+
+/* Pages cross-fade. No class can ask for it. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
 	}
 }

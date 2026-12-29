@@ -8,35 +8,22 @@ const page = PAGES.tags;
 ---
 
 <Base page={page}>
-	<div class="page columns">
-		<h1 class="page-head text">{page.title}</h1>
-		<ul class="plain-list text">
+	<div class="lg:grid-cols-page grid grid-cols-1 lg:gap-x-12">
+		<h1 class="pb-10 text-3xl lg:col-start-2">{page.title}</h1>
+		<ul class="space-y-4 lg:col-start-2">
 			{tags.map((tag) => (
-				<li>
-					<h2>
-						<a class='quiet-link target' href={tag.path}>
+				<li class='break-inside-avoid'>
+					<h2 class='text-lg'>
+						<a
+							class='inline-flex min-h-11 min-w-11 items-center no-underline hover:underline'
+							href={tag.path}
+						>
 							{tag.label}
 						</a>
 					</h2>
-					<p>{tag.description}</p>
+					<p class='text-ink-2 max-w-[29rem] text-sm'>{tag.description}</p>
 				</li>
 			))}
 		</ul>
 	</div>
 </Base>
-
-<style>
-h2 {
-	font-size: var(--step-1);
-}
-
-p {
-	font-size: var(--step--1);
-	color: var(--ink-2);
-	max-width: var(--measure-small);
-}
-
-li + li {
-	margin-top: var(--space-3);
-}
-</style>

@@ -1,6 +1,7 @@
 ---
 /** A Blog's Tags as one line of links, each to its page. */
 import type { TagPage } from '../lib/content.ts';
+import Links from './Links.astro';
 
 interface Props {
 	tags: readonly TagPage[];
@@ -9,21 +10,12 @@ interface Props {
 }
 
 const { tags, active } = Astro.props;
+
+const links = tags.map(({ tag, label, path }) => ({
+	label,
+	href: path,
+	'aria-current': tag === active?.tag ? ('page' as const) : undefined,
+}));
 ---
 
-<ul class="links small" aria-label="Tags">
-	{tags.map((tag) => (
-		<li>
-			<a class='target' href={tag.path} aria-current={tag.tag === active?.tag ? 'page' : undefined}>
-				{tag.label}
-			</a>
-		</li>
-	))}
-</ul>
-
-<style>
-a[aria-current] {
-	color: var(--ink);
-	text-decoration-color: var(--accent);
-}
-</style>
+<Links links={links} class="text-ink-3 text-sm" aria-label="Tags" />

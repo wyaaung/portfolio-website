@@ -20,9 +20,11 @@ interface Props {
 	contact?: boolean;
 	/** Whether the glossary page has this page in plain words (WCAG 3.1.5): the footer links there. */
 	plain?: boolean;
+	/** Whether its words are in the middle of the screen, as on a calling card, not at the top. */
+	centred?: boolean;
 }
 
-const { page, bold = false, contact = true, plain = false } = Astro.props;
+const { page, bold = false, contact = true, plain = false, centred = false } = Astro.props;
 const head = await headOf(page, {
 	pathname: Astro.url.pathname,
 	// The Person's image in structured data.
@@ -47,7 +49,7 @@ const speculationRules = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang={SITE.locale}>
+<html lang={SITE.locale} class="scroll-pt-10">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -94,12 +96,30 @@ const speculationRules = JSON.stringify({
 		<InlineScript type="speculationrules" code={speculationRules} />
 		{head.jsonLd && <script is:inline type='application/ld+json' set:html={head.jsonLd} />}
 	</head>
-	<body>
-		<a class="skip-link" href="#main">Skip to content</a>
-		<Header trail={page.trail} />
-		<main id="main">
-			<slot />
-		</main>
-		<Footer contact={contact} plain={plain} path={page.path} />
+	{/*
+	 * A long word, identifier or address breaks rather than widen the page on a narrow screen or in
+	 * larger text. wrap-break-word, not wrap-anywhere, so a table's columns keep their sizes and a token
+	 * in a cell stays whole; what must shrink below its longest word says so itself.
+	 */}
+	<body
+		class="bg-paper text-ink selection:bg-accent-soft px-6 text-base leading-[1.6] wrap-break-word antialiased"
+	>
+		<a
+			class="bg-ink text-paper absolute -top-40 left-4 z-10 min-h-11 px-4 py-2 focus:top-4 print:hidden"
+			href="#main"
+			>Skip to content</a
+		>
+		<div
+			class:list={[
+				'mx-auto max-w-6xl',
+				centred && 'grid min-h-svh grid-cols-1 grid-rows-[auto_1fr_auto]',
+			]}
+		>
+			<Header trail={page.trail} />
+			<main id="main" class:list={[!centred && 'pt-16 sm:pt-24 print:pt-0']}>
+				<slot />
+			</main>
+			<Footer contact={contact} plain={plain} centred={centred} path={page.path} />
+		</div>
 	</body>
 </html>

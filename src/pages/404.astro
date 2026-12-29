@@ -4,10 +4,10 @@ import { PAGES } from '../lib/page-meta.ts';
 ---
 
 <Base page={PAGES.notFound}>
-	<div class="page columns">
-		<div class="page-head text">
-			<h1>{PAGES.notFound.title}</h1>
-			<p class="muted">
+	<div class="lg:grid-cols-page grid grid-cols-1 pb-10 lg:gap-x-12">
+		<div class="lg:col-start-2">
+			<h1 class="text-3xl">{PAGES.notFound.title}</h1>
+			<p class="text-ink-2 mt-4">
 				Nothing lives at this address. Try the <a href={PAGES.blogs.path}>blogs</a> or the{' '}
 				<a href={PAGES.home.path}>home page</a>.
 			</p>

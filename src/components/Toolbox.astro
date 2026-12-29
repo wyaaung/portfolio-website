@@ -3,18 +3,11 @@
 import { toolbox } from '../data/profile.ts';
 ---
 
-<dl class="toolbox grid">
+<dl class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-6">
 	{toolbox.map(({ area, items }) => (
-		<div>
-			<dt class='small'>{area}</dt>
+		<div class='break-inside-avoid'>
+			<dt class='text-ink-3 text-sm'>{area}</dt>
 			<dd>{items}</dd>
 		</div>
 	))}
 </dl>
-
-<style>
-dl,
-dd {
-	margin: 0;
-}
-</style>

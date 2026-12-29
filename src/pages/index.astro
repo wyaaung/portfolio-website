@@ -1,69 +1,23 @@
 ---
+import Links from '../components/Links.astro';
 import { author } from '../data/author.ts';
 import { tagline } from '../data/profile.ts';
 import Base from '../layouts/Base.astro';
 import { PAGES } from '../lib/page-meta.ts';
 
-const pages = [PAGES.blogs, PAGES.about];
+const links = [PAGES.blogs, PAGES.about].map(({ path, title }) => ({ label: title, href: path }));
 ---
 
-<Base page={PAGES.home}>
-	<div class="card page">
-		<h1>{author.name}</h1>
-		<p>{tagline.map((line) => <span>{line} </span>)}</p>
+{/* A calling card: a name, a line and two links, in the middle of the screen. */}
+<Base page={PAGES.home} centred>
+	<div class="grid h-full content-center justify-items-center text-center">
+		<h1 class="text-3xl">{author.name}</h1>
+		<p class="text-ink-2 mt-4 mb-6 text-balance">
+			{tagline.map((line) => <span class='block'>{line} </span>)}
+		</p>
 		<nav aria-label="Main">
-			<ul class="links">
-				{pages.map(({ path, title }) => (
-					<li>
-						<a class='target' href={path}>
-							{title}
-						</a>
-					</li>
-				))}
-			</ul>
+			{/* The words stand further apart than in the header or the footer. */}
+			<Links links={links} class="justify-center [--shortest:1.1em]" />
 		</nav>
 	</div>
 </Base>
-
-<style>
-/* A calling card: a name, a line and two links, in the middle of the screen. */
-:global(body) {
-	display: grid;
-	grid-template-rows: auto 1fr auto;
-	min-height: 100svh;
-}
-
-.card {
-	display: grid;
-	align-content: center;
-	justify-items: center;
-	height: 100%;
-	text-align: center;
-}
-
-p {
-	margin: var(--space-3) 0 var(--space-4);
-	color: var(--ink-2);
-	text-wrap: balance;
-}
-
-/* Each line of the tagline on a line of its own. */
-p span {
-	display: block;
-}
-
-/* The words stand further apart than in the header or the footer, and the row is centred by them. */
-.links {
-	--shortest: 1.1em;
-	justify-content: center;
-}
-
-/* The footer sits right below, so it needs no room of its own above it. */
-:global(.site-footer) {
-	margin-top: 0;
-}
-
-:global(.site-footer .links) {
-	justify-content: center;
-}
-</style>

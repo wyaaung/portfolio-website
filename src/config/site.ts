@@ -28,7 +28,7 @@ export const FONTS = {
 	heading: { family: 'Source Serif 4', slug: 'source-serif-4', weights: [400] },
 } as const;
 
-/** The CSS variable a typeface is under, which styles/tokens.css names too: `--font-mukta`. */
+/** The CSS variable a typeface is under, which styles/global.css names too: `--font-mukta`. */
 export const fontVariable = <Slug extends string>({ slug }: { slug: Slug }) =>
 	`--font-${slug}` as const;
 

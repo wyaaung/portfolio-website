@@ -5,7 +5,7 @@ import ContactLinks from '../components/ContactLinks.astro';
 import Credentials from '../components/Credentials.astro';
 import Toolbox from '../components/Toolbox.astro';
 import { author } from '../data/author.ts';
-import { intro, pages, roles } from '../data/profile.ts';
+import { intro, pages } from '../data/profile.ts';
 import Base from '../layouts/Base.astro';
 import { PAGES } from '../lib/page-meta.ts';
 import { linkParts } from '../lib/text.ts';
@@ -47,29 +47,9 @@ const { headings, verified } = pages.about;
 			</div>
 		</header>
 
-		{/* What has a date is a row, its date in the margin; the rest stands in columns. */}
-		<section aria-labelledby="experience">
-			<div class="columns"><h2 id="experience" class="text">{headings.experience}</h2></div>
-			<div class="columns">
-				<p class="small">{author.period}</p>
-				<h3 class="text">{author.jobTitle}</h3>
-			</div>
-			<ul class="plain-list rows">
-				{roles.map(({ period, area, summary, points }) => (
-					<li class='columns'>
-						<p class='small'>{period}</p>
-						<div class='text'>
-							<h4>{area}</h4>
-							<p>{summary}</p>
-							<ul class='points record'>
-								{points.map((point) => (
-									<li>{point}</li>
-								))}
-							</ul>
-						</div>
-					</li>
-				))}
-			</ul>
+		<section class="columns" aria-labelledby="tech-stack">
+			<h2 id="tech-stack" class="text">{headings.toolbox}</h2>
+			<div class="text record"><Toolbox /></div>
 		</section>
 
 		<section aria-labelledby="education">
@@ -81,11 +61,6 @@ const { headings, verified } = pages.about;
 					<p>{author.education.degree}.</p>
 				</div>
 			</div>
-		</section>
-
-		<section class="columns" aria-labelledby="tech-stack">
-			<h2 id="tech-stack" class="text">{headings.toolbox}</h2>
-			<div class="text record"><Toolbox /></div>
 		</section>
 
 		<section class="columns" aria-labelledby="certifications">
@@ -159,25 +134,6 @@ section p:not(.small),
 	color: var(--ink-2);
 }
 
-.rows > li {
-	margin-top: var(--space-4);
-}
-
-.points {
-	max-width: var(--measure);
-	margin: var(--space-2) 0 0;
-	padding-left: 1.2em;
-	list-style: disc;
-}
-
-.points li + li {
-	margin-top: var(--space-2);
-}
-
-.points li::marker {
-	color: var(--ink-3);
-}
-
 .verified {
 	margin-bottom: var(--space-3);
 }
@@ -187,23 +143,8 @@ section p:not(.small),
 	padding-top: 0.15em;
 }
 
-h3,
-h4 {
-	margin-bottom: 0.15em;
-}
-
 h3 {
+	margin-bottom: 0.15em;
 	font-size: calc(var(--step-0) * 1.2);
-}
-
-h4 {
-	font-size: calc(var(--step-0) * 1.08);
-}
-
-/* On paper a role runs over the page, or Experience would leave most of the first one empty. */
-@media print {
-	.rows > li {
-		break-inside: auto;
-	}
 }
 </style>

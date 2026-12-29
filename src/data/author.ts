@@ -39,5 +39,5 @@ export const sameAs: readonly string[] = contactLinks
 	.map(({ attrs }) => attrs.href);
 
 /** Who the Author is. */
-const { name, alternateName, jobTitle, focus, period, education, knowsAbout } = profile;
-export const author = { name, alternateName, jobTitle, focus, period, education, knowsAbout };
+const { name, alternateName, jobTitle, focus, education, knowsAbout } = profile;
+export const author = { name, alternateName, jobTitle, focus, education, knowsAbout };

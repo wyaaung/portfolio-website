@@ -2,10 +2,9 @@
  * The voice module: the one check of ADR 0005's rule that the site's text describes how systems
  * work, in the third person, with no contribution claims. voiceBreaks finds what breaks the rule in
  * any text it covers: scripts/check-voice.mjs runs it over the built pages. factBreaks is stricter,
- * for the parts of the Author's record that About carries as plain facts (roles, education,
- * certifications), which take no verb such as "built". What the Author did in
- * each role, which About lists under it, is the personal record: it does take one, and factBreaks
- * never reads it. No `astro:*` import, so it runs in plain Node.
+ * for the parts of the Author's record that About carries as plain facts (tools, education,
+ * certifications), which take no verb such as "built". No `astro:*` import, so it runs in plain
+ * Node.
  */
 import { author } from '../data/author.ts';
 

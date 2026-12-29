@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { author } from '../data/author.ts';
-import { credentials, pages, plainly, roles, toolbox } from '../data/profile.ts';
+import { credentials, pages, plainly, toolbox } from '../data/profile.ts';
 import { PAGES } from './page-meta.ts';
 import { factBreaks, voiceBreaks } from './voice.ts';
 
@@ -61,7 +61,7 @@ describe('factBreaks', () => {
 		]);
 	});
 
-	it('finds a claim verb with no subject, as a point of a role has', () => {
+	it('finds a claim verb with no subject', () => {
 		expect(factBreaks('Designed and built the site-configuration API.')).toEqual([
 			'Designed',
 			'built',
@@ -96,14 +96,10 @@ describe('the site’s text', () => {
 		expect(breaksIn(Object.entries(pages.about.headings), factBreaks)).toEqual([]);
 	});
 
-	it('the record About carries is plain facts: roles, tools, education and certifications', () => {
+	it('the record About carries is plain facts: tools, education and certifications', () => {
 		const { degree, school } = author.education;
 		const texts: [string, string][] = [
 			['education', `${degree}, ${school}`],
-			...roles.map(({ area, summary }): [string, string] => [
-				`role ${area}`,
-				`${area}. ${summary}`,
-			]),
 			...toolbox.map(({ area, items }): [string, string] => [`toolbox ${area}`, items]),
 			...credentials.flatMap(({ group, items }) =>
 				[group, ...items].map((item): [string, string] => [`credentials ${group}`, item]),

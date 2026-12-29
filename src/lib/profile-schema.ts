@@ -17,8 +17,6 @@ export const profileSchema = z.strictObject({
 	focus: text,
 	/** Under the name on the home page, a line each. Not in the first person. */
 	tagline: z.array(text).min(1),
-	/** Beside the job title over the roles on About: the whole time they cover. */
-	period: text,
 	/**
 	 * Under the name on About, a paragraph each, in the first person. Write a link as
 	 * [words](/path).
@@ -35,7 +33,6 @@ export const profileSchema = z.strictObject({
 			/** For search engines and link previews. */
 			description: text.max(160),
 			headings: z.strictObject({
-				experience: text,
 				education: text,
 				toolbox: text,
 				credentials: text,
@@ -44,20 +41,6 @@ export const profileSchema = z.strictObject({
 			verified: text,
 		}),
 	}),
-	/** The first section of About, newest first. */
-	roles: z
-		.array(
-			z.strictObject({
-				area: text,
-				/** A year or a range, as shown: "2026 – present". */
-				period: text,
-				/** A plain fact, with no verb such as "built" or "designed". */
-				summary: text,
-				/** What the Author did, a line each, under the summary. */
-				points: z.array(text).min(1),
-			}),
-		)
-		.min(1),
 	/** On About. */
 	education: z.strictObject({
 		year: text,
@@ -67,7 +50,7 @@ export const profileSchema = z.strictObject({
 		/** The school's site, for search engines. */
 		url: z.url(),
 	}),
-	/** The tools, by area, on About. */
+	/** The tools, by area: the first section of About. */
 	toolbox: z.array(z.strictObject({ area: text, items: text })).min(1),
 	/** The certifications, by issuer, on About. */
 	credentials: z.array(z.strictObject({ group: text, items: z.array(text).min(1) })).min(1),

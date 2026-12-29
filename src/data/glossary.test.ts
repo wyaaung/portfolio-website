@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readBlogsIn } from '../../scripts/blogs.mjs';
 import { prose } from '../lib/markdown.ts';
 import { glossary } from './glossary.ts';
-import { credentials, intro, pages, plainly, roles, tagline, toolbox } from './profile.ts';
+import { credentials, intro, pages, plainly, tagline, toolbox } from './profile.ts';
 
 /** Each word the glossary explains, and the short forms its entries spell out or name in passing. */
 const words = Object.keys(glossary);
@@ -31,7 +31,6 @@ const texts: [where: string, text: string][] = [
 	['intro', intro.join('\n')],
 	['pages', JSON.stringify(pages)],
 	['plainly', Object.values(plainly).join('\n')],
-	['roles', roles.flatMap(({ area, summary, points }) => [area, summary, ...points]).join('\n')],
 	['toolbox', toolbox.map(({ items }) => items).join('\n')],
 	['credentials', credentials.map(({ group }) => group).join('\n')],
 ];

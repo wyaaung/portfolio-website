@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -9,10 +7,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-public/sitemap.xml
+# astro
+/dist/
+/.astro/
 
 # production
 /build
@@ -31,17 +28,18 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
+.env.production
 .env*.local
 
-# vercel
-.vercel
+# cloudflare
+.wrangler
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # Contentlayer
 .contentlayer
 
-# search
-/public/search.json
+# gstack
+.gstack/

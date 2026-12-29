@@ -1,0 +1,13 @@
+---
+import RecentBlogs from '@/components/Blog/RecentBlogs.astro';
+import Container from '@/components/Container.astro';
+import Hero from '@/components/Hero/Hero.astro';
+import Intro from '@/components/Intro.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+	<Hero />
+	<Intro />
+	<Container><RecentBlogs /></Container>
+</BaseLayout>

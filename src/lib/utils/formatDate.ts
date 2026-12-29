@@ -1,13 +1,11 @@
 import { siteMetaData } from '@/data/siteMetaData';
 
-const formatDate = (date: string) => {
-	const options: Intl.DateTimeFormatOptions = {
+const formatDate = (date: Date) =>
+	date.toLocaleDateString(siteMetaData.locale, {
 		year: 'numeric',
 		month: 'long',
 		day: 'numeric',
-	};
-
-	return new Date(date).toLocaleDateString(siteMetaData.locale, options);
-};
+		timeZone: 'UTC',
+	});
 
 export default formatDate;

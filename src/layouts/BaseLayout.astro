@@ -1,0 +1,100 @@
+---
+import '@/css/tailwind.css';
+import '@/css/prism.css';
+
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Navigation/Header.astro';
+import { siteMetaData } from '@/data/siteMetaData';
+import getPathname from '@/lib/utils/getPathname';
+
+interface Props {
+	title?: string;
+	description?: string;
+	keywords?: string[];
+	canonical?: string;
+	noindex?: boolean;
+}
+
+const defaultKeywords = [
+	siteMetaData.author,
+	'Software Engineer',
+	'Portfolio',
+	'Blog',
+	'Tech Blog',
+	'Web Development',
+	'Programming',
+	'JavaScript',
+	'TypeScript',
+	'Node.js',
+	'CSS',
+	'Tailwind CSS',
+	'Java',
+	'Spring',
+	'Docker',
+	'Kubernetes',
+	'AWS',
+];
+
+const {
+	title,
+	description = siteMetaData.description,
+	keywords = defaultKeywords,
+	canonical = getPathname(Astro.url),
+	noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={siteMetaData.language}>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{title ? `${title} - ${siteMetaData.title}` : siteMetaData.title}</title>
+		<meta name="description" content={description}>
+		<meta name="keywords" content={keywords.join(', ')}>
+		<meta name="author" content={siteMetaData.author}>
+		<meta name="creator" content={siteMetaData.author}>
+		<meta name="publisher" content={siteMetaData.author}>
+		{noindex ? (
+			<meta name='robots' content='noindex'>
+		) : (
+			<Fragment>
+				<meta name='robots' content='index, follow'>
+				<meta
+					name='googlebot'
+					content='index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1'
+				>
+				<link rel='canonical' href={new URL(canonical, Astro.site)}>
+			</Fragment>
+		)}
+		<meta name="google-site-verification" content="o6lD8L92JEKr5dg_KVv4CjgjT2Fxa803cY8VsodbQDA">
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff">
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+		<meta name="generator" content={Astro.generator}>
+		<link rel="icon" href="/favicon.ico">
+		<link rel="apple-touch-icon" href="/favicon.ico">
+		{/* Runs before paint, so the wrong theme never flashes. */}
+		<script is:inline>
+		(() => {
+			let theme = localStorage.getItem('theme') || 'dark';
+			if (theme === 'system') {
+				theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			}
+			document.documentElement.classList.toggle('dark', theme === 'dark');
+			document.documentElement.style.colorScheme = theme;
+		})();
+		</script>
+	</head>
+	<body
+		class="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white"
+	>
+		<Header />
+		<main><slot /></main>
+		<Footer />
+		<script>
+		import Lenis from 'lenis';
+
+		new Lenis({ autoRaf: true });
+		</script>
+	</body>
+</html>

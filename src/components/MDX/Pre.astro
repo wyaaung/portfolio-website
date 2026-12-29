@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import Icon from '@/components/Icon.astro';
+
+type Props = HTMLAttributes<'pre'>;
+---
+
+<div class="group relative" data-code-block>
+	<button
+		type="button"
+		aria-label="Copy code"
+		class="absolute top-2 right-2 h-8 w-8 cursor-pointer rounded-sm border-2 border-gray-300 bg-gray-700 p-1 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-copied:border-sky-400 dark:bg-gray-800 pointer-coarse:opacity-100"
+	>
+		<Icon name="copy" size={16} class="in-data-copied:hidden" />
+		<Icon name="check" size={16} class="hidden in-data-copied:block" />
+	</button>
+	<pre {...Astro.props}><slot /></pre>
+</div>
+
+<script>
+for (const block of document.querySelectorAll('[data-code-block]')) {
+	const button = block.querySelector('button');
+
+	button?.addEventListener('click', async () => {
+		await navigator.clipboard.writeText(block.querySelector('pre')?.textContent ?? '');
+		button.toggleAttribute('data-copied', true);
+		setTimeout(() => button.removeAttribute('data-copied'), 2000);
+	});
+}
+</script>

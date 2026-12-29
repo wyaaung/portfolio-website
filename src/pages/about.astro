@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+
+import Link from '@/components/MDX/Link.astro';
+import Pre from '@/components/MDX/Pre.astro';
+import { siteMetaData } from '@/data/siteMetaData';
+import MainLayout from '@/layouts/MainLayout.astro';
+
+const author = await getEntry('author', 'about');
+
+if (!author) {
+	throw new Error('src/content/author/about.mdx is missing');
+}
+
+const { name, avatar, occupation, company } = author.data;
+const { Content } = await render(author);
+---
+
+<MainLayout
+	title="About"
+	description={`Learn more about ${siteMetaData.author}, ${siteMetaData.description}. Get to know my background, skills, and experience in software engineering.`}
+>
+	<div class="pt-8">
+		<div
+			class="mb-8 flex flex-col-reverse items-center justify-between sm:flex-row sm:items-center"
+		>
+			<div class="mt-2 text-center sm:mt-0 sm:text-left">
+				<h1 class="text-xl font-bold md:text-3xl lg:text-4xl">{name}</h1>
+				<h2 class="text-sm font-normal md:text-base">
+					{occupation} at <span class="font-semibold">{company}</span>
+				</h2>
+			</div>
+			<Image
+				src={avatar}
+				alt={name}
+				width={130}
+				densities={[1, 2, 3]}
+				loading="eager"
+				class="rounded-full"
+			/>
+		</div>
+		<div
+			class="prose dark:prose-dark max-w-none pb-8 text-justify text-sm leading-6 md:text-lg md:leading-8 xl:col-span-2"
+		>
+			<Content components={{ a: Link, pre: Pre }} />
+		</div>
+	</div>
+</MainLayout>

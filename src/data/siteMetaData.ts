@@ -5,7 +5,7 @@ export const siteMetaData = {
 	description: 'Software Engineer at THG',
 	language: 'en-gb',
 	locale: 'en-GB',
-	theme: 'light', // system, dark or light
+	theme: 'light',
 	linkedin: 'https://www.linkedin.com/in/wyaaung/',
 	github: 'https://github.com/wyaaung',
 	email: 'wya.aung@gmail.com',

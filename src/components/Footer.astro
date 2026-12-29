@@ -1,0 +1,33 @@
+---
+import Container from '@/components/Container.astro';
+import Icon from '@/components/Icon.astro';
+import { siteMetaData } from '@/data/siteMetaData';
+---
+
+<Container>
+	<footer>
+		<div
+			class="mb-0 flex flex-col justify-start space-y-1.5 space-x-0 py-10 text-gray-500 dark:text-gray-400"
+		>
+			<div class="flex flex-col items-center text-sm sm:flex-row sm:justify-between sm:text-base">
+				<ul class="flex space-x-2">
+					<li>© {new Date().getFullYear()}</li>
+					<li>•</li>
+					<li><a href="/">{siteMetaData.title}</a></li>
+				</ul>
+				<ul class="mt-2 flex cursor-pointer items-center space-x-5">
+					<li>
+						<a href={siteMetaData.linkedin} target="_blank" rel="noreferrer" aria-label="linkedin">
+							<Icon name="linkedin" size={18} />
+						</a>
+					</li>
+					<li>
+						<a href={siteMetaData.github} target="_blank" rel="noreferrer" aria-label="github">
+							<Icon name="github" size={18} />
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</footer>
+</Container>

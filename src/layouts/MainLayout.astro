@@ -1,0 +1,14 @@
+---
+import type { ComponentProps } from 'astro/types';
+
+import Container from '@/components/Container.astro';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = ComponentProps<typeof BaseLayout>;
+---
+
+<BaseLayout {...Astro.props}>
+	<Container>
+		<div class="mb-auto motion-safe:animate-slide-in"><slot /></div>
+	</Container>
+</BaseLayout>

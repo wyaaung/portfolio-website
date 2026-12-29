@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import BlogList from '@/components/Blog/BlogList.astro';
+import { BLOGS_PER_PAGE } from '@/data/constants';
+import MainLayout from '@/layouts/MainLayout.astro';
+import { getBlogs, getTagCounts } from '@/lib/blogs';
+
+export const getStaticPaths = (async () => {
+	const totalPages = Math.ceil((await getBlogs()).length / BLOGS_PER_PAGE);
+
+	return Array.from({ length: totalPages }, (_, index) => ({
+		params: { pageNumber: String(index + 1) },
+		props: { currentPage: index + 1, totalPages },
+	}));
+}) satisfies GetStaticPaths;
+
+const { currentPage, totalPages } = Astro.props;
+const blogs = await getBlogs();
+const pageBlogs = blogs.slice(BLOGS_PER_PAGE * (currentPage - 1), BLOGS_PER_PAGE * currentPage);
+const titles = pageBlogs.slice(0, 3).map(({ data }) => data.title);
+---
+
+<MainLayout
+	title={`Blog Posts - Page ${currentPage}`}
+	description={`Blog posts page ${currentPage} of ${totalPages}. Featured posts: ${titles.join(', ')}${pageBlogs.length > 3 ? ' and more' : ''}.`}
+	canonical={currentPage === 1 ? '/blogs' : undefined}
+>
+	<BlogList
+		title="Blogs"
+		blogs={pageBlogs}
+		tagCounts={getTagCounts(blogs)}
+		currentPage={currentPage}
+		totalPages={totalPages}
+	/>
+</MainLayout>

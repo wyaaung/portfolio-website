@@ -1,4 +1,4 @@
-/** The page's public path. Astro adds .html to it in builds that use the "file" format. */
+// Astro.url ends in .html in production builds.
 const getPathname = (url: URL) =>
 	url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 

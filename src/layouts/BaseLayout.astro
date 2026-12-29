@@ -8,11 +8,9 @@ import { siteMetaData } from '@/data/siteMetaData';
 import getPathname from '@/lib/utils/getPathname';
 
 interface Props {
-	/** Left out on the home page, which uses the site title alone. */
 	title?: string;
 	description?: string;
 	keywords?: string[];
-	/** Path of the canonical page, when it isn't this one. */
 	canonical?: string;
 	noindex?: boolean;
 }
@@ -75,8 +73,8 @@ const {
 		<meta name="generator" content={Astro.generator}>
 		<link rel="icon" href="/favicon.ico">
 		<link rel="apple-touch-icon" href="/favicon.ico">
+		{/* Runs before paint, so the wrong theme never flashes. */}
 		<script is:inline>
-		// Runs before the page paints, so the wrong theme never flashes. Dark is the default.
 		(() => {
 			let theme = localStorage.getItem('theme') || 'dark';
 			if (theme === 'system') {
@@ -96,7 +94,6 @@ const {
 		<script>
 		import Lenis from 'lenis';
 
-		// Smooth scrolling
 		new Lenis({ autoRaf: true });
 		</script>
 	</body>

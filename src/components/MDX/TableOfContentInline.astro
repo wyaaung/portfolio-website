@@ -2,13 +2,11 @@
 import type { MarkdownHeading } from 'astro';
 
 interface Props {
-	/** Defaults to the headings of the page being rendered. */
 	headings?: MarkdownHeading[];
 }
 
 const { headings = Astro.locals.headings ?? [] } = Astro.props;
 
-// Each top-level heading, followed by the deeper headings below it.
 const sections: { heading: MarkdownHeading; children: MarkdownHeading[] }[] = [];
 
 for (const heading of headings) {

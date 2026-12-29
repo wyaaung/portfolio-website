@@ -1,6 +1,5 @@
 import type { Config } from 'tailwindcss';
 
-// Only the typography (prose) theme lives here. Everything else is in src/css/tailwind.css.
 export default {
 	theme: {
 		extend: {

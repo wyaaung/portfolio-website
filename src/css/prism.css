@@ -1,18 +1,9 @@
-/**
- * CSS Styles for code highlighting.
- * Feel free to customize token styles
- * by copying from a prismjs compatible theme:
- * https://github.com/PrismJS/prism-themes
- */
-
 @reference "./tailwind.css";
 
-/* Code block styles */
 pre[class*="language-"] > code {
 	padding-left: 4px;
 }
 
-/* Token styles */
 /**
  * MIT License
  * Copyright (c) 2018 Sarah Drasner

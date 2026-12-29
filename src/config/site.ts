@@ -1,6 +1,6 @@
-/** `url` is the Cloudflare Pages address until there is a custom domain. */
+/** `url` is the Cloudflare Worker’s address until there is a custom domain. */
 export const SITE = {
-	url: 'https://wyaaung.pages.dev',
+	url: 'https://portfolio.wyaaung.workers.dev',
 	locale: 'en-GB',
 	ogLocale: 'en_GB',
 } as const;

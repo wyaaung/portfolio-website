@@ -21,24 +21,37 @@ const { contact, plain, path } = Astro.props;
 <footer class="site-footer page small">
 	<ul class="links">
 		{contact && <ContactLinks />}
-		{plain && <li><a class="target" href={`${GLOSSARY_PATH}#plainly`}>In plain words</a></li>}
-		<li><a class="target" href={GLOSSARY_PATH} aria-current={path === GLOSSARY_PATH ? 'page' : undefined}>Glossary</a></li>
+		{plain && (
+			<li>
+				<a class='target' href={`${GLOSSARY_PATH}#plainly`}>
+					In plain words
+				</a>
+			</li>
+		)}
+		<li>
+			<a
+				class="target"
+				href={GLOSSARY_PATH}
+				aria-current={path === GLOSSARY_PATH ? 'page' : undefined}
+				>Glossary</a
+			>
+		</li>
 		<li><a class="target" href={RSS_PATH}>RSS</a></li>
 	</ul>
 </footer>
 
 <style>
-	.site-footer {
-		margin-top: var(--space-7);
-		padding-bottom: var(--space-4);
-	}
+.site-footer {
+	margin-top: var(--space-7);
+	padding-bottom: var(--space-4);
+}
 
-	ul :global(a) {
-		color: var(--ink-2);
-	}
+ul :global(a) {
+	color: var(--ink-2);
+}
 
-	ul a[aria-current] {
-		color: var(--ink);
-		text-decoration-color: var(--accent);
-	}
+ul a[aria-current] {
+	color: var(--ink);
+	text-decoration-color: var(--accent);
+}
 </style>

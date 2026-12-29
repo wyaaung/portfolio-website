@@ -4,19 +4,17 @@ import { toolbox } from '../data/profile.ts';
 ---
 
 <dl class="toolbox grid">
-	{
-		toolbox.map(({ area, items }) => (
-			<div>
-				<dt class="small">{area}</dt>
-				<dd>{items}</dd>
-			</div>
-		))
-	}
+	{toolbox.map(({ area, items }) => (
+		<div>
+			<dt class='small'>{area}</dt>
+			<dd>{items}</dd>
+		</div>
+	))}
 </dl>
 
 <style>
-	dl,
-	dd {
-		margin: 0;
-	}
+dl,
+dd {
+	margin: 0;
+}
 </style>

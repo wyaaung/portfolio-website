@@ -10,29 +10,27 @@ const { layer } = Astro.props;
 ---
 
 <p class="sub">{layer.sub}</p>
-{
-	layer.details && (
-		<ul>
-			{layer.details.map((line) => (
-				<li>{line}</li>
-			))}
-		</ul>
-	)
-}
-{layer.tech && <p class="tech small">{layer.tech.join(' · ')}</p>}
+{layer.details && (
+	<ul>
+		{layer.details.map((line) => (
+			<li>{line}</li>
+		))}
+	</ul>
+)}
+{layer.tech && <p class='tech small'>{layer.tech.join(' · ')}</p>}
 
 <style>
-	.sub::first-letter {
-		text-transform: uppercase;
-	}
+.sub::first-letter {
+	text-transform: uppercase;
+}
 
-	/* As text in the Blog, the parts of one Layer stand close together, under its heading. */
-	:global(.prose) > .sub {
-		margin-top: 0.3em;
-		color: var(--ink-2);
-	}
+/* As text in the Blog, the parts of one Layer stand close together, under its heading. */
+:global(.prose) > .sub {
+	margin-top: 0.3em;
+	color: var(--ink-2);
+}
 
-	:global(.prose) > :is(ul, .tech) {
-		margin-top: var(--step-0);
-	}
+:global(.prose) > :is(ul, .tech) {
+	margin-top: var(--step-0);
+}
 </style>

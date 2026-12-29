@@ -56,31 +56,31 @@ const icon = {
 <InlineScript code={toggleScript} />
 
 <style>
+.theme-toggle {
+	display: inline-grid;
+	place-items: center;
+	align-self: center;
+	/* 44px target; the negative margins keep the header's height and alignment. */
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	margin: -0.5rem -0.75rem -0.5rem 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--ink-2);
+	cursor: pointer;
+}
+
+/* It does nothing without its script, and the page follows the system's theme. */
+@media (scripting: none) {
 	.theme-toggle {
-		display: inline-grid;
-		place-items: center;
-		align-self: center;
-		/* 44px target; the negative margins keep the header's height and alignment. */
-		inline-size: 2.75rem;
-		block-size: 2.75rem;
-		margin: -0.5rem -0.75rem -0.5rem 0;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius);
-		background: transparent;
-		color: var(--ink-2);
-		cursor: pointer;
+		display: none;
 	}
+}
 
-	/* It does nothing without its script, and the page follows the system's theme. */
-	@media (scripting: none) {
-		.theme-toggle {
-			display: none;
-		}
-	}
-
-	.theme-toggle:hover {
-		background: var(--paper-2);
-		color: var(--ink);
-	}
+.theme-toggle:hover {
+	background: var(--paper-2);
+	color: var(--ink);
+}
 </style>

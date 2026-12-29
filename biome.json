@@ -6,16 +6,9 @@
     "useIgnoreFile": true
   },
   "files": {
+    "includes": ["**", "!src/data/*.schema.json"],
     "ignoreUnknown": false
   },
-  "overrides": [
-    {
-      "includes": ["src/components/Hero/renderCanvas.js", "src/css/**"],
-      "linter": {
-        "enabled": false
-      }
-    }
-  ],
   "formatter": {
     "enabled": true,
     "indentStyle": "tab",
@@ -108,11 +101,5 @@
     "linter": {
       "enabled": true
     }
-  },
-  "tailwind": {
-    "stylesheet": "./src/css/tailwind.css",
-    "attributes": ["class", "className"],
-    "mergeFunctions": ["clsx", "tw"],
-    "variantFunctions": ["cva"]
   }
 }

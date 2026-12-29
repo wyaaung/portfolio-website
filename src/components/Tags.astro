@@ -12,20 +12,18 @@ const { tags, active } = Astro.props;
 ---
 
 <ul class="links small" aria-label="Tags">
-	{
-		tags.map((tag) => (
-			<li>
-				<a class="target" href={tag.path} aria-current={tag.tag === active?.tag ? 'page' : undefined}>
-					{tag.label}
-				</a>
-			</li>
-		))
-	}
+	{tags.map((tag) => (
+		<li>
+			<a class='target' href={tag.path} aria-current={tag.tag === active?.tag ? 'page' : undefined}>
+				{tag.label}
+			</a>
+		</li>
+	))}
 </ul>
 
 <style>
-	a[aria-current] {
-		color: var(--ink);
-		text-decoration-color: var(--accent);
-	}
+a[aria-current] {
+	color: var(--ink);
+	text-decoration-color: var(--accent);
+}
 </style>

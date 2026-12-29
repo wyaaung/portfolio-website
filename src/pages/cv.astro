@@ -29,20 +29,18 @@ const { headings, savePdf, verified } = pages.cv;
 			<div class="text">
 				<h3>{author.jobTitle}, {author.employer.name}</h3>
 				<p class="small">{author.employer.period}</p>
-				{
-					roles.map((role) => (
-						<div class="role">
-							<h4>{role.area}</h4>
-							<p class="small">{role.period}</p>
-							<p class="muted">{role.summary}</p>
-							<ul>
-								{role.points.map((point) => (
-									<li>{point}</li>
-								))}
-							</ul>
-						</div>
-					))
-				}
+				{roles.map((role) => (
+					<div class='role'>
+						<h4>{role.area}</h4>
+						<p class='small'>{role.period}</p>
+						<p class='muted'>{role.summary}</p>
+						<ul>
+							{role.points.map((point) => (
+								<li>{point}</li>
+							))}
+						</ul>
+					</div>
+				))}
 			</div>
 		</section>
 
@@ -73,157 +71,157 @@ const { headings, savePdf, verified } = pages.cv;
 </Base>
 
 <style>
-	.page-head {
-		padding-bottom: 0;
+.page-head {
+	padding-bottom: 0;
+}
+
+.links {
+	/* An address breaks where it's wider than the page, as in larger text on a phone. */
+	overflow-wrap: anywhere;
+}
+
+section {
+	margin-top: var(--space-5);
+}
+
+/* In the margin, level with the first line beside it. */
+section > h2 {
+	margin-bottom: var(--space-2);
+	font-size: var(--step-1);
+}
+
+h4 {
+	font-size: calc(var(--step-0) * 1.08);
+}
+
+section p {
+	margin-top: var(--space-1);
+}
+
+.role {
+	margin-top: var(--space-4);
+}
+
+.role ul {
+	margin: var(--space-2) 0 0;
+	padding-left: 1.2em;
+}
+
+.role li + li {
+	margin-top: var(--space-2);
+}
+
+.role li::marker {
+	color: var(--ink-3);
+}
+
+.cv :global(.toolbox) {
+	row-gap: var(--space-3);
+}
+
+.cv :global(.credentials) {
+	margin-top: var(--space-3);
+}
+
+@media print {
+	/* `html body` outranks the global body rule, which loads after this. Print is always light
+		   (lib/theme.ts), so the body's own paper and ink colours print as they should. */
+	:global(html body) {
+		font-size: 10.5pt;
+		line-height: 1.45;
 	}
 
-	.links {
-		/* An address breaks where it's wider than the page, as in larger text on a phone. */
-		overflow-wrap: anywhere;
+	/* On paper, as on a wide screen: each section's name in the margin, and its text beside it. */
+	.columns {
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		column-gap: 1rem;
 	}
 
-	section {
-		margin-top: var(--space-5);
-	}
-
-	/* In the margin, level with the first line beside it. */
-	section > h2 {
-		margin-bottom: var(--space-2);
-		font-size: var(--step-1);
-	}
-
-	h4 {
-		font-size: calc(var(--step-0) * 1.08);
-	}
-
-	section p {
-		margin-top: var(--space-1);
-	}
-
-	.role {
-		margin-top: var(--space-4);
-	}
-
-	.role ul {
-		margin: var(--space-2) 0 0;
-		padding-left: 1.2em;
-	}
-
-	.role li + li {
-		margin-top: var(--space-2);
-	}
-
-	.role li::marker {
-		color: var(--ink-3);
+	.columns > .text {
+		grid-column: 2;
 	}
 
 	.cv :global(.toolbox) {
-		row-gap: var(--space-3);
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	h1 {
+		font-size: 22pt;
+	}
+
+	section > h2,
+	h3 {
+		font-size: 12.5pt;
+	}
+
+	h4 {
+		font-size: 11.5pt;
+	}
+
+	.small,
+	.cv :global(:is(.toolbox, .credentials) .small) {
+		font-size: 9pt;
+	}
+
+	.page-head {
+		padding-block: 0;
+	}
+
+	.page-head > * + *,
+	.role ul {
+		margin-top: 0.3rem;
+	}
+
+	.cv :global(.target) {
+		min-height: 0;
+	}
+
+	section {
+		margin-top: 1.1rem;
+	}
+
+	/* It stands beside its section, not above it, so it needn't keep with what comes next. */
+	section > h2 {
+		break-after: auto;
+	}
+
+	/* Experience runs over the page, between two roles. Every other section stays whole. */
+	section:not([aria-labelledby="experience"]),
+	.role {
+		break-inside: avoid;
+	}
+
+	.role {
+		margin-top: 0.8rem;
+	}
+
+	.role li + li {
+		margin-top: 0.15rem;
 	}
 
 	.cv :global(.credentials) {
-		margin-top: var(--space-3);
+		grid-template-columns: 1fr 1fr;
 	}
 
-	@media print {
-		/* `html body` outranks the global body rule, which loads after this. Print is always light
-		   (lib/theme.ts), so the body's own paper and ink colours print as they should. */
-		:global(html body) {
-			font-size: 10.5pt;
-			line-height: 1.45;
-		}
-
-		/* On paper, as on a wide screen: each section's name in the margin, and its text beside it. */
-		.columns {
-			display: grid;
-			grid-template-columns: 7.5rem minmax(0, 1fr);
-			column-gap: 1rem;
-		}
-
-		.columns > .text {
-			grid-column: 2;
-		}
-
-		.cv :global(.toolbox) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		h1 {
-			font-size: 22pt;
-		}
-
-		section > h2,
-		h3 {
-			font-size: 12.5pt;
-		}
-
-		h4 {
-			font-size: 11.5pt;
-		}
-
-		.small,
-		.cv :global(:is(.toolbox, .credentials) .small) {
-			font-size: 9pt;
-		}
-
-		.page-head {
-			padding-block: 0;
-		}
-
-		.page-head > * + *,
-		.role ul {
-			margin-top: 0.3rem;
-		}
-
-		.cv :global(.target) {
-			min-height: 0;
-		}
-
-		section {
-			margin-top: 1.1rem;
-		}
-
-		/* It stands beside its section, not above it, so it needn't keep with what comes next. */
-		section > h2 {
-			break-after: auto;
-		}
-
-		/* Experience runs over the page, between two roles. Every other section stays whole. */
-		section:not([aria-labelledby="experience"]),
-		.role {
-			break-inside: avoid;
-		}
-
-		.role {
-			margin-top: 0.8rem;
-		}
-
-		.role li + li {
-			margin-top: 0.15rem;
-		}
-
-		.cv :global(.credentials) {
-			grid-template-columns: 1fr 1fr;
-		}
-
-		.cv :global(:is(.toolbox, .credentials)) {
-			gap: 0.5rem 1rem;
-		}
-
-		/* Each area beside its tools, on one line where they fit. */
-		.cv :global(.toolbox > div) {
-			display: grid;
-			grid-template-columns: 5rem minmax(0, 1fr);
-			align-items: baseline;
-		}
-
-		.cv :global(.credentials li + li) {
-			margin-top: 0.1rem;
-		}
-
-		.cv :global(a) {
-			text-decoration: none;
-			color: inherit;
-		}
+	.cv :global(:is(.toolbox, .credentials)) {
+		gap: 0.5rem 1rem;
 	}
+
+	/* Each area beside its tools, on one line where they fit. */
+	.cv :global(.toolbox > div) {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		align-items: baseline;
+	}
+
+	.cv :global(.credentials li + li) {
+		margin-top: 0.1rem;
+	}
+
+	.cv :global(a) {
+		text-decoration: none;
+		color: inherit;
+	}
+}
 </style>

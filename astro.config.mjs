@@ -2,10 +2,12 @@
 
 import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
-import { FONTS, fontFile, fontVariable } from './src/config/site.ts';
+import { FONTS, fontFile, fontVariable, SITE } from './src/config/site.ts';
+import { inkTheme } from './src/lib/shiki-ink-theme.ts';
 
 /**
  * A typeface's weight, from its Fontsource package in node_modules.
@@ -19,7 +21,7 @@ const variant = (slug, weight) => ({
 });
 
 export default defineConfig({
-	site: 'https://wyaaung.vercel.app',
+	site: SITE.url,
 
 	trailingSlash: 'never',
 	build: {
@@ -51,7 +53,7 @@ export default defineConfig({
 	},
 
 	markdown: {
-		syntaxHighlight: 'prism',
+		shikiConfig: { theme: inkTheme },
 		processor: satteri({ features: { smartPunctuation: false } }),
 	},
 
@@ -59,5 +61,5 @@ export default defineConfig({
 		plugins: [tailwindcss()],
 	},
 
-	integrations: [mdx()],
+	integrations: [mdx(), sitemap()],
 });

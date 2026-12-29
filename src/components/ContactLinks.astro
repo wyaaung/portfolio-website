@@ -10,12 +10,10 @@ interface Props {
 const { spelled = false } = Astro.props;
 ---
 
-{
-	contactLinks.map(({ label, text, attrs }) => (
-		<li>
-			<a class="target" {...attrs}>
-				{spelled ? text : label}
-			</a>
-		</li>
-	))
-}
+{contactLinks.map(({ label, text, attrs }) => (
+	<li>
+		<a class='target' {...attrs}>
+			{spelled ? text : label}
+		</a>
+	</li>
+))}

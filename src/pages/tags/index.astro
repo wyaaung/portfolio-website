@@ -11,34 +11,32 @@ const page = PAGES.tags;
 	<div class="page columns">
 		<h1 class="page-head text">{page.title}</h1>
 		<ul class="plain-list text">
-			{
-				tags.map((tag) => (
-					<li>
-						<h2>
-							<a class="quiet-link target" href={tag.path}>
-								{tag.label}
-							</a>
-						</h2>
-						<p>{tag.description}</p>
-					</li>
-				))
-			}
+			{tags.map((tag) => (
+				<li>
+					<h2>
+						<a class='quiet-link target' href={tag.path}>
+							{tag.label}
+						</a>
+					</h2>
+					<p>{tag.description}</p>
+				</li>
+			))}
 		</ul>
 	</div>
 </Base>
 
 <style>
-	h2 {
-		font-size: var(--step-1);
-	}
+h2 {
+	font-size: var(--step-1);
+}
 
-	p {
-		font-size: var(--step--1);
-		color: var(--ink-2);
-		max-width: var(--measure-small);
-	}
+p {
+	font-size: var(--step--1);
+	color: var(--ink-2);
+	max-width: var(--measure-small);
+}
 
-	li + li {
-		margin-top: var(--space-3);
-	}
+li + li {
+	margin-top: var(--space-3);
+}
 </style>

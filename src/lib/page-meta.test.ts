@@ -163,7 +163,6 @@ describe('headOf: JSON-LD', () => {
 		url: absoluteUrl('/'),
 		image: absoluteUrl('/portrait.jpg'),
 		jobTitle: author.jobTitle,
-		worksFor: { '@type': 'Organization', name: author.employer.name, url: author.employer.url },
 		alumniOf: {
 			'@type': 'CollegeOrUniversity',
 			name: author.education.school,

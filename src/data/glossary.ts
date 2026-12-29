@@ -5,7 +5,6 @@
  * as a reader looks a word up: by letter, whatever its case.
  */
 export const glossary: Readonly<Record<string, string>> = {
-	ADR: 'Architecture decision record: a short note that says what was chosen and why.',
 	AKS: 'Azure Kubernetes Service: Kubernetes, run by Microsoft.',
 	API: 'Application programming interface: a set way for one program to ask another for something.',
 	AWS: 'Amazon Web Services: computers and tools rented from Amazon.',
@@ -17,7 +16,6 @@ export const glossary: Readonly<Record<string, string>> = {
 	CNCF: 'Cloud Native Computing Foundation: the group that looks after Kubernetes.',
 	'Control plane': 'The part of a system that gives orders to the other parts.',
 	CPU: 'Central processing unit: the part of a computer that does the work.',
-	'Data proxy': 'The one program that other programs must go through to reach stored data.',
 	Deploy: 'To put a new version of a program to work.',
 	Drain: 'To let a program finish its work before it stops.',
 	DTO: 'Data transfer object: a set shape for data that two parts of a program share.',
@@ -26,7 +24,6 @@ export const glossary: Readonly<Record<string, string>> = {
 	Egress: 'Traffic that goes out of a network.',
 	Endpoint: 'An address where a program answers.',
 	Envoy: 'A program that takes requests and passes each one to the right place.',
-	Facet: 'A filter in a shop, such as size or colour.',
 	GCP: 'Google Cloud Platform: computers and tools rented from Google.',
 	GKE: 'Google Kubernetes Engine: Kubernetes, run by Google.',
 	GraphQL: 'A way for a page to ask for just the data it needs.',
@@ -55,11 +52,8 @@ export const glossary: Readonly<Record<string, string>> = {
 	Runtime: 'The program that runs other code.',
 	Sandbox: 'A safe place to run code that is not trusted.',
 	SQL: 'Structured Query Language: a way to ask a database for data.',
-	Storefront: 'The part of an online shop that shoppers see.',
-	Subsite: 'One part of a brand’s site, such as the shop for one country.',
 	Tenant: 'One customer of a system that many share.',
 	Terraform: 'A tool that sets up rented computers from a written plan.',
-	THG: 'A British company that sells online. It was once called The Hut Group.',
 	Token: 'A signed note that an app accepts as proof.',
 	UI: 'User interface: the part of a program that people see and use.',
 	xDS: 'The way Envoy gets new settings while it runs.',

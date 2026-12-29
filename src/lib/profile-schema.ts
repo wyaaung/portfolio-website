@@ -17,14 +17,8 @@ export const profileSchema = z.strictObject({
 	focus: text,
 	/** Under the name on the home page, a line each. Not in the first person. */
 	tagline: z.array(text).min(1),
-	/** Over the roles on About, and in each page's description. */
-	employer: z.strictObject({
-		name: text,
-		/** The whole time there, as About shows it. */
-		period: text,
-		/** The employer's site, for search engines. */
-		url: z.url(),
-	}),
+	/** Beside the job title over the roles on About: the whole time they cover. */
+	period: text,
 	/**
 	 * Under the name on About, a paragraph each, in the first person. Write a link as
 	 * [words](/path).

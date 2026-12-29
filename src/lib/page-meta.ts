@@ -78,11 +78,11 @@ function declare(page: Declaration): PageMeta {
 }
 
 /** Under the Author's own name on a Card, in place of the name again. */
-const JOB = `${author.jobTitle}, ${author.employer.name}`;
+const JOB = author.jobTitle;
 
 const home = declare({
 	path: '/',
-	description: `${author.name} is a software engineer at ${author.employer.name} working on an edge-functions platform across GCP and Azure, identity for internal apps and a shared content platform.`,
+	description: `${author.name} is a software engineer working on edge platforms, cloud infrastructure across GCP and Azure, identity and backend services.`,
 	card: { title: author.name, byline: JOB },
 	subject: { kind: 'site' },
 });
@@ -288,7 +288,6 @@ function person(imageUrl: string): Thing {
 		alternateName: author.alternateName,
 		image: absoluteUrl(imageUrl),
 		jobTitle: author.jobTitle,
-		worksFor: { '@type': 'Organization', name: author.employer.name, url: author.employer.url },
 		alumniOf: {
 			'@type': 'CollegeOrUniversity',
 			name: author.education.school,

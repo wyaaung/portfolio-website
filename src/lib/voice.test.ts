@@ -12,7 +12,7 @@ describe('voiceBreaks', () => {
 		['The buckets live in us-east1 and me-central1; the locale is en-us.'],
 		['The gateway lets the pod drain before it stops.'],
 		['The authors of RFC 7517 define the format; the author field holds a name.'],
-		[`${author.name} is a software engineer at ${author.employer.name}, working on the platforms.`],
+		[`${author.name} is a software engineer, working on the platforms.`],
 	])('passes %j', (text) => {
 		expect(voiceBreaks(text)).toEqual([]);
 	});

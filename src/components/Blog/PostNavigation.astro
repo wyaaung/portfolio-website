@@ -1,0 +1,39 @@
+---
+import type { Blog } from '@/lib/blogs';
+
+interface Props {
+	prev?: Blog;
+	next?: Blog;
+}
+
+const { prev, next } = Astro.props;
+---
+
+<div class="grid grid-rows-2 gap-3 pt-4 sm:grid-cols-2 sm:pt-6">
+	<div class="min-w-0">
+		{prev && (
+			<div class='flex flex-col items-center space-y-1 sm:items-start'>
+				<span class='italic'>Previous Blog</span>
+				<a
+					href={`/blogs/${prev.id}`}
+					class='underline-magical max-w-full truncate sm:max-w-[250px] xl:max-w-md'
+				>
+					&larr; {prev.data.title}
+				</a>
+			</div>
+		)}
+	</div>
+	<div class="min-w-0">
+		{next && (
+			<div class='flex flex-col items-center space-y-1 sm:items-end'>
+				<span class='italic'>Next Blog</span>
+				<a
+					href={`/blogs/${next.id}`}
+					class='underline-magical max-w-full truncate sm:max-w-[250px] xl:max-w-md'
+				>
+					{next.data.title} &rarr;
+				</a>
+			</div>
+		)}
+	</div>
+</div>

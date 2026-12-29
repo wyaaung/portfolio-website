@@ -1,0 +1,39 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	/** Defaults to the headings of the page being rendered. */
+	headings?: MarkdownHeading[];
+}
+
+const { headings = Astro.locals.headings ?? [] } = Astro.props;
+
+// Each top-level heading, followed by the deeper headings below it.
+const sections: { heading: MarkdownHeading; children: MarkdownHeading[] }[] = [];
+
+for (const heading of headings) {
+	const section = sections.at(-1);
+
+	if (section && heading.depth > section.heading.depth) {
+		section.children.push(heading);
+	} else {
+		sections.push({ heading, children: [] });
+	}
+}
+---
+
+{sections.length > 0 && (
+	<ul class='mb-6'>
+		{sections.map(({ heading, children }) => (
+			<li>
+				<a
+					href={`#${heading.slug}`}
+					class='not-prose border-b border-cyan-400 no-underline dark:border-cyan-500'
+				>
+					{heading.text}
+				</a>
+				{children.length > 0 && <Astro.self headings={children} />}
+			</li>
+		))}
+	</ul>
+)}

@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href, ...rest } = Astro.props;
+const url = href?.toString() ?? '';
+const isInternal = url.startsWith('/');
+const isExternal = !isInternal && !url.startsWith('#');
+---
+
+<a
+	href={href}
+	class:list={[
+		!isInternal &&
+			'cursor-pointer bg-linear-to-r from-cyan-500 to-cyan-500 bg-size-[100%_0.2em] bg-position-[0_100%] bg-no-repeat no-underline hover:bg-size-[100%_100%] hover:text-white focus:bg-size-[100%_100%] motion-safe:transition-all motion-safe:duration-300 dark:from-cyan-500 dark:to-cyan-500',
+	]}
+	target={isExternal ? '_blank' : undefined}
+	rel={isExternal ? 'noopener noreferrer' : undefined}
+	{...rest}
+	><slot /></a
+>

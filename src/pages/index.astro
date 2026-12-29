@@ -1,19 +1,13 @@
 ---
-import '@/css/tailwind.css';
-import { siteMetaData } from '@/data/siteMetaData';
+import RecentBlogs from '@/components/Blog/RecentBlogs.astro';
+import Container from '@/components/Container.astro';
+import Hero from '@/components/Hero/Hero.astro';
+import Intro from '@/components/Intro.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang={siteMetaData.language}>
-	<head>
-		<meta charset="utf-8">
-		<link rel="icon" href="/favicon.ico">
-		<meta name="viewport" content="width=device-width">
-		<meta name="description" content={siteMetaData.description}>
-		<meta name="generator" content={Astro.generator}>
-		<title>{siteMetaData.title}</title>
-	</head>
-	<body>
-		<h1 class="text-4xl font-bold">{siteMetaData.title}</h1>
-	</body>
-</html>
+<BaseLayout>
+	<Hero />
+	<Intro />
+	<Container><RecentBlogs /></Container>
+</BaseLayout>

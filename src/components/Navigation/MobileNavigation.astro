@@ -1,0 +1,68 @@
+---
+import Icon from '@/components/Icon.astro';
+import headerNavigationLinks from '@/data/headerNavigationLinks';
+
+interface Props {
+	pathname: string;
+}
+
+const { pathname } = Astro.props;
+
+const links = [
+	{ href: '/', title: 'Home', active: pathname === '/' },
+	...headerNavigationLinks.map((link) => ({ ...link, active: pathname.startsWith(link.href) })),
+];
+---
+
+<div class="sm:hidden">
+	<button
+		type="button"
+		data-menu-toggle
+		aria-label="Toggle Menu"
+		aria-expanded="false"
+		aria-controls="mobile-navigation"
+		class="mr-1 ml-1 h-10 w-10 rounded-sm p-1"
+	>
+		<Icon name="menu" class="text-gray-900 dark:text-gray-100" />
+	</button>
+	<div
+		id="mobile-navigation"
+		class="invisible fixed inset-0 z-20 h-full w-full translate-x-[100vw] bg-white opacity-0 transition-all duration-600 ease-[cubic-bezier(0.43,0.13,0.23,0.96)] data-open:visible data-open:translate-x-0 data-open:opacity-100 dark:bg-black"
+	>
+		<div class="flex justify-end p-5">
+			<button type="button" data-menu-toggle aria-label="Close Menu" class="h-8 w-8 rounded-sm">
+				<Icon name="x" class="text-gray-900 dark:text-gray-100" />
+			</button>
+		</div>
+		<nav class="fixed mt-8 h-full">
+			{links.map(({ href, title, active }) => (
+				<div class='px-12 py-4'>
+					<a
+						href={href}
+						class:list={[
+							'horizontal-underline font-bold tracking-widest text-gray-900 dark:text-gray-100',
+							active && 'horizontal-underline-active',
+						]}
+					>
+						{title}
+					</a>
+				</div>
+			))}
+		</nav>
+	</div>
+</div>
+
+<script>
+const menu = document.querySelector('#mobile-navigation');
+const toggles = document.querySelectorAll('[data-menu-toggle]');
+
+for (const toggle of toggles) {
+	toggle.addEventListener('click', () => {
+		const open = menu?.toggleAttribute('data-open') ?? false;
+
+		document
+			.querySelector('[aria-controls="mobile-navigation"]')
+			?.setAttribute('aria-expanded', String(open));
+	});
+}
+</script>

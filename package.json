@@ -25,10 +25,6 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.4",
     "lenis": "^1.1.9",
-    "lucide-react": "^0.548.0",
-    "motion": "^12.23.24",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "reading-time": "^1.5.0",
     "tailwindcss": "^4.3.5"
   },
@@ -36,7 +32,6 @@
     "@biomejs/biome": "2.6.12",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/typography": "^0.5.19",
-    "@types/react": "^19.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.6",
     "typescript": "^5.9.3"

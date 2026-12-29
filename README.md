@@ -12,10 +12,8 @@ This repository holds my personal portfolio blogging site built with Astro, Tail
 
 - **Framework**: [Astro 7](https://astro.build/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **UI Framework**: [React 19](https://react.dev/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Content Management**: [MDX](https://mdxjs.com/)
-- **Animation**: [Framer Motion](https://www.framer.com/motion/)
 - **Smooth Scrolling**: [Lenis](https://lenis.darkroom.engineering/)
 - **Deployment**: [Cloudflare Pages](https://pages.cloudflare.com/)
 

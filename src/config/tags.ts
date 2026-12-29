@@ -3,12 +3,12 @@ export const TAGS = {
 	kubernetes: {
 		label: 'Kubernetes',
 		description:
-			'Running production services on Kubernetes: rollouts, shutdown, network policy, and keeping capacity up while pods and nodes come and go.',
+			'The core parts of Kubernetes and how they keep an application running: pods and nodes, Services, health probes, replicas and autoscaling.',
 	},
 	java: {
 		label: 'Java',
 		description:
-			'Java on large shared codebases: modular platforms, shared libraries, and the builds that hold them together.',
+			'Modern Java in everyday backend code: records, the boilerplate they remove, and the limits of their immutability.',
 	},
 } as const satisfies Record<string, { label: string; description: string }>;
 

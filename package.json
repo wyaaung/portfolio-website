@@ -17,6 +17,7 @@
     "format": "biome format --write src/",
     "format:check": "biome format src/",
     "check": "biome check src/",
+    "test": "vitest run",
     "prepare": "husky"
   },
   "dependencies": {
@@ -40,6 +41,8 @@
     "@tailwindcss/typography": "^0.5.19",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.6",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }

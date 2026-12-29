@@ -40,26 +40,29 @@ describe('readBlogs', () => {
 
 	it('gives a page, and so a link, only to Tags with a Blog', () => {
 		const older = blogEntry('older', {
-			tags: ['security', 'edge'],
+			tags: ['java', 'kubernetes'],
 			published: new Date('2026-01-01'),
 		});
-		const newer = blogEntry('newer', { tags: ['edge'], published: new Date('2026-02-01') });
+		const newer = blogEntry('newer', { tags: ['kubernetes'], published: new Date('2026-02-01') });
 		const blogs = readBlogs([older, newer]);
 
 		// In TAGS order, each with its Blogs newest first.
 		expect(blogs.tags.map((page) => [page.tag, ids(page.blogs)])).toEqual([
-			['edge', ['newer', 'older']],
-			['security', ['older']],
+			['kubernetes', ['newer', 'older']],
+			['java', ['older']],
 		]);
 		expect(blogs.tags[0]).toMatchObject({
-			label: TAGS.edge.label,
-			description: TAGS.edge.description,
+			label: TAGS.kubernetes.label,
+			description: TAGS.kubernetes.description,
 		});
 
 		// A Blog's own Tags, in its order, and only those with a page.
-		expect(blogs.tagsOf(older).map((page) => page.path)).toEqual(['/tags/security', '/tags/edge']);
-		const other = blogEntry('other', { tags: ['java', 'edge'] });
-		expect(blogs.tagsOf(other).map((page) => page.path)).toEqual(['/tags/edge']);
+		expect(blogs.tagsOf(older).map((page) => page.path)).toEqual([
+			'/tags/java',
+			'/tags/kubernetes',
+		]);
+		const withoutJava = readBlogs([newer]);
+		expect(withoutJava.tagsOf(older).map((page) => page.path)).toEqual(['/tags/kubernetes']);
 	});
 });
 
@@ -70,7 +73,7 @@ describe('blogSchema', () => {
 		description: 'What it is about.',
 		published: new Date('2026-12-05'),
 		summary: 'What it is about, in plain words.',
-		tags: ['edge'],
+		tags: ['kubernetes'],
 	};
 	const accepts = (data: Record<string, unknown>) => blogSchema.safeParse(data).success;
 
@@ -123,9 +126,12 @@ describe('blogSchema', () => {
 	});
 
 	it('refuses a Tag given twice, naming it', () => {
-		const result = blogSchema.safeParse({ ...frontMatter, tags: ['edge', 'java', 'edge'] });
+		const result = blogSchema.safeParse({
+			...frontMatter,
+			tags: ['kubernetes', 'java', 'kubernetes'],
+		});
 		expect(result.error?.issues).toMatchObject([
-			{ path: ['tags'], message: 'The Tag "edge" is given twice.' },
+			{ path: ['tags'], message: 'The Tag "kubernetes" is given twice.' },
 		]);
 	});
 

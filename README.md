@@ -57,3 +57,9 @@ npm run dev
 ### 4. Open the app in your browser
 
 Visit [http://localhost:4321](http://localhost:4321) in your browser.
+
+### 5. Run the tests
+
+```shell
+npm test
+```

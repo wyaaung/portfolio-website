@@ -6,7 +6,7 @@ import { blogPage, cards, headOf, PAGES, type PageMeta, sitePages } from './page
 import { blogEntry } from './test-support.ts';
 
 const blogs = readBlogs([
-	blogEntry('first', { tags: ['edge', 'security'], published: new Date('2026-01-01') }),
+	blogEntry('first', { tags: ['kubernetes', 'java'], published: new Date('2026-01-01') }),
 	blogEntry('second', { updated: new Date('2026-07-01') }),
 ]);
 const pages = sitePages(blogs);
@@ -35,8 +35,8 @@ describe('sitePages', () => {
 			'/404',
 			'/blogs/second',
 			'/blogs/first',
-			'/tags/edge',
-			'/tags/security',
+			'/tags/kubernetes',
+			'/tags/java',
 		]);
 	});
 
@@ -46,10 +46,10 @@ describe('sitePages', () => {
 
 	it('gives a Blog and a Tag their title, description and place under the Blogs', async () => {
 		const blog = pageAt('/blogs/second');
-		const tag = pageAt('/tags/security');
+		const tag = pageAt('/tags/java');
 		expect(blog).toMatchObject({ title: 'Title of second', description: 'About second.' });
 		expect(blog.trail.map((crumb) => crumb.name)).toEqual(['Home', 'Blogs', 'Title of second']);
-		expect(tag.trail.map((crumb) => crumb.name)).toEqual(['Home', 'Blogs', 'Tags', 'Security']);
+		expect(tag.trail.map((crumb) => crumb.name)).toEqual(['Home', 'Blogs', 'Tags', 'Java']);
 
 		const head = await render(blog);
 		expect(head.type).toBe('article');
@@ -92,11 +92,11 @@ describe('cards', () => {
 	it('writes the Blogs Card, a Blog Card and a Tag Card', () => {
 		const byRoute = new Map(cards(blogs).map(({ route, card }) => [route, card]));
 		expect(byRoute.get('blogs')).toEqual({
-			title: 'Blogs on platform engineering, edge and identity',
+			title: 'Blogs on Kubernetes and Java',
 			byline: author.name,
 		});
 		expect(byRoute.get('blogs/first')).toEqual({ title: 'Title of first', byline: author.name });
-		expect(byRoute.get('tags/edge')).toEqual({ title: 'Edge computing', byline: author.name });
+		expect(byRoute.get('tags/kubernetes')).toEqual({ title: 'Kubernetes', byline: author.name });
 	});
 });
 
@@ -240,26 +240,21 @@ describe('headOf: JSON-LD', () => {
 		expect(await jsonLdOf(pageAt('/blogs/first'))).toEqual([
 			{
 				...posting('first', '2026-01-01T00:00:00.000Z'),
-				keywords: ['Edge computing', 'Security'],
+				keywords: ['Kubernetes', 'Java'],
 				datePublished: '2026-01-01T00:00:00.000Z',
 			},
 			breadcrumbs(['Home', '/'], ['Blogs', '/blogs'], ['Title of first', '/blogs/first']),
 		]);
 		expect((await jsonLdOf(pageAt('/blogs/second')))[0]).toEqual({
 			...posting('second', '2026-07-01T00:00:00.000Z'),
-			keywords: ['Edge computing'],
+			keywords: ['Kubernetes'],
 			datePublished: '2026-06-01T00:00:00.000Z',
 		});
 	});
 
 	it('lists every page of the trail in the BreadcrumbList, Home first', async () => {
-		expect(await jsonLdOf(pageAt('/tags/security'))).toEqual([
-			breadcrumbs(
-				['Home', '/'],
-				['Blogs', '/blogs'],
-				['Tags', '/tags'],
-				['Security', '/tags/security'],
-			),
+		expect(await jsonLdOf(pageAt('/tags/java'))).toEqual([
+			breadcrumbs(['Home', '/'], ['Blogs', '/blogs'], ['Tags', '/tags'], ['Java', '/tags/java']),
 		]);
 	});
 

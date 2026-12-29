@@ -39,8 +39,6 @@ export const glossary: Readonly<Record<string, string>> = {
 		'Publish and subscribe: one part sends a message, and each part that asked gets a copy.',
 	Redis: 'A fast store that keeps data in memory.',
 	Replica: 'A second copy of a program or a database.',
-	Rollout: 'Putting a new version to work, a few copies at a time.',
-	Sandbox: 'A safe place to run code that is not trusted.',
 	SQL: 'Structured Query Language: a way to ask a database for data.',
 	Terraform: 'A tool that sets up rented computers from a written plan.',
 	xDS: 'The way Envoy gets new settings while it runs.',

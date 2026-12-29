@@ -91,8 +91,8 @@ const blogs = declare({
 	path: BLOGS_PATH,
 	title: 'Blogs',
 	description:
-		'Architecture write-ups on edge platforms, sandboxing untrusted code, identity and Kubernetes: how each system works, its trade-offs and its limits.',
-	card: { title: 'Blogs on platform engineering, edge and identity', byline: author.name },
+		'Technical write-ups on Kubernetes and Java: what each part does, how it works and when to use it.',
+	card: { title: 'Blogs on Kubernetes and Java', byline: author.name },
 	parent: home,
 });
 

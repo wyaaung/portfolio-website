@@ -6,7 +6,7 @@ import type { BlogEntry } from './blog.ts';
 
 /**
  * A fixture Blog entry, the test adapter in place of Astro's `blogs` collection: a Blog
- * titled `Title of <id>`, tagged edge, published on 1 June 2026, with `data` over those.
+ * titled `Title of <id>`, tagged kubernetes, published on 1 June 2026, with `data` over those.
  */
 export const blogEntry = (id: string, data: Partial<BlogEntry['data']> = {}): BlogEntry => ({
 	id,
@@ -15,7 +15,7 @@ export const blogEntry = (id: string, data: Partial<BlogEntry['data']> = {}): Bl
 		description: `About ${id}.`,
 		published: new Date('2026-06-01'),
 		summary: `${id} in short.`,
-		tags: ['edge'],
+		tags: ['kubernetes'],
 		...data,
 	},
 });

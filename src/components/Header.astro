@@ -1,0 +1,97 @@
+---
+import { author } from '../data/author.ts';
+import { type Crumb, PAGES } from '../lib/page-meta.ts';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+	/** The current page's breadcrumb trail, from its PageMeta. */
+	trail: readonly Crumb[];
+}
+
+const { trail } = Astro.props;
+const links = [PAGES.blogs, PAGES.tags, PAGES.about, PAGES.cv];
+
+const own = trail.at(-1)?.path;
+// The home page is a name and its links already, so there the header is the theme toggle alone.
+const isHome = own === PAGES.home.path;
+// The nearest link above the page, or its own: Tags on a Tag's page, though Tags sit under Blogs.
+const nearest = trail.findLast((crumb) => links.some(({ path }) => path === crumb.path))?.path;
+// "page" on the link's own page. On a page under it (Blogs on a Blog, Tags on a Tag) the link is the
+// current section, not the page, so it is "true".
+const current = (path: string) => (path !== nearest ? undefined : path === own ? 'page' : 'true');
+---
+
+<header class="site-header page">
+	{!isHome && <a class="name target" href={PAGES.home.path}>{author.name}</a>}
+	<div class="end">
+		{
+			!isHome && (
+				<nav aria-label="Main">
+					<ul class="links small">
+						{links.map(({ path, title }) => (
+							<li>
+								<a class="quiet-link target" href={path} aria-current={current(path)}>
+									{title}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)
+		}
+		<ThemeToggle />
+	</div>
+</header>
+
+<style>
+	.site-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--space-4);
+		padding-block: var(--space-3);
+		view-transition-name: site-header;
+	}
+
+	.name {
+		text-decoration: none;
+	}
+
+	/* The nav and the theme toggle wrap as one item, so the toggle never takes a line alone. */
+	.end {
+		display: flex;
+		align-items: center;
+		margin-left: auto;
+	}
+
+	/*
+	 * "CV" is short, and the toggle's target starts where its own ends. So it takes all the room before
+	 * it, and leaves the toggle's icon about as far from it as the links are from each other.
+	 */
+	.links {
+		--shortest: 1.7em;
+		margin-right: 0;
+	}
+
+	li:nth-last-child(2) .target {
+		padding-right: 0;
+	}
+
+	li:last-child .target {
+		padding: 0 0 0 calc(2 * var(--around));
+	}
+
+	nav a {
+		color: var(--ink-2);
+	}
+
+	nav a:hover,
+	nav a[aria-current] {
+		color: var(--ink);
+	}
+
+	nav a[aria-current] {
+		text-decoration-line: underline;
+		text-decoration-color: var(--accent);
+	}
+</style>

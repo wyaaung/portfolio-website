@@ -1,0 +1,119 @@
+---
+/**
+ * A Blog's contents: its sections, in the margin beside the text, where the one being read is in ink.
+ * On a screen with no margin they fold to one word above the text. Both are in the page, and CSS
+ * shows one, so neither needs a script.
+ */
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+/** The id the markdown pipeline gives the "Footnotes" heading, which is for screen readers only. */
+const FOOTNOTES = 'footnote-label';
+
+const items = Astro.props.headings.filter(
+	(heading) => heading.depth === 2 && heading.slug !== FOOTNOTES,
+);
+
+/**
+ * Where a name too long for the margin may break, such as terminationGracePeriodSeconds: before a
+ * capital, once 16 letters of it are written.
+ */
+const BREAKS = /(?<=\w{15}[a-z])(?=[A-Z])/;
+---
+
+{
+	items.length > 2 &&
+		(() => {
+			const list = (
+				<ol class="plain-list">
+					{items.map(({ slug, text }) => (
+						<li>
+							<a class="quiet-link target" href={`#${slug}`}>
+								<span>
+									{text.split(BREAKS).map((part, i) => [i > 0 && <wbr />, part])}
+								</span>
+							</a>
+						</li>
+					))}
+				</ol>
+			);
+			return (
+				<div class="toc small screen-only">
+					<nav class="beside" aria-label="Contents">
+						{list}
+					</nav>
+					<details class="folded">
+						<summary>Contents</summary>
+						{list}
+					</details>
+				</div>
+			);
+		})()
+}
+
+<style>
+	.beside {
+		display: none;
+	}
+
+	summary {
+		width: fit-content;
+		min-height: var(--target);
+		padding-block: 0.6rem;
+		cursor: pointer;
+	}
+
+	.folded {
+		margin-bottom: var(--space-4);
+	}
+
+	.folded a {
+		padding-left: 1.1rem;
+	}
+
+	a {
+		padding-block: 0.8rem;
+		color: var(--ink-3);
+		line-height: 1.35;
+		/* Any other long word breaks where it must, as the margin would cut it off. */
+		overflow-wrap: anywhere;
+	}
+
+	@media (min-width: 60rem) {
+		/*
+		 * What scrolls cuts off what runs past its sides, so the list keeps room for a link's focus
+		 * ring, which ends 5px outside the link (global.css). The names stay where they were.
+		 */
+		.toc {
+			--ring: 5px;
+			position: sticky;
+			top: calc(var(--space-4) - var(--ring));
+			align-self: start;
+			max-height: calc(100svh - 2 * (var(--space-4) - var(--ring)));
+			margin: calc(-1 * var(--ring));
+			padding: var(--ring);
+			overflow-y: auto;
+			scroll-padding: var(--ring);
+		}
+
+		.beside {
+			display: block;
+		}
+
+		.folded {
+			display: none;
+		}
+
+		/* Where the browser can tell, the section being read. Elsewhere all stay grey. */
+		.beside ol {
+			scroll-target-group: auto;
+		}
+
+		.beside a:target-current {
+			color: var(--ink);
+		}
+	}
+</style>

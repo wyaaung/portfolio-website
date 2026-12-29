@@ -1,0 +1,174 @@
+---
+/**
+ * A box-and-arrow Diagram on a grid, as static SVG. It only draws and styles;
+ * lib/flow-layout.ts lays it out.
+ */
+import '../../styles/diagram.css';
+import {
+	diagramId,
+	type FlowEdge,
+	type FlowNode,
+	flowSchema,
+	parseDiagram,
+} from '../../lib/diagram.ts';
+import { fullFlow } from '../../lib/flow-layout.ts';
+
+interface Props {
+	nodes: FlowNode[];
+	edges: FlowEdge[];
+	title: string;
+	desc: string;
+	caption?: string;
+}
+
+const { title, desc, caption } = Astro.props;
+const flow = parseDiagram(
+	flowSchema,
+	{ nodes: Astro.props.nodes, edges: Astro.props.edges },
+	title,
+);
+
+const id = diagramId('flow', title);
+const layout = fullFlow(flow);
+/** One arrowhead per edge colour: the plain one, and the accent's. */
+const markers = ['', '-accent'];
+---
+
+<figure class="flow">
+	<div class="drawing" tabindex="0" role="region" aria-labelledby={`${id}-title`}>
+		<svg viewBox={layout.viewBox} role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+			<title id={`${id}-title`}>{title}</title>
+			<desc id={`${id}-desc`}>{desc}</desc>
+			<defs>
+				{
+					markers.map((suffix) => (
+						<marker
+							id={`${id}-arrow${suffix}`}
+							viewBox="0 0 10 10"
+							refX="8"
+							refY="5"
+							markerWidth="7"
+							markerHeight="7"
+							orient="auto-start-reverse"
+						>
+							<path class:list={['arrowhead', { accent: suffix }]} d="M0 0L10 5L0 10z" />
+						</marker>
+					))
+				}
+			</defs>
+			{
+				layout.edges.map((arrow) => (
+					<g class:list={['edge', arrow.edge.tone]}>
+						<line
+							x1={arrow.x1}
+							y1={arrow.y1}
+							x2={arrow.x2}
+							y2={arrow.y2}
+							marker-end={`url(#${id}-arrow${arrow.edge.tone === 'accent' ? '-accent' : ''})`}
+						/>
+						{arrow.edge.label && (
+							<text x={arrow.labelAt.x} y={arrow.labelAt.y} text-anchor={arrow.labelAt.anchor}>
+								{arrow.edge.label}
+							</text>
+						)}
+					</g>
+				))
+			}
+			{
+				layout.boxes.map((box) => (
+					<g class:list={['node', box.node.tone]}>
+						<rect x={box.x} y={box.y} width={box.width} height={box.height} rx="3" />
+						<text class="label" x={box.labelAt.x} y={box.labelAt.y} text-anchor="middle">
+							{box.node.label}
+						</text>
+						{box.node.sub && (
+							<text class="sub" x={box.subAt.x} y={box.subAt.y} text-anchor="middle">
+								{box.node.sub}
+							</text>
+						)}
+					</g>
+				))
+			}
+		</svg>
+	</div>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	/* Wider than the reading column, so the labels stay legible. */
+	.flow {
+		margin-block: var(--space-5);
+	}
+
+	/*
+	 * On a narrow screen the drawing stops shrinking at 40rem, where its smallest words are still
+	 * about 10px, and scrolls sideways instead. It takes focus, so the keyboard can scroll it too,
+	 * and is a region named after the Diagram, so that tab stop is named on every screen.
+	 */
+	.drawing {
+		overflow-x: auto;
+	}
+
+	svg {
+		width: 100%;
+		min-width: 40rem;
+	}
+
+	.node rect {
+		fill: var(--paper);
+		stroke: var(--ink);
+		stroke-width: 1.1;
+	}
+
+	.node.accent rect {
+		fill: var(--accent-soft);
+		stroke: var(--accent);
+	}
+
+	.node.external rect {
+		fill: var(--paper-2);
+		stroke: var(--rule-strong);
+	}
+
+	.node.removed rect {
+		fill: none;
+		stroke: var(--ink-3);
+		stroke-dasharray: 4 4;
+	}
+
+	.node.removed .label {
+		fill: var(--ink-3);
+		text-decoration: line-through;
+	}
+
+	.edge line {
+		stroke: var(--ink-2);
+		stroke-width: 1.2;
+	}
+
+	.edge.dashed line {
+		stroke-dasharray: 4 4;
+	}
+
+	.edge.accent line {
+		stroke: var(--accent);
+		stroke-width: 1.6;
+	}
+
+	.edge text {
+		fill: var(--ink-2);
+		font-size: 11.5px;
+		paint-order: stroke;
+		stroke: var(--paper);
+		stroke-width: 5px;
+		stroke-linejoin: round;
+	}
+
+	.arrowhead {
+		fill: var(--ink-2);
+	}
+
+	.arrowhead.accent {
+		fill: var(--accent);
+	}
+</style>

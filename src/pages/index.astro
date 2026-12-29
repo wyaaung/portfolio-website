@@ -1,13 +1,69 @@
 ---
-import RecentBlogs from '@/components/Blog/RecentBlogs.astro';
-import Container from '@/components/Container.astro';
-import Hero from '@/components/Hero/Hero.astro';
-import Intro from '@/components/Intro.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import { author } from '../data/author.ts';
+import { tagline } from '../data/profile.ts';
+import Base from '../layouts/Base.astro';
+import { PAGES } from '../lib/page-meta.ts';
+
+const pages = [PAGES.blogs, PAGES.about, PAGES.cv];
 ---
 
-<BaseLayout>
-	<Hero />
-	<Intro />
-	<Container><RecentBlogs /></Container>
-</BaseLayout>
+<Base page={PAGES.home}>
+	<div class="card page">
+		<h1>{author.name}</h1>
+		<p>{tagline.map((line) => <span>{line} </span>)}</p>
+		<nav aria-label="Main">
+			<ul class="links">
+				{
+					pages.map(({ path, title }) => (
+						<li>
+							<a class="target" href={path}>{title}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</Base>
+
+<style>
+	/* A calling card: a name, a line and three links, in the middle of the screen. */
+	:global(body) {
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		min-height: 100svh;
+	}
+
+	.card {
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		height: 100%;
+		text-align: center;
+	}
+
+	p {
+		margin: var(--space-3) 0 var(--space-4);
+		color: var(--ink-2);
+		text-wrap: balance;
+	}
+
+	/* Each line of the tagline on a line of its own. */
+	p span {
+		display: block;
+	}
+
+	/* Short enough for "CV", so the row is centred by its words. */
+	.links {
+		--shortest: 1.1em;
+		justify-content: center;
+	}
+
+	/* The footer sits right below, so it needs no room of its own above it. */
+	:global(.site-footer) {
+		margin-top: 0;
+	}
+
+	:global(.site-footer .links) {
+		justify-content: center;
+	}
+</style>

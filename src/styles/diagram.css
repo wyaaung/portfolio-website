@@ -1,0 +1,29 @@
+/* The words in a Blog's Diagrams, styled once for Flow.astro and IsoStack.astro, which import it. */
+
+:is(.flow, .iso-stack) .label {
+	color: var(--ink);
+	fill: currentcolor;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+:is(.flow, .iso-stack) .sub {
+	color: var(--ink-3);
+	fill: currentcolor;
+	font-size: 12px;
+}
+
+/*
+ * On a phone a stack Diagram is drawn at about two thirds of its size, so its words are set larger
+ * to stay near 10px.
+ */
+@media (width < 30rem) {
+	.iso-stack .label {
+		font-size: 17px;
+	}
+
+	.iso-stack .sub {
+		font-size: 15px;
+	}
+}

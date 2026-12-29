@@ -1,21 +1,5 @@
 ---
-import BlogList from '@/components/Blog/BlogList.astro';
-import { BLOGS_PER_PAGE } from '@/data/constants';
-import { siteMetaData } from '@/data/siteMetaData';
-import MainLayout from '@/layouts/MainLayout.astro';
-import { getBlogs, getTagCounts } from '@/lib/blogs';
-
-const blogs = await getBlogs();
+import BlogList from '../../layouts/BlogList.astro';
 ---
 
-<MainLayout
-	title="Blog"
-	description={`Read my blog posts about software engineering, web development, and technology. ${siteMetaData.description} sharing insights and tutorials.`}
->
-	<BlogList
-		title="Blogs"
-		blogs={blogs.slice(0, BLOGS_PER_PAGE)}
-		tagCounts={getTagCounts(blogs)}
-		totalPages={Math.ceil(blogs.length / BLOGS_PER_PAGE)}
-	/>
-</MainLayout>
+<BlogList />

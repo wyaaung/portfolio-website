@@ -1,33 +1,12 @@
 ---
-import type { GetStaticPaths } from 'astro';
+import BlogList from '../../layouts/BlogList.astro';
+import { getBlogs } from '../../lib/content.ts';
 
-import BlogList from '@/components/Blog/BlogList.astro';
-import { siteMetaData } from '@/data/siteMetaData';
-import MainLayout from '@/layouts/MainLayout.astro';
-import { getBlogs, getTagCounts } from '@/lib/blogs';
-import kebabCase from '@/lib/utils/kebabCase';
+export async function getStaticPaths() {
+	return (await getBlogs()).tags.map((tag) => ({ params: { tag: tag.tag }, props: { tag } }));
+}
 
-export const getStaticPaths = (async () => {
-	const blogs = await getBlogs();
-	const tagCounts = getTagCounts(blogs);
-
-	return tagCounts.map(([tag]) => ({
-		params: { tag },
-		props: {
-			tagCounts,
-			blogs: blogs.filter(({ data }) => data.tags.map(kebabCase).includes(tag)),
-		},
-	}));
-}) satisfies GetStaticPaths;
-
-const { tag } = Astro.params;
-const { blogs, tagCounts } = Astro.props;
+const { tag } = Astro.props;
 ---
 
-<MainLayout
-	title={tag}
-	description={`${blogs.length} blog posts about ${tag} by ${siteMetaData.author}`}
-	keywords={[tag, 'blog', 'posts', siteMetaData.author]}
->
-	<BlogList title={tag} blogs={blogs} tagCounts={tagCounts} currentTag={tag} />
-</MainLayout>
+<BlogList tag={tag} />

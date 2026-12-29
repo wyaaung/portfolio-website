@@ -1,0 +1,12 @@
+---
+/** One of a Blog's dates, as words and for machines. */
+import { formatDate } from '../lib/blog.ts';
+
+interface Props {
+	date: Date;
+}
+
+const { date } = Astro.props;
+---
+
+<time datetime={date.toISOString()}>{formatDate(date)}</time>

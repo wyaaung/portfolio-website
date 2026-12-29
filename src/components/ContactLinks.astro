@@ -1,0 +1,21 @@
+---
+/** The ways to reach the Author, as the first items of a page's row of links. */
+import { contactLinks } from '../data/author.ts';
+
+interface Props {
+	/** Whether each is spelled out, as its address, rather than named. */
+	spelled?: boolean;
+}
+
+const { spelled = false } = Astro.props;
+---
+
+{
+	contactLinks.map(({ label, text, attrs }) => (
+		<li>
+			<a class="target" {...attrs}>
+				{spelled ? text : label}
+			</a>
+		</li>
+	))
+}

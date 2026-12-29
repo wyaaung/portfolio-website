@@ -1,0 +1,83 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"layers": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"$ref": "#/$defs/__schema0"
+			}
+		}
+	},
+	"required": [
+		"layers"
+	],
+	"additionalProperties": false,
+	"$defs": {
+		"__schema0": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"description": "Unique across the stack. Leave it out to derive one from the label.",
+					"type": "string",
+					"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+				},
+				"label": {
+					"type": "string",
+					"minLength": 1,
+					"description": "The Layer’s name, shown beside its Slab."
+				},
+				"sub": {
+					"type": "string",
+					"minLength": 1,
+					"description": "One line: what the Layer does."
+				},
+				"details": {
+					"description": "How the Layer works: architecture facts, in the third person.",
+					"minItems": 1,
+					"type": "array",
+					"items": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"tech": {
+					"description": "Public vendor and open-source names only.",
+					"minItems": 1,
+					"type": "array",
+					"items": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"blog": {
+					"description": "File name, without extension, of a Blog in src/content/blogs/ that tells the story.",
+					"type": "string",
+					"minLength": 1
+				},
+				"parallel": {
+					"description": "Draw the children side by side in this Layer’s place, as alternatives, instead of folding them inside it.",
+					"type": "boolean",
+					"const": true
+				},
+				"children": {
+					"description": "The Layers inside this one, top first.",
+					"minItems": 1,
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/__schema0"
+					}
+				}
+			},
+			"required": [
+				"label",
+				"sub"
+			],
+			"additionalProperties": false
+		}
+	}
+}

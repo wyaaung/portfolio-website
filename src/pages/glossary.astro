@@ -1,0 +1,72 @@
+---
+import { glossary } from '../data/glossary.ts';
+import { plainly } from '../data/profile.ts';
+import Base from '../layouts/Base.astro';
+import { PAGES } from '../lib/page-meta.ts';
+
+/** The pages with a version in plain words here. A Blog's is under its title in every list. */
+const pages = [
+	{ page: PAGES.about, words: plainly.about },
+	{ page: PAGES.cv, words: plainly.cv },
+];
+---
+
+<Base page={PAGES.glossary}>
+	<div class="page">
+		<div class="columns">
+			<div class="page-head text">
+				<h1>{PAGES.glossary.title}</h1>
+				<p class="muted">What the technical words and short forms on this site mean.</p>
+			</div>
+		</div>
+		<div class="columns"><h2 id="words" class="text">Words</h2></div>
+		<dl>
+			{
+				Object.entries(glossary).map(([word, meaning]) => (
+					<div class="columns">
+						<dt>{word}</dt>
+						<dd class="muted">{meaning}</dd>
+					</div>
+				))
+			}
+		</dl>
+		<div class="columns"><h2 id="plainly" class="text">Pages in plain words</h2></div>
+		<dl>
+			{
+				pages.map(({ page, words }) => (
+					<div class="columns">
+						<dt>{page.title}</dt>
+						<dd class="muted">{words}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</Base>
+
+<style>
+	h2 {
+		margin-bottom: var(--space-3);
+	}
+
+	dl + div {
+		margin-top: var(--space-6);
+	}
+
+	dl {
+		margin: 0;
+	}
+
+	dl > div + div {
+		margin-top: var(--space-3);
+	}
+
+	dt,
+	dd {
+		margin: 0;
+	}
+
+	dd {
+		max-width: var(--measure);
+	}
+</style>

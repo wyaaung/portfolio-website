@@ -1,0 +1,376 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1,
+			"description": "The Author’s name, used across the site."
+		},
+		"alternateName": {
+			"type": "string",
+			"minLength": 1,
+			"description": "Another name the Author goes by, for search engines."
+		},
+		"jobTitle": {
+			"type": "string",
+			"minLength": 1,
+			"description": "In title case. On the CV, and beside the name on Cards."
+		},
+		"focus": {
+			"type": "string",
+			"minLength": 1,
+			"description": "Beside the job title at the top of the CV, in title case."
+		},
+		"tagline": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			},
+			"description": "Under the name on the home page, a line each. Not in the first person."
+		},
+		"employer": {
+			"type": "object",
+			"properties": {
+				"name": {
+					"type": "string",
+					"minLength": 1
+				},
+				"period": {
+					"type": "string",
+					"minLength": 1,
+					"description": "The whole time there, as the CV shows it."
+				},
+				"url": {
+					"type": "string",
+					"format": "uri",
+					"description": "The employer’s site, for search engines."
+				}
+			},
+			"required": [
+				"name",
+				"period",
+				"url"
+			],
+			"additionalProperties": false,
+			"description": "Over the roles on the CV, and in each page’s description."
+		},
+		"intro": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			},
+			"description": "Under the name on About, a paragraph each, in the first person. Write a link as [words](/path)."
+		},
+		"plainly": {
+			"type": "object",
+			"properties": {
+				"about": {
+					"type": "string",
+					"minLength": 1
+				},
+				"cv": {
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"required": [
+				"about",
+				"cv"
+			],
+			"additionalProperties": false,
+			"description": "About and the CV in plain words, shown on the glossary page (WCAG 3.1.5). A test holds each to nine years of school."
+		},
+		"pages": {
+			"type": "object",
+			"properties": {
+				"about": {
+					"type": "object",
+					"properties": {
+						"description": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 160,
+							"description": "For search engines and link previews."
+						},
+						"headings": {
+							"type": "object",
+							"properties": {
+								"experience": {
+									"type": "string",
+									"minLength": 1
+								},
+								"education": {
+									"type": "string",
+									"minLength": 1
+								},
+								"toolbox": {
+									"type": "string",
+									"minLength": 1
+								},
+								"credentials": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"required": [
+								"experience",
+								"education",
+								"toolbox",
+								"credentials"
+							],
+							"additionalProperties": false
+						}
+					},
+					"required": [
+						"description",
+						"headings"
+					],
+					"additionalProperties": false
+				},
+				"cv": {
+					"type": "object",
+					"properties": {
+						"description": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 160,
+							"description": "For search engines and link previews."
+						},
+						"headings": {
+							"type": "object",
+							"properties": {
+								"experience": {
+									"type": "string",
+									"minLength": 1
+								},
+								"education": {
+									"type": "string",
+									"minLength": 1
+								},
+								"toolbox": {
+									"type": "string",
+									"minLength": 1
+								},
+								"credentials": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"required": [
+								"experience",
+								"education",
+								"toolbox",
+								"credentials"
+							],
+							"additionalProperties": false
+						},
+						"savePdf": {
+							"type": "string",
+							"minLength": 1,
+							"description": "Under the contact links, on screen only."
+						},
+						"verified": {
+							"type": "string",
+							"minLength": 1,
+							"description": "Over the certifications. Write a link as [words](https://…)."
+						}
+					},
+					"required": [
+						"description",
+						"headings",
+						"savePdf",
+						"verified"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"about",
+				"cv"
+			],
+			"additionalProperties": false,
+			"description": "The words of About and the CV that are not the Author’s record."
+		},
+		"roles": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"area": {
+						"type": "string",
+						"minLength": 1
+					},
+					"period": {
+						"type": "string",
+						"minLength": 1,
+						"description": "A year or a range, as shown: \"2026 – present\"."
+					},
+					"summary": {
+						"type": "string",
+						"minLength": 1,
+						"description": "A plain fact, with no verb such as \"built\" or \"designed\"."
+					},
+					"points": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1
+						},
+						"description": "Shown on the CV only: what the Author did."
+					}
+				},
+				"required": [
+					"area",
+					"period",
+					"summary",
+					"points"
+				],
+				"additionalProperties": false
+			},
+			"description": "The first section of About and the CV, newest first."
+		},
+		"education": {
+			"type": "object",
+			"properties": {
+				"year": {
+					"type": "string",
+					"minLength": 1
+				},
+				"school": {
+					"type": "string",
+					"minLength": 1
+				},
+				"degree": {
+					"type": "string",
+					"minLength": 1,
+					"description": "Without a full stop: About adds one."
+				},
+				"url": {
+					"type": "string",
+					"format": "uri",
+					"description": "The school’s site, for search engines."
+				}
+			},
+			"required": [
+				"year",
+				"school",
+				"degree",
+				"url"
+			],
+			"additionalProperties": false,
+			"description": "On About and the CV."
+		},
+		"toolbox": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"area": {
+						"type": "string",
+						"minLength": 1
+					},
+					"items": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": [
+					"area",
+					"items"
+				],
+				"additionalProperties": false
+			},
+			"description": "The tools, by area, on About and the CV."
+		},
+		"credentials": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"group": {
+						"type": "string",
+						"minLength": 1
+					},
+					"items": {
+						"minItems": 1,
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1
+						}
+					}
+				},
+				"required": [
+					"group",
+					"items"
+				],
+				"additionalProperties": false
+			},
+			"description": "The certifications, by issuer, on About and the CV."
+		},
+		"contact": {
+			"type": "object",
+			"properties": {
+				"email": {
+					"type": "string",
+					"format": "email",
+					"pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+				},
+				"github": {
+					"type": "string",
+					"format": "uri"
+				},
+				"linkedin": {
+					"type": "string",
+					"format": "uri"
+				}
+			},
+			"required": [
+				"email",
+				"github",
+				"linkedin"
+			],
+			"additionalProperties": false,
+			"description": "The contact links on About, the CV and every other page."
+		},
+		"knowsAbout": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			},
+			"description": "Topics the Author knows, for search engines only (schema.org knowsAbout)."
+		}
+	},
+	"required": [
+		"name",
+		"alternateName",
+		"jobTitle",
+		"focus",
+		"tagline",
+		"employer",
+		"intro",
+		"plainly",
+		"pages",
+		"roles",
+		"education",
+		"toolbox",
+		"credentials",
+		"contact",
+		"knowsAbout"
+	],
+	"additionalProperties": false
+}

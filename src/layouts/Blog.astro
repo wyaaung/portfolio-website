@@ -1,0 +1,108 @@
+---
+import { render } from 'astro:content';
+import BlogDate from '../components/BlogDate.astro';
+import Tags from '../components/Tags.astro';
+import Toc from '../components/Toc.astro';
+import { readingMinutes } from '../lib/blog.ts';
+import { type Blog, getBlogs } from '../lib/content.ts';
+import { blogPage } from '../lib/page-meta.ts';
+import { blogPath } from '../lib/paths.ts';
+import Base from './Base.astro';
+
+interface Props {
+	blog: Blog;
+}
+
+const { blog } = Astro.props;
+const blogs = await getBlogs();
+const { older, newer } = blogs.adjacent(blog);
+const { Content, headings } = await render(blog);
+const { title, published, updated, minutes } = blog.data;
+---
+
+<Base page={blogPage(blog)} bold>
+	<article class="page columns">
+		<header class="page-head text">
+			<p class="small">
+				<BlogDate date={published} /> · {minutes ?? readingMinutes(blog.body)} min
+				{updated && <> · Updated <BlogDate date={updated} /></>}
+			</p>
+			<h1>{title}</h1>
+			<nav aria-label="Tags">
+				<Tags tags={blogs.tagsOf(blog)} />
+			</nav>
+		</header>
+		<Toc headings={headings} />
+		<div class="prose text">
+			<Content />
+		</div>
+		<footer class="text screen-only">
+			{
+				(older || newer) && (
+					<nav class="adjacent" aria-label="More blogs">
+						{older && (
+							<a class="quiet-link target" href={blogPath(older)}>
+								<span class="small">Previous</span>
+								<span class="title">{older.data.title}</span>
+							</a>
+						)}
+						{newer && (
+							<a class="quiet-link target" href={blogPath(newer)}>
+								<span class="small">Next</span>
+								<span class="title">{newer.data.title}</span>
+							</a>
+						)}
+					</nav>
+				)
+			}
+		</footer>
+	</article>
+</Base>
+
+<style>
+	.page-head {
+		padding-bottom: var(--space-4);
+	}
+
+	h1 {
+		font-size: var(--step-3);
+	}
+
+	/* Each Tag's 44px target already holds space above its words. */
+	.page-head nav {
+		margin-top: var(--space-1);
+	}
+
+	/* The first paragraph starts level with the contents beside it. */
+	.prose > :global(:first-child) {
+		margin-top: 0.45em;
+	}
+
+	footer {
+		margin-top: var(--space-6);
+	}
+
+	.adjacent {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.adjacent a {
+		display: grid;
+	}
+
+	.title {
+		font-family: var(--font-serif);
+		font-size: var(--step-1);
+		line-height: 1.3;
+	}
+
+	.adjacent a:hover {
+		text-decoration-line: none;
+	}
+
+	.adjacent a:hover .title {
+		text-decoration: underline 1px var(--accent);
+		text-underline-offset: 0.2em;
+	}
+</style>
